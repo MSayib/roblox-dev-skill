@@ -124,11 +124,16 @@ uncompressed `END` chunk.
 
 ### Import 3D Meshes (Universal Importer)
 
-> **Studio MCP workflows for 3D & concept-image assets:**
+> **Studio MCP workflows for 3D, UGC & concept-image assets:**
 > - **Importing from Blender / Maya / local `.fbx` / `.gltf` via MCP:** call
 >   `get_roblox_skill("rbx-import-asset")` (from `list_roblox_skills`) before uploading — the
 >   importer alters scale, rotation, colors, and anchoring, and Open Cloud uploads require an
->   approved directory (`mcp-integration.md`).
+>   approved directory (`mcp-skills-and-open-cloud.md`).
+> - **Validating or fixing UGC accessories, body parts, and full bodies before upload:** call
+>   `get_roblox_skill("rbx-ugc-validation")` (new in Studio `0.749`; see
+>   `mcp-skills-and-open-cloud.md`) — `/validate-ugc` is report-only and `/fix-ugc` edits only a
+>   `<Name>_fixed` copy (never edits originals, never uploads/publishes). Cannot validate makeup,
+>   emotes, animations, or classic shirts/pants.
 > - **Generating 3D objects, PBR materials, textures, or animations from concept images:** see
 >   Workflow #6 (*Concept-Image & Generative Asset Pipeline*) in `references/mcp-integration.md`
 >   (`store_image` → `generate_procedural_model` / `generate_mesh` / `generate_material` /
@@ -224,7 +229,7 @@ When importing 3D models, the Importer provides these key settings:
 |---------|---------|-------------|
 | Rig Type | R15, Custom, No Rig | Type of rig association |
 | Rig Scale | Default, Rthro, Rthro Narrow | Body type scaling for R15 rigs |
-| Validate UGC Body | — | Opens Avatar Setup tool after import |
+| Validate UGC Body | — | Opens Avatar Setup tool after import (via MCP, run `get_roblox_skill("rbx-ugc-validation")` for pre-upload checks) |
 
 ---
 

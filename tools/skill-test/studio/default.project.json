@@ -30,7 +30,7 @@
     "ServerStorage": {
       "$className": "ServerStorage",
       "SkillTestSuite": {
-        "$path": "generated/SkillTestSuite.luau"
+        "$path": "generated/suite"
       },
       "NPCTemplate": {
         "$path": "fixtures/NPCTemplate.model.json"

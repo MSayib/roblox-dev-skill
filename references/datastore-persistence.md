@@ -11,11 +11,12 @@
 4. [Error Handling with pcall](#error-handling-with-pcall)
 5. [Rate Limits & Throttling](#rate-limits--throttling)
 6. [OrderedDataStore](#ordereddatastore)
-7. [Versioning](#versioning)
-8. [Storage & Access Limits (Updated April 2026)](#storage--access-limits-updated-april-2026)
-9. [ProfileStore (Community Framework)](#profilestore-community-framework)
-10. [Data Schema Best Practices](#data-schema-best-practices)
-11. [LEGACY](#legacy)
+7. [MemoryStoreService](#memorystoreservice)
+8. [Versioning](#versioning)
+9. [Storage & Access Limits (Updated April 2026)](#storage--access-limits-updated-april-2026)
+10. [ProfileStore (Community Framework)](#profilestore-community-framework)
+11. [Data Schema Best Practices](#data-schema-best-practices)
+12. [LEGACY](#legacy)
 
 ---
 
@@ -31,7 +32,7 @@ objects (typically in `ServerScriptService`).
 **From an MCP client,** use `DataStoreService` through `execute_luau`, not Open Cloud, and remember
 Studio uses the **live** stores: a write changes real player data. It takes the **Save & load data**
 scopes in MCP Permissions plus **Game Settings → Security → Enable Studio Access to API Services**.
-See `mcp-integration.md`.
+See `mcp-skills-and-open-cloud.md`.
 
 ```luau
 --!strict
@@ -223,7 +224,7 @@ end
 > **Note:** OrderedDataStore does NOT support versioning or metadata.
 > `DataStoreKeyInfo` is always `nil` for ordered data store keys.
 
-## 7. MemoryStoreService
+## MemoryStoreService
 
 Temporary, low-latency data storage for cross-server coordination. Data is **not persisted**
 across server restarts — all entries have a TTL (Time-To-Live).

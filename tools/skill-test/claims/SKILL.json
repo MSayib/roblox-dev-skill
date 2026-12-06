@@ -1,0 +1,804 @@
+{
+  "claims": [
+    {
+      "id": "SKILL-001",
+      "file": "SKILL.md",
+      "quote": "Roblox and Luau knowledge for writing, reviewing, debugging and testing Roblox",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "SKILL-008",
+      "file": "SKILL.md",
+      "quote": "Roblox ships roughly weekly, so this line is stale by design — never quote it as today's version.",
+      "status": "source",
+      "kind": "negative",
+      "source": "https://setup.rbxcdn.com/DeployHistory.txt",
+      "evidence": "New Studio64 versions 0.736..0.742 deployed 8/24, 9/2, 9/8, 9/14, 9/21, 9/28, 10/5/2026.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "SKILL-009",
+      "file": "SKILL.md",
+      "quote": "The `WindowsStudio` (no `64`) endpoint returns a long-stale value — use `WindowsStudio64` or",
+      "status": "studio",
+      "kind": "number",
+      "source": "https://clientsettings.roblox.com/v2/client-version/WindowsStudio",
+      "evidence": "Re-measured 2026-10-11: still 0.578.0.5780566 (WindowsStudio64: 0.742.0.7421053).",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-011",
+      "file": "SKILL.md",
+      "quote": "to **Roblox's own MCP server built into Studio** (https://create.roblox.com/docs/studio/mcp).",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "SKILL-013",
+      "file": "SKILL.md",
+      "quote": "`execute_luau` | Run Luau in Studio at plugin privilege (`Edit`/`Client`/`Server`) — **returns result or error**; HTTP & DataStores go through MCP Permissions",
+      "status": "studio",
+      "kind": "negative",
+      "source": "MCP tools of this session (Studio 0.742, place MieGede NewWorld)",
+      "evidence": "Returned values and errors seen all session; plugin privilege: wrote PluginOrOpenCloud CollisionFidelity that a game Script cannot.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-014",
+      "file": "SKILL.md",
+      "quote": "`multi_edit` | Exact-match sequential edits to **ONE** script (`Edit` datamodel only; creates if missing)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "MCP tools of this session (Studio 0.742, place MieGede NewWorld)",
+      "evidence": "Schema: datamodel_type enum [Edit]; creates the script if the path does not exist (className); one file_path per call.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-015",
+      "file": "SKILL.md",
+      "quote": "`store_image` / `upload_image` | `store_image`: local png/jpg ≤5 MB → `IMAGEID_` URI. `upload_image`: HTTP(S) URLs → asset IDs",
+      "status": "docs",
+      "kind": "number",
+      "source": "MCP tools of this session (Studio 0.742, place MieGede NewWorld) (tool schema)",
+      "evidence": "Schema: png/jpg/jpeg, max 5MB, returns IMAGEID_<id> URI.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-016",
+      "file": "SKILL.md",
+      "quote": "accepts **`Edit` only** (stop playtest first) and `script_read` first so `old_string` matches",
+      "status": "studio",
+      "kind": "negative",
+      "source": "MCP tools of this session (Studio 0.742, place MieGede NewWorld)",
+      "evidence": "multi_edit schema datamodel_type enum is [Edit] only.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-020",
+      "file": "SKILL.md",
+      "quote": "There is **no `run_as_job` tool** —",
+      "status": "studio",
+      "kind": "negative",
+      "source": "MCP tools of this session (Studio 0.742, place MieGede NewWorld); docs page",
+      "evidence": "Not among the 30 connected tools nor the 26 documented ones (2026-10-11).",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-021",
+      "file": "SKILL.md",
+      "quote": "If MCP tools are NOT available, provide copy-paste-ready Luau scripts with clear",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "SKILL-023",
+      "file": "SKILL.md",
+      "quote": "**Always check local files first** — they are pre-split and require no network.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "SKILL-026",
+      "file": "SKILL.md",
+      "quote": "Read `updatedAt` OR `checkedAt` (older installs may lack `checkedAt`) from",
+      "status": "source",
+      "kind": "negative",
+      "source": "metadata.json 2.12.0 entry; tools/robloxdocs history",
+      "evidence": "Recorded when 2.12.0 changed the monitor to write both timestamps (2.14.0 corrected the SKILL.md note).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "SKILL-027",
+      "file": "SKILL.md",
+      "quote": "If older than 7 days or missing, **fall back to Priority 2** and offer to refresh (never",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "SKILL-028",
+      "file": "SKILL.md",
+      "quote": "If `~/RobloxDocs` does not exist, point the user to the installer's `--docs-only` (`-DocsOnly`) flag.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "SKILL-032",
+      "file": "SKILL.md",
+      "quote": "### Priority 2: Live Web Sources (Fallback)",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "SKILL-033",
+      "file": "SKILL.md",
+      "quote": "**Deprecated API check** | `https://robloxapi.github.io/ref/class/<Name>.html` | Visual deprecated member check",
+      "status": "studio",
+      "kind": "negative",
+      "source": "curl https://robloxapi.github.io/ref/class/Instance.html",
+      "evidence": "2026-10-11: member links carry class \"deco deprecated\" (visual marking).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "SKILL-034",
+      "file": "SKILL.md",
+      "quote": "**`http_get` allowlist**: only `create.roblox.com/docs` and `github.com/Roblox/libmp` ending in",
+      "status": "studio",
+      "kind": "negative",
+      "source": "MCP tools of this session (Studio 0.742, place MieGede NewWorld)",
+      "evidence": "http_get schema allowlist: create.roblox.com/docs (+engine, cloud, performance-optimization) and github.com/Roblox/libmp, URLs ending .md or llms.txt.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "SKILL-035",
+      "file": "SKILL.md",
+      "quote": "`.md` or `llms.txt` (`llms-full.txt`, `openapi.json`, `robloxapi.github.io` are rejected — use",
+      "status": "studio",
+      "kind": "negative",
+      "source": "MCP tools of this session (Studio 0.742, place MieGede NewWorld)",
+      "evidence": "2026-10-11: http_get llms-full.txt and robloxapi.github.io/ref/class/Part.html both returned \"URL not allowed\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "SKILL-036",
+      "file": "SKILL.md",
+      "quote": "the host fetch tool or `curl`; read LibMP via `raw.githubusercontent.com`). Use `query` to save tokens.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "MCP tools of this session (Studio 0.742, place MieGede NewWorld)",
+      "evidence": "2026-10-11: http_get mcp.md with query returned only matching sections (\"Found 41 match(es) ... 41/168 lines shown\").",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "SKILL-038",
+      "file": "SKILL.md",
+      "quote": "**Fallback**: Context7 (`resolve-library-id` → `query-docs`, or `npx ctx7@latest library \"Roblox\"` → `docs <id> \"<question>\"`).",
+      "status": "source",
+      "kind": "negative",
+      "source": "npx ctx7@latest (user rule file ~/.claude/rules/context7.md)",
+      "evidence": "The ctx7 CLI has library and docs subcommands.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "SKILL-039",
+      "file": "SKILL.md",
+      "quote": "For deprecations, check",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "SKILL-040",
+      "file": "SKILL.md",
+      "quote": "`deprecated-index.json` → `deprecated/<ClassName>.json` → `robloxapi.github.io/ref` → Context7 (`resolve-library-id` → `query-docs`).",
+      "status": "source",
+      "kind": "negative",
+      "source": "~/RobloxDocs/RobloxAPI/deprecated-index.json",
+      "evidence": "File exists: classes (48) and members (477).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "SKILL-043",
+      "file": "SKILL.md",
+      "quote": "Server-only data → `ServerStorage`",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "SKILL-044",
+      "file": "SKILL.md",
+      "quote": "NEVER trust client-sent data — validate types, ranges, and permissions on server",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "SKILL-045",
+      "file": "SKILL.md",
+      "quote": "Never expose admin commands or server keys to ReplicatedStorage",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "SKILL-046",
+      "file": "SKILL.md",
+      "quote": "**Migration-aware**: When touching existing code, check for legacy patterns and suggest migration if appropriate — but never force it. Incremental migration is acceptable.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "SKILL-047",
+      "file": "SKILL.md",
+      "quote": "**NEVER auto-update** without user approval — always ask first",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "SKILL-048",
+      "file": "SKILL.md",
+      "quote": "**Decision maker**: Always the user (never the AI alone)",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "SKILL-049",
+      "file": "SKILL.md",
+      "quote": "**`/roblox-update` is NOT a registered slash command.** Earlier versions of this file presented it",
+      "status": "source",
+      "kind": "negative",
+      "source": "ls ~/.claude/commands; repo tree",
+      "evidence": "No roblox-update command in ~/.claude/commands (2026-10-11); the repo ships no commands/ directory.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "SKILL-050",
+      "file": "SKILL.md",
+      "quote": "as one; it has never been installed in `~/.claude/commands/` or shipped by a plugin, so typing it",
+      "status": "source",
+      "kind": "negative",
+      "source": "ls ~/.claude/commands; repo tree",
+      "evidence": "No roblox-update command in ~/.claude/commands (2026-10-11); the repo ships no commands/ directory.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "SKILL-051",
+      "file": "SKILL.md",
+      "quote": "`name` field above, and stricter agents skip a skill whose folder does not.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "agentskills specification (skills-ref)",
+      "evidence": "Spec: the skill directory name must match the name field; skills-ref validate rejects a mismatch (2.16.0).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "SKILL-052",
+      "file": "SKILL.md",
+      "quote": "published, engine changes up to 0.745 and Luau up to 0.744) and worked examples tested in Studio, so consult",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: 949 classes (+FeatureMatchingService, FeatureMatchingSession, IntegrityService; -BulkImportService), 654 enums (+PlayerDeviceTrustDecision, +PlayerDeviceTrustLevel), 267 *Service c",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "SKILL-053",
+      "file": "SKILL.md",
+      "quote": "**Engine**: Roblox Studio **0.745.0.7451137** with **Luau 0.744** (released 2026-10-23) — dump",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: 949 classes (+FeatureMatchingService, FeatureMatchingSession, IntegrityService; -BulkImportService), 654 enums (+PlayerDeviceTrustDecision, +PlayerDeviceTrustLevel), 267 *Service c",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "SKILL-054",
+      "file": "SKILL.md",
+      "quote": "The docs page lists **26 tools**; the build observed 2026-10-11 (Studio 0.742) exposed **30**:",
+      "status": "false",
+      "kind": "regression",
+      "source": "create.roblox.com/docs/studio/mcp.md via http_get; MCP tools of this session (Studio 0.742, place MieGede NewWorld)",
+      "evidence": "Outdated 2026-10-17: the connected build (Studio 0.743) exposes 28 tools; list_plugin_guis and capture_plugin_gui are absent (not in the MCP tool list, not found by tool search).",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "SKILL-055",
+      "file": "SKILL.md",
+      "quote": "Confirm `script_grep` lines with `script_read`.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "MCP tools of this session (Studio 0.742, place MieGede NewWorld)",
+      "evidence": "2026-10-11: multi_edit with edit 1 valid and edit 2 non-matching errored (\"Edit 2 - old_string ... not found\"); the script still had edit 1 unapplied.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "SKILL-059",
+      "file": "SKILL.md",
+      "quote": "downloaded, re-split, and diffed against 0.744 on **2026-10-29**, with every developer-visible",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: 949 classes (+FeatureMatchingService, FeatureMatchingSession, IntegrityService; -BulkImportService), 654 enums (+PlayerDeviceTrustDecision, +PlayerDeviceTrustLevel), 267 *Service c",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "SKILL-060",
+      "file": "SKILL.md",
+      "quote": "change run in Studio 0.745. 949 classes / 654 enums; locally, 267 class files named `*Service`",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: 949 classes (+FeatureMatchingService, FeatureMatchingSession, IntegrityService; -BulkImportService), 654 enums (+PlayerDeviceTrustDecision, +PlayerDeviceTrustLevel), 267 *Service c",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "SKILL-062",
+      "file": "SKILL.md",
+      "quote": "(347 classes carry the `Service` tag) and 48 deprecated classes (574 members). The official docs",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: 949 classes (+FeatureMatchingService, FeatureMatchingSession, IntegrityService; -BulkImportService), 654 enums (+PlayerDeviceTrustDecision, +PlayerDeviceTrustLevel), 267 *Service c",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "SKILL-063",
+      "file": "SKILL.md",
+      "quote": "were checked through 2026-10-29. New in 0.745 and usable: `coroutine.finally`, the `Shapecast`",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: coroutine.finally a function; Shapecast cframeOverride hit a target 1000 studs from the part (8.5) and sizeOverride 20-wide hit an off-centre target the 2-wide cast missed; DeviceT",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "SKILL-064",
+      "file": "SKILL.md",
+      "quote": "performance, security, deprecated APIs, Rojo, and Studio's 41 MCP tools & 18 rbx-* skills",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 MCP tool & skill list (2026-12-06)",
+      "evidence": "Live Studio 0.749.0.7491426 MCP exposes 41 tools and 18 built-in rbx-* skills.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-065",
+      "file": "SKILL.md",
+      "quote": "The docs page lists **26 tools**. The build observed 2026-10-29 (Studio 0.745) exposed **31**:",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: 31 tools: the 28 of 2026-10-22 plus list_skills, create_skill, edit_skill (schemas read; list_skills run; create/edit not run). Other schemas unchanged",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "SKILL-066",
+      "file": "SKILL.md",
+      "quote": "`list_skills`, `create_skill` and `edit_skill` (28 on 2026-10-17 to 2026-10-22, Studio",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: 31 tools: the 28 of 2026-10-22 plus list_skills, create_skill, edit_skill (schemas read; list_skills run; create/edit not run). Other schemas unchanged",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "SKILL-067",
+      "file": "SKILL.md",
+      "quote": "betas, engine 0.749 / Luau 0.749) and Studio-tested workflows; consult before answering from",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "Skill summary explaining progressive disclosure and verification scope.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-068",
+      "file": "SKILL.md",
+      "quote": "**How much cheaper, re-measured 2026-10-29 on 0.745.0.7451137** (an earlier \"845× smaller\" figure",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: dump 8677424 B; 949 class files min 101, median 2065, mean 4876, max 105774",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "SKILL-069",
+      "file": "SKILL.md",
+      "quote": "produced them): the full dump is **8,677,424 bytes**; the 949 split class files run **101 B min,",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: dump 8677424 B; 949 class files min 101, median 2065, mean 4876, max 105774",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "SKILL-070",
+      "file": "SKILL.md",
+      "quote": "**Engine**: Roblox Studio **0.749.0.7491426** with **Luau 0.749** — dump downloaded, re-split,",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.749.0.7491426 API dump + Luau 0.749 (2026-12-06)",
+      "evidence": "Full API dump downloaded and split for Studio 0.749.0.7491426 with Luau 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-071",
+      "file": "SKILL.md",
+      "quote": "`create.roblox.com/docs/studio/mcp` lists **30 tools**. Studio **0.748.0.7481526** exposes **39**",
+      "status": "false",
+      "kind": "number",
+      "source": "create.roblox.com/docs/studio/mcp + Studio 0.748.0.7481526",
+      "evidence": "Superseded in Studio 0.749.0.7491426 (2026-12-06): live Studio MCP exposes 41 tools (+list_plugin_actions, +open_plugin; studio/mcp.md 2026-11-24 still lists 30).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-072",
+      "file": "SKILL.md",
+      "quote": "and diffed against 0.748 on **2026-12-06**, with every developer-visible change run in Studio",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "0.748->0.749 dump diffed on 2026-12-06 and every developer-visible change probed in Studio 0.749 across Plugin, Server, Client, and Actor.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-073",
+      "file": "SKILL.md",
+      "quote": "0.749. 968 classes / 667 enums; locally, 273 class files named `*Service` (354 classes carry the",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Measured on 0.749.0.7491426 dump: 968 classes, 667 enums, 273 class files named *Service, 354 classes with Service tag.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-074",
+      "file": "SKILL.md",
+      "quote": "`Service` tag) and 48 deprecated classes (585 deprecated members). Official docs checked through",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump + creator-docs (2026-12-06)",
+      "evidence": "Measured on 0.749.0.7491426 dump: 48 deprecated classes and 585 deprecated members; official docs checked through 2026-12-06.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-075",
+      "file": "SKILL.md",
+      "quote": "2026-12-06. Newly usable in 0.749: `if local` / `if const` & `while local` graduated across all",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 + clientsettingscdn (2026-12-06)",
+      "evidence": "FFlagLuauExperimentalIfLocalSyntax2 and FFlagLuauExperimentalWhileLocalSyntax are True across all 6 apps (FFlagLuauIfLocalBetaFeature=False); compiled & executed in real Script and LocalScript.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-076",
+      "file": "SKILL.md",
+      "quote": "`create.roblox.com/docs/studio/mcp` lists **30 tools**. Studio **0.749.0.7491426** exposes **41**",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 live MCP + studio/mcp.md (2026-11-24)",
+      "evidence": "studio/mcp.md lists 30 tools; live Studio 0.749.0.7491426 exposes 41 tools (+list_plugin_actions, +open_plugin).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-077",
+      "file": "SKILL.md",
+      "quote": "`save_place` | Save open place (Ctrl+S equivalent; creates Roblox version or writes local file; **never publishes**; don't call every edit)",
+      "status": "docs",
+      "kind": "negative",
+      "source": "save_place.json",
+      "evidence": "Schema: saves open place (creates Roblox version or local .rbxl/.rbxlx), returns Saved/NotNeeded/NeedsUserAction/Busy/Failed; never publishes.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-078",
+      "file": "SKILL.md",
+      "quote": "`video_capture` | Record playtest video (`Client` only; returned `Target is not reachable` in 0.748.0.7481526 — keep `screen_capture` primary)",
+      "status": "false",
+      "kind": "negative",
+      "source": "video_capture.json + Studio 0.748.0.7481526",
+      "evidence": "Fixed in Studio 0.749.0.7491426 (2026-12-06): video_capture in Play Client returned status \"completed\", warnings [], and local mp4 + manifest.json + pts.json paths.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-079",
+      "file": "SKILL.md",
+      "quote": "`auto_setup_avatar` and three skill-authoring tools, `list_skills`, `create_skill` and `edit_skill`",
+      "status": "false",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Superseded in Studio 0.748.0.7481526: list_skills renamed to list_roblox_skills and skill renamed to get_roblox_skill; total tools 39.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-080",
+      "file": "SKILL.md",
+      "quote": "`character_navigation` | Move character to a position or instance path (`Client` only; requires walkable navmesh)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "character_navigation.json + Studio 0.748.0.7481526",
+      "evidence": "Schema: Client only. Studio 0.748 run failed without navmesh path and succeeded on walkable terrain.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-081",
+      "file": "SKILL.md",
+      "quote": "`user_mouse_input` / `user_keyboard_input` | Simulate ordered mouse/keyboard actions (`Client` only)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "user_mouse_input.json + user_keyboard_input.json",
+      "evidence": "Schemas: Client only; user_keyboard_input verified driving KeyCode.F during Studio 0.748 playtest.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-082",
+      "file": "SKILL.md",
+      "quote": "| `generate_scene` | Generate models/parts in an optional bounding box; **runs the generated script in the DataModel** |",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Live schema + Studio 0.748 run (~80s, inserted GeneratedLayout Script + Model).",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-083",
+      "file": "SKILL.md",
+      "quote": "| `generate_avatar` / `auto_setup_avatar` | Generate & upload persistent rigged R15 avatar, or rig static Model (3–5 min) |",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Live schemas read 2026-11-05; the tools were not run (they spend quota and create assets).",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-084",
+      "file": "SKILL.md",
+      "quote": "`segment_mesh` | Split a **single `MeshPart`** into ≤5 named parts (errors `SegmentRequiresSingleMeshPart` on multi-part Models)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "segment_mesh.json + Studio 0.748.0.7481526",
+      "evidence": "Schema: <=5 named parts. Studio 0.748.0.7481526: single child MeshPart succeeded (~41s); multi-MeshPart Model failed SegmentRequiresSingleMeshPart.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-085",
+      "file": "SKILL.md",
+      "quote": "`video_capture` | Record playtest video (`Client` only; working in 0.749.0.7491426 — pair with `screen_capture` for targeted frames)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 live MCP (2026-12-06)",
+      "evidence": "video_capture tested in Play Client on Studio 0.749.0.7491426: returned status \"completed\", warnings [], and local mp4 + manifest.json + pts.json paths.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-086",
+      "file": "SKILL.md",
+      "quote": "disclosure — load only what the task needs) **and** built-in Studio `rbx-*` skill. Read the",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Progressive disclosure routing instruction.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-087",
+      "file": "SKILL.md",
+      "quote": "`generate_animation` | Generate R15+ animation from `textPrompt` (1–30s) or upscale R6 `inputAssetId`",
+      "status": "docs",
+      "kind": "number",
+      "source": "generate_animation.json + studio/mcp.md",
+      "evidence": "Schema: textPrompt or R6 inputAssetId, duration 1-30s (studio/mcp.md says up to 10s).",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-088",
+      "file": "SKILL.md",
+      "quote": "`wait_job_finished` | Await `jobId` from `async: true`; **45 s** per-call cap for external MCP clients (loop while `status == \"Running\"`)",
+      "status": "studio",
+      "kind": "number",
+      "source": "wait_job_finished.json + Studio 0.748.0.7481526",
+      "evidence": "Schema: timeout defaults 600s, capped at 45s for external MCP clients; generative jobs ran 24-107s requiring polling.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-089",
+      "file": "SKILL.md",
+      "quote": "The docs page lists **26 tools**. The build observed 2026-11-07 (Studio 0.746.0.7461269) exposed",
+      "status": "false",
+      "kind": "number",
+      "source": "Live MCP tool list and schemas, Studio 0.746.0.7461269, 2026-11-07",
+      "evidence": "Superseded on 2026-11-23 (Studio 0.748.0.7481526): docs page lists 30 tools and live Studio exposes 39.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-090",
+      "file": "SKILL.md",
+      "quote": "`http_get` | Fetch Roblox docs **from allowlist** (`.md` or `llms.txt` only)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "http_get.json",
+      "evidence": "Schema allowlist: create.roblox.com/docs and github.com/Roblox/libmp ending in .md or llms.txt only.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-091",
+      "file": "SKILL.md",
+      "quote": "`get_studio_state` | Play state **and which `datamodel_type` values are currently available**",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "search_game_tree with datamodel_type Edit during a playtest returned 'Edit datamodel is not available in Play mode'; get_studio_state listed Client, Server.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "SKILL-092",
+      "file": "SKILL.md",
+      "quote": "`submit_feedback` | Send ≤4000-byte feedback on Studio/MCP tools (never include source code, PII, or credentials; respect user opt-out)",
+      "status": "docs",
+      "kind": "negative",
+      "source": "submit_feedback.json",
+      "evidence": "Schema: feedback <=4000 bytes; safety rules forbid source code/PII/credentials and respect opt-out.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-093",
+      "file": "SKILL.md",
+      "quote": "Luau syntax, types, `if local`/`while local` GA, `@noinline` (Studio-only), `coroutine.finally` | `references/luau-fundamentals.md`",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Reference routing table row for references/luau-fundamentals.md.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-094",
+      "file": "SKILL.md",
+      "quote": "`BanAsync`, `ModerationResultLabel`, `DeviceTrustLevel`/`IntegrityService`, Scoped UserIds, Script Capabilities & Sandboxing *(read only for moderation/trust/sandboxing)* | `references/moderation-and-sandboxing.md`",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Reference routing table row for references/moderation-and-sandboxing.md.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-095",
+      "file": "SKILL.md",
+      "quote": "Parallel Luau & Actors, MicroProfiler/LibMP, `HeapProfilerService`, `SceneAnalysisService` *(read only for multithreading/profiling)* | `references/parallel-luau-and-profiling.md`",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Reference routing table row for references/parallel-luau-and-profiling.md.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-096",
+      "file": "SKILL.md",
+      "quote": "Apply minimal exact-match fix (`multi_edit` in `Edit` datamodel) and verify via playtest (`0` errors, `0` new warnings)",
+      "status": "advice",
+      "kind": "negative",
+      "source": "SKILL.md workflow",
+      "evidence": "",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-097",
+      "file": "SKILL.md",
+      "quote": "Local concept image → `store_image` (≤5 MB png/jpg → `IMAGEID_`) → `generate_procedural_model` / `generate_mesh` / `generate_material` / `generate_animation` (`async: true` → loop `wait_job_finished` while `status == \"Running\"`, 45s per-call cap). Duplicate before `generate_texture`; pass a single `MeshPart` to `segment_mesh`.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.748.0.7481526 + MCP schemas",
+      "evidence": "Verified end-to-end in Studio 0.748.0.7481526: store_image (~3s) -> generate_* (24-107s) -> wait_job_finished loop; segment_mesh single MeshPart (~41s).",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "SKILL-098",
+      "file": "SKILL.md",
+      "quote": "Deprecated APIs, modern replacements, & recent Engine `0.747–0.749` changes | `references/legacy-migration.md`",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Reference routing table row for references/legacy-migration.md.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-099",
+      "file": "SKILL.md",
+      "quote": "Archived `0.723–0.746` per-release API dump history *(read only when checking older 0.723–0.746 changes)* | `references/engine-release-history.md`",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Reference routing table row for references/engine-release-history.md.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-100",
+      "file": "SKILL.md",
+      "quote": "**0.749.0.7491426**: the full dump is **8,915,032 bytes**; the **968** split class files run",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Measured on 0.749.0.7491426: full dump is 8,915,032 B; 968 split class files run 101 B min, 2,064 B median, 4,913 B mean, 107,211 B max.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "SKILL-101",
+      "file": "SKILL.md",
+      "quote": "Add `--!strict` physics/gameplay scripts (`multi_edit`), then `start_stop_play` → `character_navigation` / `user_keyboard_input` / `user_mouse_input` → `execute_luau` (`Server`/`Client` attribute assertions) → `screen_capture` / `video_capture` (working in Play `Client` on 0.749) → stop playtest → `save_place` only when asked.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 MCP playtest (2026-12-06)",
+      "evidence": "Playtest workflow verified in Studio 0.748-0.749; video_capture verified working in Play Client on Studio 0.749.0.7491426.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "false-263-services",
+      "file": "SKILL.md",
+      "quote": "263 services /",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "263 is the count of classes named *Service; 343 classes carry the Service tag (dump 0.742).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-context7-query-docs",
+      "file": "SKILL.md",
+      "quote": "no `query-docs` tool",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "upstash/context7 README (2026-10-11) lists query-docs as the second tool.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-multi-edit-read",
+      "file": "SKILL.md",
+      "quote": "`script_read` first or the call simply fails.",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "multi_edit on a never-read script succeeded (2026-10-11, Studio 0.742).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    }
+  ]
+}

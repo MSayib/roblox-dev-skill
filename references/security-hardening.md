@@ -8,6 +8,12 @@
 > https://create.roblox.com/docs/en-us/scripting/security/defensive-design  
 > https://create.roblox.com/docs/en-us/scripting/security/third-party-vulnerabilities
 
+> **Companion reference:** For `Players:BanAsync` & device blocking, `Player.DeviceTrustLevel` &
+> `IntegrityService`, `Enum.ModerationResultLabel` (updated in Engine 0.749), Scoped User IDs, and
+> Script Capabilities / `Workspace.SandboxedInstanceMode` (`NotScriptable`), see
+> [moderation-and-sandboxing.md](moderation-and-sandboxing.md). For the **Agent → Studio** MCP
+> trust boundary, see [agent-safety.md](agent-safety.md).
+
 ## Table of Contents
 
 1. [Core Principle: Never Trust the Client](#1-core-principle-never-trust-the-client)
@@ -17,11 +23,9 @@
 5. [Anti-Cheat Design Philosophy](#5-anti-cheat-design-philosophy)
 6. [Rate Limiting](#6-rate-limiting)
 7. [Data Protection](#7-data-protection)
-8. [Script Security](#8-script-security)
+8. [Third-Party Asset Security](#8-third-party-asset-security)
 9. [Complete Example: Secure RemoteEvent Handler](#9-complete-example-secure-remoteevent-handler)
-10. [BanAsync API + Device Blocking](#10-banasync-api--device-blocking)
-11. [Scoped User Identifiers Warning](#11-scoped-user-identifiers-warning)
-12. [Changelog (through August 2026)](#12-changelog-through-august-2026)
+10. [Secure Coding Checklist](#10-secure-coding-checklist)
 
 ---
 
@@ -232,6 +236,8 @@ For movement validation, the server can employ heuristics to detect impossible b
 - Use leaky-bucket accumulators for burst tolerance with sustained violation detection
 - Account for network latency by averaging position updates over time
 - Build exemption systems for legitimate teleport mechanics
+- Pair sustained detections with `Players:BanAsync` + `ApplyDeviceBlock` and `Player.DeviceTrustLevel`
+  gating (see [moderation-and-sandboxing.md](moderation-and-sandboxing.md))
 
 ### Server Authority (full release 2026-07-09)
 
@@ -256,7 +262,7 @@ callback `Instance.new` / `Clone` work but `Destroy()` and re-parenting error, s
 `RunService.PostSimulation`; `Humanoid:EquipTool()` / `UnequipTools()` cannot be called there,
 and Tools are "not fully supported" yet; `RunService:GetPredictionStatus()` tells a client
 whether an instance is predicted. `BindToSimulationParallel` runs from a script under an `Actor`
-(*tested* 2026-11-07; see `performance-optimization.md`).
+(*tested* 2026-11-07; see [parallel-luau-and-profiling.md](parallel-luau-and-profiling.md)).
 
 Heuristic checks (rubber-banding, speed checks, below) still work without it; Server Authority
 removes the class of exploits they guess at, such as speed hacks, at the engine level.
@@ -420,61 +426,20 @@ before loading, preventing data corruption from dual-sessions.
 
 ---
 
-## 8. Script Security
-
-### Third-Party Asset Risks
+## 8. Third-Party Asset Security
 
 Per Roblox docs: *"Third-party assets from the Creator Store are a common source of
 security risks, as they can contain malicious scripts called backdoors."*
 
-**Best practices:**
-- **Sandbox third-party models**: Set `Sandboxed = true` on inserted models and configure
-  minimal `Capabilities` (avoid granting `Network`, `DataStore`, `AssetRequire`)
-
-  > ⚠️ **`Sandboxed = true` does nothing on its own.** Script capabilities are **experimental and
-  > available as a client beta** (official docs, re-read 2026-10-11), and the whole system is **off by
-  > default**. You must first change `Workspace.SandboxedInstanceMode` from `Default` to
-  > `Experimental` in the Properties window — it is `NotScriptable`, so no script can flip it (unlike
-  > `Sandboxed` and `Capabilities`, which a script can set); only then does marking a `Model` / `Folder` / `Script` as `Sandboxed` constrain
-  > anything. An earlier version of this file gave the advice without the prerequisite, which reads
-  > as protection you do not actually have.
-  >
-  > When it *is* enabled, a violation raises an error naming the missing capability, e.g.
-  > `The current thread cannot call 'GetSecret' (lacking capability Network)`. Capabilities cover
-  > execution control (`RunClientScript`, `RunServerScript`), instance access
-  > (`AccessOutsideWrite`), Luau functionality, and engine API access. Anything not listed in the
-  > docs is unavailable and errors as an `Unassigned` capability.
-  >
-  > Source: https://create.roblox.com/docs/en-us/scripting/capabilities
-  >
-  > **"Configure minimal Capabilities" is only actionable if you know what ordinary code needs.**
-  > Derived by auditing this skill's own examples against the 0.740 dump. In Studio 0.742 a plain
-  > server Script assigned `humanoid.Health`, `ProcessReceipt` and `OnServerInvoke` without error
-  > (`OnClientInvoke` was not run). Each of these is a
-  > `Security: None` member that nonetheless carries a `Capabilities.Write` requirement, so it works
-  > normally today and **breaks inside a sandboxed container** unless you grant the capability:
-  >
-  > | Ordinary thing you do | Capability the sandbox will demand |
-  > |---|---|
-  > | `humanoid.Health = n` — any damage or healing | `AvatarBehavior` |
-  > | `MarketplaceService.ProcessReceipt = f` — developer products | `Monetization` |
-  > | `remoteFunction.OnServerInvoke = f` / `.OnClientInvoke` | `RemoteEvent` |
-  >
-  > `PluginOrOpenCloud` is different and does **not** belong in this table: an ordinary, unsandboxed
-  > game Script does not hold it either. In Studio 0.742 a plain server Script writing
-  > `part.CollisionFidelity`, `Workspace.StreamingEnabled` or `Lighting.LightingStyle` fails with
-  > `lacking capability PluginOrOpenCloud`, so those members are plugin-only (an earlier version
-  > listed `CollisionFidelity` here as working normally outside a sandbox).
-  >
-  > So a sandboxed third-party model that is *supposed* to deal damage still needs
-  > `AvatarBehavior`, and one that legitimately talks to your systems needs `RemoteEvent`. Grant the
-  > narrow capability the model actually requires; do not grant `Network`, `DataStore`, or
-  > `AssetRequire` to reach it. Re-derive this table after any engine update with
-  > `~/RobloxDocs/scripts/audit-skill-examples.py` (section B).
-
-- **Inspect all scripts** in third-party assets before use
-- **Watch for obfuscated code** or whitespace that hides malicious code off-screen
-- **Favor highly-rated** community assets, but remember popularity doesn't guarantee safety
+**Review checklist before keeping any third-party model or plugin:**
+- **Inspect every script** (`Script`, `LocalScript`, `ModuleScript`) inside inserted assets before running
+- **Watch for obfuscated code**, `require(assetId)` calls, or horizontal whitespace hiding code off-screen
+- **Favor highly rated** community assets, but never treat popularity as a safety guarantee
+- **Sandbox third-party models** with `Sandboxed = true` and minimal `Capabilities` — remembering
+  that `Sandboxed = true` does nothing unless `Workspace.SandboxedInstanceMode` (`NotScriptable`)
+  is flipped to `Experimental` in Studio's Properties window. See
+  [moderation-and-sandboxing.md §5](moderation-and-sandboxing.md#5-script-capabilities--instance-sandboxing)
+  for the required capability table and `PluginOrOpenCloud` rules.
 
 ---
 
@@ -561,222 +526,15 @@ end)
 
 ---
 
-## 10. BanAsync API + Device Blocking
+## 10. Secure Coding Checklist
 
-> **Added**: June 2026 — `ApplyDeviceBlock` parameter for `Players:BanAsync()`
+Before shipping any client → server interaction, confirm:
 
-The `Players:BanAsync()` API now supports an `ApplyDeviceBlock` parameter that applies
-a **24-hour device-level block** in addition to the standard account ban. This makes it
-significantly harder for banned exploiters to rejoin on alt accounts from the same machine.
-
-**Current limitations:**
-- Device blocking is **desktop only** (Windows and macOS) since June 2026
-- The device block lasts **24 hours** regardless of the ban `Duration`
-- Mobile and console device blocking is not yet supported
-
-### Usage Example
-
-```luau
---!strict
--- Server Script in ServerScriptService
-local Players = game:GetService("Players")
-
-local function banPlayerWithDeviceBlock(player: Player, reason: string, privateReason: string)
-    local success, err = pcall(function()
-        Players:BanAsync({
-            UserIds = {player.UserId},
-            ApplyToUniverse = true,
-            Duration = -1, -- permanent ban
-            DisplayReason = reason,
-            PrivateReason = privateReason,
-            ApplyDeviceBlock = true, -- NEW: 24hr device block
-        })
-    end)
-
-    if not success then
-        warn("BanAsync failed for", player.UserId, ":", err)
-    end
-end
-
--- Example: called from an anti-cheat detection system
-local function onSpeedHackDetected(player: Player)
-    banPlayerWithDeviceBlock(
-        player,
-        "Exploiting",
-        "Speed hack detected by server-side heuristic"
-    )
-end
-```
-
-> **Note**: Always wrap `BanAsync` in `pcall()` — it is a yielding function that can fail
-> due to network issues or rate limits. Log failures for manual review.
-
-### Integration with Anti-Cheat
-
-Combine device blocking with the heuristic detection patterns from
-[Section 5](#5-anti-cheat-design-philosophy) for a layered approach:
-
-1. **Detect** via server-side heuristics (speed checks, position validation)
-2. **Confirm** with multiple violation thresholds (avoid false positives)
-3. **Ban + Device Block** using `BanAsync` with `ApplyDeviceBlock = true`
-4. **Log** the ban reason and detection metadata for review
-
-### Kick messages, device trust, and chat-triggered admin commands
-
-- **A `Player:Kick()` message sent from the server is capped at 500 bytes.** Per the `Player`
-  reference (2026-10-21), a longer message is discarded and the player sees the default notice.
-  The limit is bytes, not characters, so emoji and non-Latin text reach it sooner. Not measured
-  here; keep kick reasons short.
-- **Device trust shipped in engine 0.745** (`Player.DeviceTrustLevel`, `IntegrityService`); see
-  *Device trust* below.
-- **Chat admin commands that parse `Player.Chatted` or `TextChatMessage.Text` stop working
-  under platform-integrated chat**, which the docs make mandatory from May 2027. In a test with
-  it enabled, `Player.Chatted` did not fire at all. Use `TextChatCommand`, check the caller's
-  `TextSource.UserId` on the server, and see `networking.md` →
-  [Text Chat and Platform-Integrated Chat](networking.md#text-chat-and-platform-integrated-chat).
-
----
-
-### Device trust (`IntegrityService`, engine 0.745)
-
-Since 0.745 the engine rates each player's **device** as they join. `Player.DeviceTrustLevel` is
-one of `Pending` (still checking; everyone starts here), `Unknown` (unsupported platform or a
-Roblox-side error), `None` (failed, or a platform often used for cheating), `Standard` (some
-checks passed) or `Full` (all passed). Roblox takes no action itself: you decide, per feature, what
-each level allows. Official guide: https://create.roblox.com/docs/scripting/security/device-trust
-
-What was run in Studio 0.745 (2026-10-29):
-
-- In a playtest the level is `Pending` on the server and on the player's own client, did not
-  change in 12 s, and `IntegrityService.EvaluatePlayerDeviceTrust` was **never called**. The docs
-  say Roblox does not check devices in Studio, so **nothing you gate on trust can be tested in
-  Studio** except through the branch shown below.
-- Assigning the callback from a LocalScript fails `EvaluatePlayerDeviceTrust can only be assigned
-  on the server`. Other clients see `Pending` for everyone (*docs*), so decide on the server.
-- Values: `Pending = 0`, `Unknown = 1`, `None = 2`, `Standard = 3`, `Full = 4`. **Never compare
-  them as numbers**: `Unknown` sorts below `None`, so `level.Value > None.Value` also shuts out
-  every Windows, Mac, iOS, Xbox and PlayStation player, who all report `Unknown` until Roblox
-  supports those platforms (only Android, Chromebook and Meta Quest are checked; a web browser
-  reports `None`). List the levels you allow.
-
-From the docs, not observable in Studio: the level changes **once**, after `PlayerAdded`, and can
-stay `Pending` all session, so treat `Pending` as untrusted. The callback runs once per player
-when the level is known, can yield but times out after about 10 s (then the player is accepted),
-and returns `{ Action = Enum.PlayerDeviceTrustDecision.Accept | Reject, Message = "..." }`. A
-`nil` return, a bad table or an error also **accepts**. Its second argument `measures` has the
-booleans `IsPlatformVersionSecure`, `IsPlatformBootSecure` and `IsAppSecure`; a measure is also
-`true` when it is not available, so check the level first. Reject only in the callback, never
-from `PlayerAdded` (the level is not known yet). Creator Hub → **Safety → Anti-cheat** estimates
-how many of your players each level covers. It rates the device, **not the player**: server-side
-validation (§1–§3) is still what stops exploits.
-
-<!-- skilltest: expect device-trust-policy -->
-```lua
---!strict
--- Server Script in ServerScriptService: gate trading by device trust, and reject only
--- devices that failed the check. Pending (still checking, or Studio) is never trusted.
-local IntegrityService = game:GetService("IntegrityService")
-local RunService = game:GetService("RunService")
-
-local IS_STUDIO = RunService:IsStudio()
-
-local TRADE_TRUST_LEVELS: { [Enum.PlayerDeviceTrustLevel]: boolean } = {
-	[Enum.PlayerDeviceTrustLevel.Unknown] = true, -- unsupported platforms, e.g. Windows today
-	[Enum.PlayerDeviceTrustLevel.Standard] = true,
-	[Enum.PlayerDeviceTrustLevel.Full] = true,
-}
-
-local function isTradeAllowed(level: Enum.PlayerDeviceTrustLevel): boolean
-	return TRADE_TRUST_LEVELS[level] == true
-end
-
-local function canTrade(player: Player): boolean
-	-- Roblox does not check devices in Studio: the level stays Pending there
-	if IS_STUDIO then
-		return true
-	end
-	return isTradeAllowed(player.DeviceTrustLevel)
-end
-
-type TrustDecision = { Action: Enum.PlayerDeviceTrustDecision, Message: string? }
-
--- Runs once per player, when the level is known (never in Studio)
-local function evaluateDeviceTrust(player: Player, measures: { [string]: boolean }): TrustDecision
-	if player.DeviceTrustLevel == Enum.PlayerDeviceTrustLevel.None then
-		return {
-			Action = Enum.PlayerDeviceTrustDecision.Reject,
-			Message = "This game can't verify your device.",
-		}
-	end
-	return { Action = Enum.PlayerDeviceTrustDecision.Accept }
-end
-
-IntegrityService.EvaluatePlayerDeviceTrust = evaluateDeviceTrust
-```
-
-Call `canTrade` on the server before every trade (both players), and tell the client which
-features to show; a LocalScript check is bypassable. The Studio branch lets you playtest the rest
-of the feature; test the policy itself by calling `isTradeAllowed` with each level.
-
----
-
-## 11. Scoped User Identifiers Warning
-
-> [!WARNING]
-> Roblox is introducing **domain-scoped user IDs**: a player gets a different user ID in each
-> game, but only in games they first visit after the rollout. The June 2026 roadmap put the
-> rollout in October 2026; a staff update on 2026-09-01 delayed it, promising a new timeline in
-> October, and none had been posted by 2026-10-11 (DevForum topic 4677155). Opt-in testing is
-> available now. This affects cross-game systems; check the announcement for the current date.
-> Re-checked 2026-10-29: no new staff post; the official page (rewritten 2026-10-23) says scoped
-> IDs "have not rolled out broadly yet" and adds **groups** as a third domain. See
-> `legacy-migration.md` → *Scoped User Identifiers* for the `UserId` / `User.Id` mismatch Studio
-> still shows.
-
-### What Changes
-
-- Each player will have a **different user ID per experience** (domain-scoped)
-- The scoped ID is stable within a single experience (same player always gets the same
-  scoped ID in your game)
-- Standard `DataStoreService` patterns **still work** — `player.UserId` within your
-  experience will be consistent
-
-### What Needs Adaptation
-
-- **Cross-game ban systems**: If you maintain a shared ban list across multiple experiences
-  using raw `UserId` values, those IDs will no longer match across games
-- **Cross-experience analytics**: Any system that correlates players across different
-  experiences by `UserId` will need to use the new scoped identifier APIs
-- **Universe-wide bans via `BanAsync`**: The `ApplyToUniverse = true` flag should continue
-  to work as Roblox handles the mapping internally, but verify with latest docs
-
-### Recommended Actions
-
-1. **Audit** any code that stores or compares `UserId` values across different experiences
-2. **Avoid** hardcoding `UserId` values in cross-game configurations
-3. **Consult** the latest official documentation for migration guidance:
-   https://create.roblox.com/docs
-4. **Test** your DataStore key patterns — keys like `"Player_" .. userId` within a single
-   experience will continue to work as expected
-
-```luau
---!strict
--- Standard single-experience DataStore pattern — still works with scoped IDs
-local DataStoreService = game:GetService("DataStoreService")
-local playerStore = DataStoreService:GetDataStore("PlayerData")
-
-local function getPlayerKey(player: Player): string
-    -- player.UserId is scoped but stable within this experience
-    return "Player_" .. tostring(player.UserId)
-end
-```
-
----
-
-## 12. Changelog (through August 2026)
-
-| Date | Change | Section |
-|------|--------|---------|
-| June 2026 | `BanAsync` gains `ApplyDeviceBlock` param (24hr, desktop only) | [§10](#10-banasync-api--device-blocking) |
-| July 2026 | Server Authority full release (2026-07-09); client beta had started 2026-04-30 | [§5](#5-anti-cheat-design-philosophy) |
-| Delayed (was October 2026) | Scoped user identifiers rollout — domain-scoped IDs per game; new timeline promised for October | [§11](#11-scoped-user-identifiers-warning) |
+- [ ] **Server authority:** Client sends *intent* (`CollectCoin`, `FireWeapon`), never *outcome* (`AddCoins`, `DealDamage`)
+- [ ] **Type + NaN/Inf checks:** Every remote parameter uses `typeof()`, `n == n`, `math.abs(n) ~= math.huge`, and `utf8.len()` for stored strings
+- [ ] **Instance ancestry checks:** Instance parameters verify `typeof(v) == "Instance"` and `:IsDescendantOf(expectedFolder)`
+- [ ] **State & distance checks:** Server checks `Humanoid.Health > 0`, ownership, and server-side distance from `HumanoidRootPart`
+- [ ] **Rate limiting with `os.clock()`:** Token bucket or cooldown uses `os.clock()` (never `time()`) and cleans up on `Players.PlayerRemoving`
+- [ ] **Container hygiene:** Zero secrets, server logic, or `RunService:IsServer()` branches in `ReplicatedStorage` or `Workspace`
+- [ ] **Atomic persistence:** `UpdateAsync` + session locking for currencies/trades; never `GetAsync` → `SetAsync`
+- [ ] **Moderation & sandboxing:** Banning, device trust, scoped IDs, and sandboxing follow [moderation-and-sandboxing.md](moderation-and-sandboxing.md)

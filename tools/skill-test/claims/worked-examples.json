@@ -1,0 +1,344 @@
+{
+  "claims": [
+    {
+      "id": "false-context7-get-library-docs",
+      "file": "references/worked-examples.md",
+      "quote": "`resolve-library-id` → `get-library-docs`",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "upstash/context7 README (2026-10-11) no longer lists get-library-docs.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-001",
+      "file": "references/worked-examples.md",
+      "quote": "sample onto a task it does not fit:",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-002",
+      "file": "references/worked-examples.md",
+      "quote": "**Verification** | How you know it worked. A sample that stops at \"code written\" is not done",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-003",
+      "file": "references/worked-examples.md",
+      "quote": "**Do not stop at generated code.** Every example ends in a verification step. If MCP is not",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-004",
+      "file": "references/worked-examples.md",
+      "quote": "**Decide where authority lives before writing anything.** The client sends *intent*, never",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-005",
+      "file": "references/worked-examples.md",
+      "quote": "reject the unhappy path. Fire it **from the Client datamodel**: a server cannot raise its own",
+      "status": "studio",
+      "kind": "negative",
+      "source": "metadata.json 2.16.0 verified_by (worked-example verifications run in Studio 0.742)",
+      "evidence": "Server cannot raise its own OnServerEvent; fired from the Client datamodel (2.16.0).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-006",
+      "file": "references/worked-examples.md",
+      "quote": "string, `nil`, a table, a `Part` from outside `coinFolder`, and 50 calls in a loop at a coin out of",
+      "status": "studio",
+      "kind": "number",
+      "source": "metadata.json 2.16.0 verified_by (worked-example verifications run in Studio 0.742)",
+      "evidence": "Junk payloads run as listed (2.16.0).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-007",
+      "file": "references/worked-examples.md",
+      "quote": "in Studio 0.742, 2026-10-11: all junk rejected, the valid claim accepted, a second claim of the same",
+      "status": "studio",
+      "kind": "negative",
+      "source": "metadata.json 2.16.0 verified_by (worked-example verifications run in Studio 0.742)",
+      "evidence": "All junk rejected, valid claim accepted, second claim rejected.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-008",
+      "file": "references/worked-examples.md",
+      "quote": "coin rejected, no errors.)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "metadata.json 2.16.0 verified_by (worked-example verifications run in Studio 0.742)",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-028",
+      "file": "references/worked-examples.md",
+      "quote": "**A handler returns `true` only once the item is really granted.** Roblox's own sample checks",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs production/monetization/developer-products.md; MarketplaceService.yaml",
+      "evidence": "Official sample: pcall(handler, ...) then \"if success then\"; warning: handlers \"must return true\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-029",
+      "file": "references/worked-examples.md",
+      "quote": "only that the handler did not *error* (`if success then`), although the warning under it says",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs production/monetization/developer-products.md; MarketplaceService.yaml",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-030",
+      "file": "references/worked-examples.md",
+      "quote": "purchase each time the player joins, and a purchase only counts as resolved once",
+      "status": "docs",
+      "kind": "negative",
+      "source": "MarketplaceService.yaml ProcessReceipt",
+      "evidence": "Called for unresolved purchases when \"A user joins the server\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-031",
+      "file": "references/worked-examples.md",
+      "quote": "retried when the player next joins; it is never refunded or dropped by that answer.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "MarketplaceService.yaml ProcessReceipt",
+      "evidence": "\"Unresolved developer product purchases are not removed or refunded\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-032",
+      "file": "references/worked-examples.md",
+      "quote": "(Run exactly this way in Studio 0.742, 2026-10-11, against a real DataStore: all five matched.) Use",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio harness expectations 2026-10-11; metadata.json 2.16.0 verified_by (worked-example verifications run in Studio 0.742)",
+      "evidence": "expect/receipt-idempotent.luau 5/5 PASS in the harness (2026-10-11).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-033",
+      "file": "references/worked-examples.md",
+      "quote": "`PurchaseId`s with a `test-` prefix so they cannot collide with real purchases.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-034",
+      "file": "references/worked-examples.md",
+      "quote": "**Never edit a migration that has shipped**; add the next step. Old saves still pass through it.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-035",
+      "file": "references/worked-examples.md",
+      "quote": "newer server already upgraded. It must not \"fix\" it down or save over it: reject the load.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio harness expectations 2026-10-11",
+      "evidence": "expect/schema-migrates: a v4 save errors.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-036",
+      "file": "references/worked-examples.md",
+      "quote": "**A failed read is not an empty save.** Never fall back to defaults when `GetAsync` errors, or",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-037",
+      "file": "references/worked-examples.md",
+      "quote": "`Coins` key; a v3 save comes back unchanged; a v4 save errors. Then round-trip one save through a",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio harness expectations 2026-10-11",
+      "evidence": "expect/schema-migrates 11/11 PASS; load-new-player 2/2.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-038",
+      "file": "references/worked-examples.md",
+      "quote": "way in Studio 0.742, 2026-10-11: all four matched.)",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio harness expectations 2026-10-11; metadata.json 2.16.0 verified_by (worked-example verifications run in Studio 0.742)",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-039",
+      "file": "references/worked-examples.md",
+      "quote": "never needs the server",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-040",
+      "file": "references/worked-examples.md",
+      "quote": "**The toggle is client-only.** Opening a menu changes nothing anyone else can see.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-041",
+      "file": "references/worked-examples.md",
+      "quote": "`true`, then `false`. (Run exactly this way in Studio 0.742, 2026-10-11, with the hierarchy above",
+      "status": "studio",
+      "kind": "number",
+      "source": "metadata.json 2.16.0 verified_by (worked-example verifications run in Studio 0.742)",
+      "evidence": "user_keyboard_input toggled the menu true then false (2.16.0).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-042",
+      "file": "references/worked-examples.md",
+      "quote": "`InputContext` is `Enabled` and that a higher-`Priority` context with `Sink` is not consuming the",
+      "status": "dump",
+      "kind": "negative",
+      "source": "API dump 0.742",
+      "evidence": "InputContext members Enabled, Priority, Sink.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-043",
+      "file": "references/worked-examples.md",
+      "quote": "Generating code and declaring the task done | Run the verification section. \"It compiles\" is not \"it works\"",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-044",
+      "file": "references/worked-examples.md",
+      "quote": "Testing only the happy path | The validation exists for the unhappy path — fire junk at it",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-045",
+      "file": "references/worked-examples.md",
+      "quote": "`multi_edit` during a playtest, or without `script_read` | `Edit` datamodel only; `old_string` is exact-match",
+      "status": "studio",
+      "kind": "negative",
+      "source": "MCP schema; multi_edit run 2026-10-11",
+      "evidence": "Edit only; exact match.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-047",
+      "file": "references/worked-examples.md",
+      "quote": "`wait_job_finished` at **45 s** per call while generative jobs run ~24–107 s, loop",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.748-0.749 live generative runs & wait_job_finished schema",
+      "evidence": "wait_job_finished is capped at 45 s per call for external MCP clients while generative jobs run ~24-107 s.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-051",
+      "file": "references/worked-examples.md",
+      "quote": "`.png` / `.jpg` / `.jpeg` (≤5 MB) → returns `IMAGEID_<id>`. (Never call `upload_image` for a",
+      "status": "docs",
+      "kind": "negative",
+      "source": "store_image.json + upload_image.json",
+      "evidence": "store_image accepts local png/jpg/jpeg <=5MB -> IMAGEID_<id>; upload_image accepts HTTP(S) URLs.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "worked-examples-052",
+      "file": "references/worked-examples.md",
+      "quote": "multi-MeshPart `Model` (fails with `SegmentRequiresSingleMeshPart`).",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.748.0.7481526 live segment_mesh run",
+      "evidence": "Passing a multi-MeshPart Model to segment_mesh fails with SegmentRequiresSingleMeshPart.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-053",
+      "file": "references/worked-examples.md",
+      "quote": "If calling `segment_mesh`, pass a **single `MeshPart`** (`instance_path`), never a",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.748.0.7481526",
+      "evidence": "Multi-MeshPart Model failed SegmentRequiresSingleMeshPart; single MeshPart succeeded (~41s).",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "worked-examples-054",
+      "file": "references/worked-examples.md",
+      "quote": "local `mp4` + `manifest.json` + `pts.json` paths — verified working in Studio `0.749.0.7491426`",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 live video_capture run (2026-12-06)",
+      "evidence": "video_capture in Play Client returned status \"completed\", warnings [], and local mp4 + manifest.json + pts.json paths.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-055",
+      "file": "references/worked-examples.md",
+      "quote": "`screen_capture` (keep primary over `video_capture`, which failed with `Target is not reachable`",
+      "status": "false",
+      "kind": "negative",
+      "source": "Studio 0.748.0.7481526",
+      "evidence": "Fixed in Studio 0.749.0.7491426 (2026-12-06): video_capture works in Play Client (status \"completed\", warnings []).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-057",
+      "file": "references/worked-examples.md",
+      "quote": "`ThickHits > 0`, and `PlayerTriggered == true`; `get_console_output` reports 0 errors;",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.748.0.7481526 physics_samples.luau",
+      "evidence": "Measured in Studio 0.748 playtest: ThinHits=0, ThickHits=6800, PlayerTriggered=true, 0 console errors.",
+      "checked": "2026-11-23"
+    }
+  ]
+}

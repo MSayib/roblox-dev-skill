@@ -315,6 +315,13 @@ end
 > **Important:** `SubscribeAsync` yields. Wrap in `pcall`. The returned
 > connection can be disconnected with `connection:Disconnect()`.
 
+### Cross-Server Queues (`QueueService` & `StandardQueue`, 0.739–0.749)
+
+For durable queue-style cross-server messaging (rather than best-effort pub/sub), `QueueService:GetStandardQueue()`
+returns a `StandardQueue` (`PublishAsync`, `SubscribeAsync`, `BatchCommitAsync`). In engine **`0.749.0.7491426`**:
+- `StandardQueue:PublishAsync` renamed parameter 1 from `data` to `messageValue`: `PublishAsync(messageValue, messageKey)`.
+- Added the `QueueMessage` class (`NotCreatable`; properties `Id`, `Key`, `PublishedAt`, and method `GetValue()`).
+
 ---
 
 ## Rate Limiting Patterns
@@ -458,7 +465,11 @@ do not build new features on reading chat text, even in a game that has not opte
   The docs page also lists `TextChatMessage.Translation` and `TextChatService.OnIncomingMessage`
   as unsupported; those two were not measured here.
 - **Chat commands go through `TextChatCommand`.** It is the one path that still receives the
-  command text, so admin and debug commands with arguments keep working:
+  command text, so admin and debug commands with arguments keep working. In engine **`0.749.0.7491426`**
+  (tested writable across Plugin, Server, Client, and Actor on `2026-12-06`), `TextChatCommand` gained
+  two useful properties:
+  - `TextChatCommand.DeliverMessage` (`boolean`, default `false`) — controls whether the triggering chat message is still delivered to the channel after matching the command.
+  - `TextChatCommand.MatchMode` (`Enum.TextChatCommandMatchMode`: `StartsWith`, `Exact`, `WholeWord`) — controls how aliases match player input.
 
 ```luau
 --!strict
@@ -640,6 +651,14 @@ with organized folders.
 **❌ Creating one RemoteEvent per action in LocalScripts:**
 Old pattern was clients creating their own remotes. The server should always
 create remotes, never the client.
+
+**❌ `SocialService` Call Invite / Phone Book APIs (newly `Deprecated` in engine 0.749):**
+Following the July 15, 2026 Roblox Connect sunset, `SocialService:PromptPhoneBook()`,
+`SocialService:CanSendCallInviteAsync()`, `SocialService.CallInviteStateChanged`,
+`SocialService.PhoneBookPromptClosed`, and `SocialService.OnCallInviteInvoked` are all tagged
+`Deprecated` in `0.749.0.7491426`. Remove any remaining call sites.
+
+> For content moderation, chat filtering enforcement, and sandboxing rules, see [`moderation-and-sandboxing.md`](moderation-and-sandboxing.md) (and [`input-action-system.md`](input-action-system.md) for client input bindings).
 
 ### Migration from Legacy Patterns
 

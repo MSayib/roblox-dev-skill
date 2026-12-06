@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Check the claims register (tools/skill-test/claims.json) against the skill's text.
+"""Check the claims register (tools/skill-test/claims/) against the skill's text.
 
 Usage:
-    check_claims.py [--dump PATH] [--seed] [--report PATH] [--strict]
+    check_claims.py [--register PATH] [--dump PATH] [--seed] [--report PATH] [--strict]
 
 The register lists every factual claim the skill makes that a reader could act on wrongly: what
 it says (`quote`, an exact substring of the line in `file`), and how it was verified:
@@ -34,7 +34,7 @@ import glob, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-REGISTER = os.path.join(HERE, 'claims.json')
+REGISTER = os.path.join(HERE, 'claims')
 DEFAULT_DUMP = os.path.expanduser('~/RobloxDocs/RobloxAPI/dumps/latest.json')
 STATUSES = ('studio', 'docs', 'dump', 'source', 'advice', 'unverified', 'false')
 
@@ -74,6 +74,73 @@ def quote_of(line):
     return norm(re.sub(r'^\s*(?:[-*>]|\d+\.)\s+', '', line).strip('| '))
 
 
+def stem_of(rel):
+    return os.path.splitext(os.path.basename(rel))[0]
+
+
+def load_register(path):
+    """Load the claims register from a directory of shard files or a single JSON file."""
+    if os.path.isdir(path):
+        meta_path = os.path.join(path, '_meta.json')
+        meta = {}
+        if os.path.isfile(meta_path):
+            with open(meta_path, encoding='utf-8') as f:
+                meta = json.load(f)
+        shard_paths = [
+            p for p in glob.glob(os.path.join(path, '*.json'))
+            if os.path.basename(p) != '_meta.json'
+        ]
+        shard_paths.sort(key=lambda p: (0 if os.path.basename(p) == 'SKILL.json' else 1, os.path.basename(p)))
+        claims = []
+        for sp in shard_paths:
+            with open(sp, encoding='utf-8') as f:
+                data = json.load(f)
+            claims.extend(data.get('claims', []))
+        return {
+            'about': meta.get('about', ''),
+            'api_not_members': meta.get('api_not_members', {}),
+            'claims': claims,
+        }
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def save_seeded_claims(register_path, register, added):
+    """Persist newly seeded claims to matching per-file shards or a single JSON register."""
+    if os.path.isdir(register_path):
+        by_stem = {}
+        for c in added:
+            by_stem.setdefault(stem_of(c['file']), []).append(c)
+        for stem, new_items in sorted(by_stem.items()):
+            shard_path = os.path.join(register_path, f'{stem}.json')
+            existing = []
+            if os.path.isfile(shard_path):
+                with open(shard_path, encoding='utf-8') as f:
+                    existing = json.load(f).get('claims', [])
+            merged = sorted(existing + new_items, key=lambda c: c['id'])
+            with open(shard_path, 'w', encoding='utf-8') as f:
+                json.dump({'claims': merged}, f, indent=2, ensure_ascii=False)
+                f.write('\n')
+    else:
+        with open(register_path, 'w', encoding='utf-8') as f:
+            json.dump(register, f, indent=2, ensure_ascii=False)
+            f.write('\n')
+
+
+def sanitize_report_quote(text):
+    """Neutralize relative markdown/anchor links and pipe characters for docs/claims.md tables."""
+    def _replace_link(m):
+        label, target = m.group(1), m.group(2).strip()
+        if target.startswith(('http://', 'https://', 'mailto:')):
+            return m.group(0)
+        if label.startswith('`') and label.endswith('`'):
+            return label
+        return f'`{label}`'
+
+    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', _replace_link, text)
+    return text.replace('|', '\\|')
+
+
 def load_dump(path):
     if not os.path.exists(path):
         return None
@@ -99,8 +166,8 @@ def find_member(dump, cls, name):
 
 def main(argv):
     opt = lambda k, d=None: argv[argv.index(k) + 1] if k in argv else d
-    with open(REGISTER, encoding='utf-8') as f:
-        register = json.load(f)
+    register_path = opt('--register', REGISTER)
+    register = load_register(register_path)
     claims = register['claims']
     text = {rel: prose_lines(rel) for rel in files()}
     joined = {rel: norm(' '.join(t for _, t in lines)) for rel, lines in text.items()}
@@ -143,20 +210,21 @@ def main(argv):
         per_file = {}
         for c in claims:
             per_file[c['file']] = per_file.get(c['file'], 0) + 1
+        added = []
         for rel, n, line in uncovered:
-            stem = os.path.splitext(os.path.basename(rel))[0]
+            stem = stem_of(rel)
             per_file[rel] = per_file.get(rel, 0) + 1
             cid = f'{stem}-{per_file[rel]:03d}'
             while cid in ids:
                 per_file[rel] += 1
                 cid = f'{stem}-{per_file[rel]:03d}'
             ids.add(cid)
-            claims.append(dict(id=cid, file=rel, quote=quote_of(line), status='unverified',
-                               kind='negative' if NEGATIVE.search(line) else 'number',
-                               source='', evidence='', checked=''))
-        with open(REGISTER, 'w', encoding='utf-8') as f:
-            json.dump(register, f, indent=1, ensure_ascii=False)
-            f.write('\n')
+            entry = dict(id=cid, file=rel, quote=quote_of(line), status='unverified',
+                         kind='negative' if NEGATIVE.search(line) else 'number',
+                         source='', evidence='', checked='')
+            claims.append(entry)
+            added.append(entry)
+        save_seeded_claims(register_path, register, added)
         print(f'seeded {len(uncovered)} high-risk lines as unverified')
         uncovered = []
 
@@ -214,7 +282,7 @@ def main(argv):
     if opt('--report'):
         out = ['# Claims register', '',
                '[← README](../README.md) · generated by `tools/skill-test/check_claims.py --report`; '
-               'edit `tools/skill-test/claims.json`, not this file.', '',
+               'edit `tools/skill-test/claims/*.json`, not this file.', '',
                'Every factual claim a reader could act on wrongly, with how it was verified. '
                '**studio**: run in Roblox Studio; **docs**: official documentation; **dump**: the API dump; '
                '**source**: Luau/Roblox source, release notes or published flags; **advice**: a recommendation, '
@@ -229,7 +297,7 @@ def main(argv):
         for c in claims:
             if c['status'] in ('unverified', 'advice'):
                 continue
-            q = c['quote'].replace('|', '\\|')
+            q = sanitize_report_quote(c['quote'])
             ev = (c.get('evidence') or '').replace('|', '\\|')
             src = f" ({c['source']})" if c.get('source') else ''
             out.append(f"| `{c['file']}`: {q[:160]} | {c['status']} | {ev}{src} |")

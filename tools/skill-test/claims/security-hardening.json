@@ -1,0 +1,524 @@
+{
+  "claims": [
+    {
+      "id": "false-scoped-october-security",
+      "file": "references/security-hardening.md",
+      "quote": "Starting October 2026, Roblox will begin rolling out",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "DevForum 4677155: delayed on 2026-09-01.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-server-authority-client-beta",
+      "file": "references/security-hardening.md",
+      "quote": "### Server Authority (Client Beta — Updated April 2026)",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Full release 2026-07-09 (DevForum 4727993).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-server-authority-quote",
+      "file": "references/security-hardening.md",
+      "quote": "The most reliable solution for preventing physics and movement exploits",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Quote not found in the current official pages.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-tokenbucket-time",
+      "file": "references/security-hardening.md",
+      "quote": "local now = time()",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "time() lagged os.clock() 0.36-0.44 s vs 3.0-3.2 s under load; the bucket refused a player at the allowed rate (Studio 0.742, twice).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-004",
+      "file": "references/security-hardening.md",
+      "quote": "[Core Principle: Never Trust the Client](#1-core-principle-never-trust-the-client)",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "security-hardening-007",
+      "file": "references/security-hardening.md",
+      "quote": "**Decompile** any replicated `LocalScript` or `ModuleScript`, even if never run on client",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs scripting/security/security-tactics.md",
+      "evidence": "\"Decompile any replicated LocalScript or any ModuleScript, even if they never run on the client\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-008",
+      "file": "references/security-hardening.md",
+      "quote": "**Warning**: NaN passes `typeof() == \"number\"` and silently fails **all** comparison",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742 playtest, execute_luau Server, 2026-10-11",
+      "evidence": "0/0: typeof number; <0, >0, ==self, <=100 all false; not (nan > 100) true.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-009",
+      "file": "references/security-hardening.md",
+      "quote": "NaN is uniquely dangerous: it is of type `\"number\"` but fails all standard comparisons.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742 playtest, execute_luau Server, 2026-10-11",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-011",
+      "file": "references/security-hardening.md",
+      "quote": "`ServerScriptService` | ✅ | ❌ | Never replicated. Store all server logic here",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs security-tactics; client-server",
+      "evidence": "Server-only containers; \"Keep logic and data in ServerScriptService\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-012",
+      "file": "references/security-hardening.md",
+      "quote": "`ServerStorage` | ✅ | ❌ | Never replicated. Store sensitive assets here",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs client-server",
+      "evidence": "ServerStorage is not replicated to clients.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-013",
+      "file": "references/security-hardening.md",
+      "quote": "Never place server logic in replicated containers (`ReplicatedStorage`, `Workspace`)",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs scripting/security/security-tactics.md",
+      "evidence": "\"Never place them in replicated containers like ReplicatedStorage or Workspace.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-014",
+      "file": "references/security-hardening.md",
+      "quote": "All `DataStoreService` operations must be server-side only",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs cloud-services/data-stores/index.md",
+      "evidence": "\"The server can only access data stores through Scripts. Attempting client-side access in a LocalScript causes an error.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-015",
+      "file": "references/security-hardening.md",
+      "quote": "`ModuleScripts` in `ReplicatedStorage` can be decompiled even if never `require()`d",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs scripting/security/security-tactics.md",
+      "evidence": "\"Decompile ... any ModuleScript, even if they never run on the client\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-016",
+      "file": "references/security-hardening.md",
+      "quote": "**can be decompiled** — even if disabled or never required. Never put secrets, passwords,",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs scripting/security/security-tactics.md",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-019",
+      "file": "references/security-hardening.md",
+      "quote": "advanced 0.44 s, so the sample's bucket refilled less than a quarter as fast as players were",
+      "status": "studio",
+      "kind": "number",
+      "source": "expect/token-bucket.luau",
+      "evidence": "time() 0.36-0.44 s vs os.clock() 3.0-3.2 s, twice.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-020",
+      "file": "references/security-hardening.md",
+      "quote": "Use `GlobalDataStore:UpdateAsync()` for atomic read-modify-write operations. Never use",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs data stores",
+      "evidence": "UpdateAsync is the read-modify-write call; skill guidance on top.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-021",
+      "file": "references/security-hardening.md",
+      "quote": "immediately leaves the game. If the trade completes but their DataStore save fails, they",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "security-hardening-022",
+      "file": "references/security-hardening.md",
+      "quote": "Implement error handling that **reverts all changes** if any part fails",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "security-hardening-023",
+      "file": "references/security-hardening.md",
+      "quote": "Session locking ensures only one server can write to a player's data at a time.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "security-hardening-045",
+      "file": "references/security-hardening.md",
+      "quote": "`IntegrityService`, `Enum.ModerationResultLabel` (updated in Engine 0.749), Scoped User IDs, and",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "Cross-reference to moderation-and-sandboxing.md.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "security-hardening-046",
+      "file": "references/security-hardening.md",
+      "quote": "DataStores only accept valid UTF-8 in **values**: in Studio 0.742 `SetAsync` with `\"abc\\255def\"`",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742 playtest, execute_luau Server, 2026-10-11",
+      "evidence": "SetAsync(\"bad\", \"abc\\255def\") -> 104 ... only accept valid UTF-8; valid value accepted; invalid key accepted.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-050",
+      "file": "references/security-hardening.md",
+      "quote": "Script Capabilities / `Workspace.SandboxedInstanceMode` (`NotScriptable`), see",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Cross-reference to moderation-and-sandboxing.md.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "security-hardening-051",
+      "file": "references/security-hardening.md",
+      "quote": "failed with `104: Cannot store string in data store. Data stores can only accept valid UTF-8",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742 playtest, execute_luau Server, 2026-10-11",
+      "evidence": "Exact message.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-052",
+      "file": "references/security-hardening.md",
+      "quote": "(2025-12-09) to client beta (2026-04-30) to **full release on 2026-07-09** (\"[Full Release] Ship",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topics 4139157 (2025-12-09), 4606949 (2026-04-30), 4727993 (2026-07-09, Roblox Staff); creator-docs projects/server-authority",
+      "evidence": "Topic dates and titles.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-053",
+      "file": "references/security-hardening.md",
+      "quote": "others are `NotScriptable`, `RobloxScriptSecurity` (`PlayerScriptsUseInputActionSystem` since 0.743)",
+      "status": "dump",
+      "kind": "negative",
+      "source": "API dump 0.743.0.7431133",
+      "evidence": "Workspace.AuthorityMode RobloxScriptSecurity; PlayerScriptsUseInputActionSystem RobloxScriptSecurity (no NotScriptable) since 0.743; NextGenerationReplication / SignalBehavior / UseFixedSimulation NotScriptable; StreamingEnabled PluginOrOpenCloud.",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "security-hardening-054",
+      "file": "references/security-hardening.md",
+      "quote": "(*tested* 2026-11-07; see [parallel-luau-and-profiling.md](parallel-luau-and-profiling.md)).",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461269 (2026-11-07)",
+      "evidence": "BindToSimulationParallel tested working under Actor on 2026-11-07.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "security-hardening-056",
+      "file": "references/security-hardening.md",
+      "quote": "or plugin-only (dump 0.743), so a script cannot switch a place over.",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: AuthorityMode RobloxScriptSecurity; others NotScriptable / RobloxScriptSecurity / PluginOrOpenCloud.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "security-hardening-059",
+      "file": "references/security-hardening.md",
+      "quote": "**Device trust is documented but not in the engine yet.** Since 2026-10-21 the docs have",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29 (probe Script, LocalScript, execute_luau); clientsettingscdn PCStudioApp/MacStudioApp/PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp",
+      "evidence": "Outdated by engine 0.745: Player.DeviceTrustLevel, both enums and IntegrityService are in the 0.745 dump and readable in Studio (Pending).",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-060",
+      "file": "references/security-hardening.md",
+      "quote": "property **does not exist yet**: it is in neither the 0.743 nor the 0.744 API dump, and in Studio 0.743.0.7431133",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29 (probe Script, LocalScript, execute_luau); clientsettingscdn PCStudioApp/MacStudioApp/PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp",
+      "evidence": "Outdated by engine 0.745: the property is in the 0.745 dump.",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-061",
+      "file": "references/security-hardening.md",
+      "quote": "`Enum.PlayerDeviceTrustLevel` raises an error (tested). Do not write anti-cheat code against",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29 (probe Script, LocalScript, execute_luau); clientsettingscdn PCStudioApp/MacStudioApp/PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp",
+      "evidence": "Outdated by engine 0.745: Enum.PlayerDeviceTrustLevel exists (Pending=0..Full=4).",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-063",
+      "file": "references/security-hardening.md",
+      "quote": "The `Workspace` reference page lists `AuthorityMode` as `Security: None` since 2026-10-22, but in",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: Docs: AuthorityMode read/write None (Basic). Dump 0.745 RobloxScriptSecurity. Script, LocalScript, execute_luau: 'cannot read AuthorityMode (lacking capability RobloxScript)'",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "security-hardening-064",
+      "file": "references/security-hardening.md",
+      "quote": "Studio 0.745 a Script, a LocalScript and `execute_luau` still fail to read it (`lacking capability",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: Docs: AuthorityMode read/write None (Basic). Dump 0.745 RobloxScriptSecurity. Script, LocalScript, execute_luau: 'cannot read AuthorityMode (lacking capability RobloxScript)'",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "security-hardening-065",
+      "file": "references/security-hardening.md",
+      "quote": "RobloxScript`, tested 2026-10-29), as the 0.745 dump says.",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: Docs: AuthorityMode read/write None (Basic). Dump 0.745 RobloxScriptSecurity. Script, LocalScript, execute_luau: 'cannot read AuthorityMode (lacking capability RobloxScript)'",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "security-hardening-066",
+      "file": "references/security-hardening.md",
+      "quote": "What the guide added on 2026-10-22 (*docs*, not run here: it needs `AuthorityMode = Server`):",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) BasePart.yaml, MarketplaceService.yaml, parts/custom-terrain-materials.md, projects/server-authority/index.md",
+      "evidence": "Text as quoted; ExpandedTerrain NotScriptable confirmed in Studio ('is not a valid member of Workspace')",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-067",
+      "file": "references/security-hardening.md",
+      "quote": "too, while an unwelded model parented to the character is not; inside a `BindToSimulation`",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) BasePart.yaml, MarketplaceService.yaml, parts/custom-terrain-materials.md, projects/server-authority/index.md",
+      "evidence": "Text as quoted; ExpandedTerrain NotScriptable confirmed in Studio ('is not a valid member of Workspace')",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-068",
+      "file": "references/security-hardening.md",
+      "quote": "callback `Instance.new` / `Clone` work but `Destroy()` and re-parenting error, so destroy from",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) BasePart.yaml, MarketplaceService.yaml, parts/custom-terrain-materials.md, projects/server-authority/index.md",
+      "evidence": "Text as quoted; ExpandedTerrain NotScriptable confirmed in Studio ('is not a valid member of Workspace')",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-069",
+      "file": "references/security-hardening.md",
+      "quote": "`RunService.PostSimulation`; `Humanoid:EquipTool()` / `UnequipTools()` cannot be called there,",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) BasePart.yaml, MarketplaceService.yaml, parts/custom-terrain-materials.md, projects/server-authority/index.md",
+      "evidence": "Text as quoted; ExpandedTerrain NotScriptable confirmed in Studio ('is not a valid member of Workspace')",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-070",
+      "file": "references/security-hardening.md",
+      "quote": "whether an instance is predicted. The parallel `BindToSimulationParallel` is not enabled in 0.745.",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: Actor-parented Script and plain Script: 'RunService:BindToSimulationParallel() is not enabled' / BindToAnimationParallel same; serial BindToSimulation returned RBXScriptConnection",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "security-hardening-071",
+      "file": "references/security-hardening.md",
+      "quote": "**Favor highly rated** community assets, but never treat popularity as a safety guarantee",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Security hygiene advice for third-party community assets.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "security-hardening-072",
+      "file": "references/security-hardening.md",
+      "quote": "that `Sandboxed = true` does nothing unless `Workspace.SandboxedInstanceMode` (`NotScriptable`)",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.740-0.749 API dumps + creator-docs",
+      "evidence": "Workspace.SandboxedInstanceMode is NotScriptable; Sandboxed=true has no effect until enabled in Studio Properties.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "security-hardening-085",
+      "file": "references/security-hardening.md",
+      "quote": "`UseFixedSimulation`, `StreamingEnabled`). Since 0.746 a Script and a LocalScript can **read**",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746: Script and LocalScript read Enum.AuthorityMode.Automatic; write fails lacking capability PluginOrOpenCloud. PlayerScriptsUseInputActionSystem read fails RobloxScript.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "security-hardening-086",
+      "file": "references/security-hardening.md",
+      "quote": "`AuthorityMode`, which helps a client branch on server authority, but writing it needs",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746: Script and LocalScript read Enum.AuthorityMode.Automatic; write fails lacking capability PluginOrOpenCloud. PlayerScriptsUseInputActionSystem read fails RobloxScript.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "security-hardening-087",
+      "file": "references/security-hardening.md",
+      "quote": "`PluginOrOpenCloud` (tested 2026-11-05). The others are `NotScriptable`, `RobloxScriptSecurity`",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746: Script and LocalScript read Enum.AuthorityMode.Automatic; write fails lacking capability PluginOrOpenCloud. PlayerScriptsUseInputActionSystem read fails RobloxScript.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "security-hardening-088",
+      "file": "references/security-hardening.md",
+      "quote": "(`PlayerScriptsUseInputActionSystem` since 0.743) or plugin-only, so a script cannot switch a place over.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746: Script and LocalScript read Enum.AuthorityMode.Automatic; write fails lacking capability PluginOrOpenCloud. PlayerScriptsUseInputActionSystem read fails RobloxScript.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "security-hardening-089",
+      "file": "references/security-hardening.md",
+      "quote": "The parallel `BindToSimulationParallel` is not enabled in 0.746.",
+      "status": "false",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated 2026-11-07: BindToSimulationParallel runs under an Actor.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "security-hardening-090",
+      "file": "references/security-hardening.md",
+      "quote": "for the required capability table and `PluginOrOpenCloud` rules.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Cross-reference to moderation-and-sandboxing.md.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "security-hardening-091",
+      "file": "references/security-hardening.md",
+      "quote": "[ ] **Server authority:** Client sends *intent* (`CollectCoin`, `FireWeapon`), never *outcome* (`AddCoins`, `DealDamage`)",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Security checklist item.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "security-hardening-092",
+      "file": "references/security-hardening.md",
+      "quote": "[ ] **Rate limiting with `os.clock()`:** Token bucket or cooldown uses `os.clock()` (never `time()`) and cleans up on `Players.PlayerRemoving`",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Security checklist item (os.clock vs time() measured in Studio 0.742).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "security-hardening-093",
+      "file": "references/security-hardening.md",
+      "quote": "[ ] **Atomic persistence:** `UpdateAsync` + session locking for currencies/trades; never `GetAsync` → `SetAsync`",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Security checklist item.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "security-osclock-doc",
+      "file": "references/security-hardening.md",
+      "quote": "`os.clock()` is real elapsed time that system clock changes do not move",
+      "kind": "api",
+      "status": "docs",
+      "source": "Roblox/creator-docs reference/engine/libraries/os.yaml (os.clock)",
+      "evidence": "\"Returns elapsed time in seconds since an arbitrary baseline ... adjustments to the system clock ... do not cause time to jump\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-time-lags",
+      "file": "references/security-hardening.md",
+      "quote": "a `task.wait(0.7)` early in a busy server took 3.2 s by `os.clock()` while `time()`",
+      "kind": "behavior",
+      "status": "studio",
+      "source": "expect/token-bucket.luau (security-hardening TokenBucket case)",
+      "evidence": "Two playtests in the test place: time() advanced 0.44 s / 0.36 s while os.clock() advanced 3.20 s / 3.01 s over task.wait(0.7) at server start; the time()-based bucket refused the 12th call after the wait, the os.clock() one allowed it.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-token-bucket-official",
+      "file": "references/security-hardening.md",
+      "quote": "From the official docs (*Client-server boundary*), a token bucket allows short bursts but prevents",
+      "kind": "source",
+      "status": "docs",
+      "source": "Roblox/creator-docs scripting/security/client-server-boundary.md#token-bucket-example",
+      "evidence": "Official page has the token bucket module (new(capacity, windowSeconds), allow(userId)) using time(); the skill keeps its shape and uses os.clock().",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    }
+  ]
+}

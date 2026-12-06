@@ -1,0 +1,334 @@
+{
+  "claims": [
+    {
+      "id": "false-audioplayer-soundid",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "| `SoundId` | `AudioContent` | `Sound` / `AudioPlayer` |",
+      "kind": "regression",
+      "status": "false",
+      "source": "API dump 0.743.0.7431133; execute_luau, Studio 0.743.0.7431133, 2026-10-21",
+      "evidence": "AudioPlayer has Asset (and deprecated AssetId), no SoundId: indexing it errors \"SoundId is not a valid member of AudioPlayer\"; AudioPlayer.AudioContent writes Asset.",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "false-gif-static",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Static only (animated GIFs not supported as animated)",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Not documented, not tested.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-legacy-names-miss",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Code that only checks legacy names will miss assets saved by",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Measured file uses legacy names.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-starship-2984",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "all 2,984 chunks used ZSTD",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "2,983 ZSTD + uncompressed END.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-zstd-since-2025",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Studio writes ZSTD since ~2025",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "No source for the year.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-001",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Roblox supports places up to **100 MB** (104,857,600 bytes)",
+      "status": "docs",
+      "kind": "number",
+      "source": "creator-docs includes/place-size-limit.md",
+      "evidence": "\"Roblox supports places up to 100 MB (104,857,600 bytes)\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-003",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Detection: check first 4 bytes of each chunk payload for ZSTD magic `28 B5 2F FD`;",
+      "status": "studio",
+      "kind": "number",
+      "source": "Starship.rbxl binary chunks parsed 2026-10-11 (python, zstandard)",
+      "evidence": "2,983 chunk payloads start with 28 B5 2F FD.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-004",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "`rbxfile` (Go): ⚠️ LZ4 only — will fail on ZSTD chunks",
+      "status": "source",
+      "kind": "negative",
+      "source": "robloxapi/rbxfile rbxl/model.go, go.mod",
+      "evidence": "Only github.com/bkaradzic/go-lz4; no ZSTD codec.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-006",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Rewriting with LZ4 default: 2.9 MB → 5.0 MB (+72%).",
+      "status": "studio",
+      "kind": "number",
+      "source": "Measurement recorded 2026-08-11",
+      "evidence": "As recorded; not re-run.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-007",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "`.obj` | Static geometry only. No rigging/animation/hierarchy. Best for simple static meshes.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs studio/importer.md",
+      "evidence": "fbx/gltf support hierarchies, rigs, animation; obj listed without them.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-009",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Single track/stream only",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs audio/assets.md",
+      "evidence": "\"a single track/stream in either .mp3, .ogg, .wav or .flac\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-010",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Max **20 MB** file size",
+      "status": "docs",
+      "kind": "number",
+      "source": "creator-docs audio/assets.md",
+      "evidence": "\"less than 20 MB in size and 7 minutes in duration\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-011",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Max **7 minutes** duration",
+      "status": "docs",
+      "kind": "number",
+      "source": "creator-docs audio/assets.md",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-012",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Import Only As Model | Enabled | Imports as single asset even with multiple children",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs studio/importer.md",
+      "evidence": "\"By default, this is enabled.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-013",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Upload to Roblox | Enabled | Adds to Toolbox & Asset Manager. Disable for local-only testing",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs studio/importer.md",
+      "evidence": "\"adds the model to your Toolbox and Asset Manager ... By default, this is enabled.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-015",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "If you hit the **100 MB place file limit**:",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "file-formats-and-assets-016",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Studio automatically generates recovery files when saves fail.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs projects/place-files.md",
+      "evidence": "\"If saving to Roblox fails due to the file size limit, Studio automatically generates a backup ... recovery file\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-017",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "ZSTD | `28 B5 2F FD` | **Current default**: every compressed chunk of a place Studio saved in August 2026 used it (when Studio switched is not documented)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Starship.rbxl binary chunks parsed 2026-10-11 (python, zstandard)",
+      "evidence": "All compressed chunks ZSTD in a place saved 2026-08-09.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-018",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Measured on `Starship.rbxl` (saved 2026-08-09; recounted 2026-10-11): 2,983 chunks ZSTD, plus the",
+      "status": "studio",
+      "kind": "number",
+      "source": "Starship.rbxl binary chunks parsed 2026-10-11 (python, zstandard)",
+      "evidence": "2,983 ZSTD + 1 uncompressed END.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-019",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "`.gif` | Accepted by the Importer (official page). Whether an animated GIF plays is not documented and was not tested here.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs studio/importer.md",
+      "evidence": "Lists .gif among image formats; animation not documented.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-020",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "**Important for asset scanning:** which name a file stores is not documented, so check both.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Starship.rbxl binary chunks parsed 2026-10-11 (python, zstandard)",
+      "evidence": "PROP names: MeshId, TextureID, SoundId, AnimationId, Image; EmissiveMaskContent.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-021",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Measured on `Starship.rbxl` (saved by Studio 2026-08-09): its PROP chunks use the **legacy** names",
+      "status": "studio",
+      "kind": "number",
+      "source": "Starship.rbxl binary chunks parsed 2026-10-11 (python, zstandard)",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-022",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "`EmissiveMaskContent`, which has no legacy twin. A scanner that only knew the `*Content` names",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Starship.rbxl binary chunks parsed 2026-10-11 (python, zstandard)",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "file-formats-and-assets-023",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "**glTF imports with a different hierarchy than FBX** (Importer page, 2026-10-21), so code that",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs 65621e8c 2026-10-21 content/en-us/studio/importer.md",
+      "evidence": "New \"glTF import hierarchy\" table",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "file-formats-and-assets-024",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "walks an imported model must not assume one shape:",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8c importer.md",
+      "evidence": "FBX: MeshPart directly in Model; glTF: Model per mesh with one MeshPart per primitive, extra cage Models, _Node suffix",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "file-formats-and-assets-026",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "The two names are one value: in Studio 0.743.0.7431133 (from `execute_luau`), writing",
+      "status": "studio",
+      "kind": "number",
+      "source": "execute_luau, Studio 0.743.0.7431133, 2026-10-21; API dump 0.743.0.7431133",
+      "evidence": "Sound.AudioContent=Content.fromUri(1234567) -> SoundId rbxassetid://1234567; SoundId=7654321 -> AudioContent.Uri rbxassetid://7654321; AudioPlayer.AudioContent=1111 -> Asset rbxassetid://1111",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "file-formats-and-assets-027",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "changed `AudioPlayer.Asset`. **`AudioPlayer` has no `SoundId`** (indexing it errors \"is not a",
+      "status": "studio",
+      "kind": "negative",
+      "source": "execute_luau, Studio 0.743.0.7431133, 2026-10-21; API dump 0.743.0.7431133",
+      "evidence": "AudioPlayer.SoundId -> \"SoundId is not a valid member of AudioPlayer\"",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "file-formats-and-assets-028",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "`AudioContent` properties carry the `Hidden` tag in the 0.743 dump, which keeps them out of the",
+      "status": "dump",
+      "kind": "number",
+      "source": "API dump 0.743.0.7431133",
+      "evidence": "Sound.AudioContent and AudioPlayer.AudioContent Tags [Hidden]; both lose Hidden in the 0.744 dump",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "file-formats-and-assets-029",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "Properties window; 0.744 removed it. In Studio 0.744.0.7441077, writing `Sound.AudioContent`",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.744.0.7441077, test place 118652544255235, 2026-10-22 (probe Script/LocalScript removed afterwards; execute_luau Edit); dump 0.744",
+      "evidence": "Sound/AudioPlayer.AudioContent lost Hidden in 0.744; execute_luau Sound.AudioContent=rbxassetid://1 -> SoundId rbxassetid://1",
+      "checked": "2026-10-22, engine 0.744.0.7441077"
+    },
+    {
+      "id": "file-formats-and-assets-030",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "**Emissive Decals**: Decals now support `EmissiveMaskContent`, `EmissiveStrength`, and `EmissiveTint` for glowing surfaces, neon signage, and futuristic sci-fi displays without extra light sources. Documented on the `Decal` page since 2026-10-22: the mask is a grayscale image (white glows, black does not) and assigning one makes the decal PBR. A Script can set `EmissiveStrength` and `EmissiveTint`, but writing `EmissiveMaskContent` fails `lacking capability Plugin` (Studio 0.745), so set the mask in the Properties window.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) Decal.yaml",
+      "evidence": "EmissiveStrength 1 -> 3, EmissiveTint white -> red set from a Script; EmissiveMaskContent write 'lacking capability Plugin'",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "file-formats-and-assets-031",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "`get_roblox_skill(\"rbx-ugc-validation\")` (new in Studio `0.749`; see",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 list_roblox_skills (2026-12-06)",
+      "evidence": "rbx-ugc-validation added in Studio 0.749.0.7491426 and retrievable via get_roblox_skill(\"rbx-ugc-validation\").",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "file-formats-and-assets-032",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "`mcp-skills-and-open-cloud.md`) — `/validate-ugc` is report-only and `/fix-ugc` edits only a",
+      "status": "source",
+      "kind": "negative",
+      "source": "get_roblox_skill(\"rbx-ugc-validation\") in Studio 0.749 (2026-12-06)",
+      "evidence": "rbx-ugc-validation specifies /validate-ugc is report-only and /fix-ugc operates only on a <Name>_fixed copy.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "file-formats-and-assets-033",
+      "file": "references/file-formats-and-assets.md",
+      "quote": "`<Name>_fixed` copy (never edits originals, never uploads/publishes). Cannot validate makeup,",
+      "status": "source",
+      "kind": "negative",
+      "source": "get_roblox_skill(\"rbx-ugc-validation\") in Studio 0.749 (2026-12-06)",
+      "evidence": "rbx-ugc-validation forbids editing originals or uploading/publishing and documents out-of-scope asset types (makeup, emotes, animations, classic shirts/pants).",
+      "checked": "2026-12-06"
+    }
+  ]
+}

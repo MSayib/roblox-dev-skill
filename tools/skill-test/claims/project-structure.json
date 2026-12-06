@@ -1,0 +1,204 @@
+{
+  "claims": [
+    {
+      "id": "false-ias-upcoming-server-authority",
+      "file": "references/project-structure.md",
+      "quote": "IAS is a prerequisite for two major upcoming systems",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Server Authority fully released 2026-07-09.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-starterplayerscripts-server",
+      "file": "references/project-structure.md",
+      "quote": "The server **cannot** access this container. Scripts here persist across respawns.",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Server reads StarterPlayerScripts; only PlayerScripts is server-inaccessible.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "project-structure-001",
+      "file": "references/project-structure.md",
+      "quote": "`ModuleScript` | Where required | `ReplicatedStorage` (shared), `ServerScriptService` (server-only)",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "project-structure-002",
+      "file": "references/project-structure.md",
+      "quote": "Server-only scripts. **Never replicated to clients.** Contains `Script` objects",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs reference classes (ServerStorage, ServerScriptService, ReplicatedFirst, PlayerScripts)",
+      "evidence": "ServerScriptService: \"contents are never replicated to player clients\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "project-structure-003",
+      "file": "references/project-structure.md",
+      "quote": "and `ModuleScript` objects required only by server code.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs reference classes (ServerStorage, ServerScriptService, ReplicatedFirst, PlayerScripts)",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "project-structure-004",
+      "file": "references/project-structure.md",
+      "quote": "Server-only **assets and data**. Scripts do NOT run here, but server scripts",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs reference classes (ServerStorage, ServerScriptService, ReplicatedFirst, PlayerScripts)",
+      "evidence": "ServerStorage: only accessible on the server; scripts do not run.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "project-structure-007",
+      "file": "references/project-structure.md",
+      "quote": "**Avoid circular dependencies** — if A requires B, B must not require A",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "project-structure-008",
+      "file": "references/project-structure.md",
+      "quote": "Scripts in `ServerStorage` **do not run**. Only ModuleScripts there can be",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs reference classes (ServerStorage, ServerScriptService, ReplicatedFirst, PlayerScripts)",
+      "evidence": "ServerStorage reference.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "project-structure-009",
+      "file": "references/project-structure.md",
+      "quote": "File-based project structure instead of Studio-only",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "project-structure-011",
+      "file": "references/project-structure.md",
+      "quote": "**Non-script files** | Syncs models, JSON, etc. | Scripts only (by design)",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs scripting/sync.md; DevForum 4688454",
+      "evidence": "Script Sync synchronizes scripts and folders; non-script assets are left alone.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "project-structure-017",
+      "file": "references/project-structure.md",
+      "quote": "⚠️ **No script can set or even read this property — it is `NotScriptable`.** That includes a",
+      "status": "false",
+      "kind": "regression",
+      "source": "execute_luau + playtest Script, 2026-10-11",
+      "evidence": "Outdated by 0.743: it is RobloxScriptSecurity, not NotScriptable; no script can read it either way (Studio 0.743).",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "project-structure-020",
+      "file": "references/project-structure.md",
+      "quote": "For the **Input Action System (IAS)** (`InputContext`, `InputAction`, `InputBinding`, `Priority`/`Sink`, rebinding, and Engine 0.749 `CFrame` / IMU `KeyCode`s), see [`input-action-system.md`](input-action-system.md).",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "Cross-reference to input-action-system.md.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "project-structure-021",
+      "file": "references/project-structure.md",
+      "quote": "**Input Action System (IAS):** For declarative cross-platform input mapping (`InputContext`, `InputAction`, `InputBinding`, `Priority`/`Sink`, rebinding, and Engine 0.749 `CFrame` / IMU `KeyCode` additions), see [`input-action-system.md`](input-action-system.md).",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "Cross-reference to input-action-system.md.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "project-structure-024",
+      "file": "references/project-structure.md",
+      "quote": "in a Studio 0.742 playtest; official `PlayerScripts` reference). Scripts here persist across respawns.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.742 playtest, 2026-10-11",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "project-structure-025",
+      "file": "references/project-structure.md",
+      "quote": "Full release: 2026-06-17 (\"[Full Release] Studio Script Sync\", Roblox staff).",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4688454 (Roblox Staff, 2026-06-17)",
+      "evidence": "\"Studio Script Sync is now fully released\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "project-structure-026",
+      "file": "references/project-structure.md",
+      "quote": "and essential initialization. Content replicates only once (server → client): a value the server added after the player joined",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742 playtest, 2026-10-11; Roblox/creator-docs reference classes (ServerStorage, ServerScriptService, ReplicatedFirst, PlayerScripts)",
+      "evidence": "Late-added StringValue never reached the client.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "project-structure-027",
+      "file": "references/project-structure.md",
+      "quote": "never reached the client (Studio 0.742 playtest).",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742 playtest, 2026-10-11",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "project-structure-028",
+      "file": "references/project-structure.md",
+      "quote": "\"[Studio Beta] Expanding the Character Controller Library\", 2026-09-10).",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: \"[Studio Beta] Expanding the Character Controller Library\".",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "project-structure-044",
+      "file": "references/project-structure.md",
+      "quote": "*Tested* from a Script in Studio 0.746.0.7461269: a key that was never published returns `nil`, so",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "Probe and harness case project-structure__L735 with expect/config-service.luau.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "project-structure-045",
+      "file": "references/project-structure.md",
+      "quote": "A `LocalScript`, and `execute_luau` in `Edit`, both get `ConfigService is only available in the game",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "LocalScript and execute_luau Edit: ConfigService is only available in the game server.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    }
+  ]
+}

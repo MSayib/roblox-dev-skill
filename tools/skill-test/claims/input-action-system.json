@@ -1,0 +1,334 @@
+{
+  "claims": [
+    {
+      "id": "input-action-system-017",
+      "file": "references/input-action-system.md",
+      "quote": "Released: June 11, 2026 (GA) · Updated for engine **`0.749.0.7491426`** (`2026-12-06`).",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox creator-docs IAS GA (2026-06-11) + 0.749 dump (2026-12-06)",
+      "evidence": "IAS reached GA June 11, 2026; verified against engine 0.749.0.7491426 on 2026-12-06.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-018",
+      "file": "references/input-action-system.md",
+      "quote": "[Key Concepts & Engine 0.749 Additions](#key-concepts--engine-0749-additions)",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "Table of contents link.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-019",
+      "file": "references/input-action-system.md",
+      "quote": "System | Status (0.749) | Best For",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "Comparison table header.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-020",
+      "file": "references/input-action-system.md",
+      "quote": "**Input Action System (IAS)** (`InputContext` / `InputAction` / `InputBinding`) | **Recommended for new work** (GA June 2026) | Cross-platform gameplay/UI actions, priority/sinking contexts, rebinding, Server Authority, Character Controller Library",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox creator-docs Input Action System",
+      "evidence": "IAS reached GA June 2026 and is recommended for new input bindings.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-021",
+      "file": "references/input-action-system.md",
+      "quote": "**`ContextActionService` (CAS)** | Not deprecated in 0.749 dump; docs note `BindAction()` and related binding methods are *\"not recommended for new work and planned for deprecation\"* | Existing codebases; keep working without rushing a rewrite",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump + ContextActionService creator-docs",
+      "evidence": "ContextActionService has no Deprecated tag in the 0.749 dump; docs state BindAction is not recommended for new work and planned for deprecation.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-022",
+      "file": "references/input-action-system.md",
+      "quote": "**`UserInputService` (UIS)** | Active (not deprecated) | Low-level device queries (`PreferredInput`, `TouchEnabled`, `KeyboardEnabled`), raw pointer/virtual input",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump",
+      "evidence": "UserInputService has no Deprecated tag in the 0.749 dump.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-023",
+      "file": "references/input-action-system.md",
+      "quote": "**It does not deprecate `UserInputService` or remove `ContextActionService`.** Verified against",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.740-0.749.0.7491426 API dumps",
+      "evidence": "Neither UserInputService nor ContextActionService is deprecated across 0.740-0.749 dumps.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-024",
+      "file": "references/input-action-system.md",
+      "quote": "the 0.740–0.749 dumps: neither service carries a `Deprecated` tag, and only a handful of",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.740-0.749.0.7491426 API dumps",
+      "evidence": "Verified across 0.740-0.749 dumps: neither service carries a class-level Deprecated tag.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-025",
+      "file": "references/input-action-system.md",
+      "quote": "individual members on them are deprecated. Write **new** input bindings with IAS (and read",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Recommendation to use IAS for new input bindings.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-026",
+      "file": "references/input-action-system.md",
+      "quote": "**Binding display** | `InputAction.DisplayName` (0.740+), `InputAction.PreferredBinding` (read-only) + `InputActionLabel` | Shows the player the binding that matches their current device. Use these for rebinding UI — `GetInputBindings()` is `RobloxScriptSecurity` and **not callable from your code**",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.740-0.749.0.7491426 API dumps",
+      "evidence": "InputAction.DisplayName (0.740+), PreferredBinding (ReadOnly), InputActionLabel are public; GetInputBindings() is RobloxScriptSecurity.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-027",
+      "file": "references/input-action-system.md",
+      "quote": "**`CFrame`** *(added in engine `0.749.0.7491426`, tested across Plugin, Server, Client, and Actor on 2026-12-06)*",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "Enum.InputActionType.CFrame exists and verified in Plugin, Server, Client, and Actor in Studio 0.749.0.7491426.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-028",
+      "file": "references/input-action-system.md",
+      "quote": "Engine `0.749.0.7491426` added **9 new IMU / spatial `Enum.KeyCode` items** (tested across Plugin, Server, Client, and Actor on `2026-12-06`):",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "9 new IMU/spatial Enum.KeyCode items verified in 0.749 dump and across Plugin, Server, Client, and Actor.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-029",
+      "file": "references/input-action-system.md",
+      "quote": "**Caveat (`0.749.0.7491426`):** `InputBinding:Recalibrate()` exists in the `0.749` API dump, but calling it in Studio `0.749.0.7491426` still errors `is not enabled` *(Studio, 2026-12-06)*. Do not call `Recalibrate()` yet.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "InputBinding:Recalibrate() is in the 0.749 dump but errored \"is not enabled\" when called in Studio 0.749.0.7491426.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-030",
+      "file": "references/input-action-system.md",
+      "quote": "`InputBinding.Deadzone` (`NumberRange`, default `0.1`–`1`, `Input` capability; added in engine `0.743`) is readable and writable from a `LocalScript`, though leave it at the default unless you verify its analog behavior for your controller target.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.743-0.749 + API dump",
+      "evidence": "InputBinding.Deadzone (NumberRange, default 0.1-1, Input capability) added in 0.743 and readable/writable from LocalScript.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-031",
+      "file": "references/input-action-system.md",
+      "quote": "**Player-facing action label:** set `InputAction.DisplayName` (engine 0.740+) so your settings screen can show localized/friendly names instead of raw instance names.",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.740-0.749 API dump",
+      "evidence": "InputAction.DisplayName added in 0.740 as a public string property for localized/friendly labels.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-032",
+      "file": "references/input-action-system.md",
+      "quote": "**Showing the active key/button:** use `InputAction.PreferredBinding` (read-only) together with `InputActionLabel` to automatically display the glyph matching the player's active input device.",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump + creator-docs",
+      "evidence": "InputAction.PreferredBinding is ReadOnly and pairs with InputActionLabel.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "input-action-system-033",
+      "file": "references/input-action-system.md",
+      "quote": "**Rebinding:** update `InputBinding.KeyCode` on the client's `InputBinding` child and persist the chosen `Enum.KeyCode.Name` in the player's DataStore settings (validating against an allowlist on load). Remember `GetInputBindings()` is `RobloxScriptSecurity` and cannot be called from game scripts — iterate the `InputAction`'s `InputBinding` children directly.",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump",
+      "evidence": "InputAction:GetInputBindings() is RobloxScriptSecurity; game scripts iterate InputBinding children directly.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "project-structure-016",
+      "file": "references/input-action-system.md",
+      "quote": "the Properties window. That is the only way to set it.",
+      "status": "dump",
+      "kind": "negative",
+      "source": "API dump 0.742",
+      "evidence": "PlayerScriptsUseInputActionSystem NotScriptable.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "project-structure-018",
+      "file": "references/input-action-system.md",
+      "quote": "MCP `execute_luau`. Until 0.742 it was `NotScriptable` and reading it failed with",
+      "status": "studio",
+      "kind": "number",
+      "source": "execute_luau, 2026-10-11 (0.742)",
+      "evidence": "\"not a valid member of Workspace\" in 0.741 and 0.742.",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "project-structure-019",
+      "file": "references/input-action-system.md",
+      "quote": "`PlayerScriptsUseInputActionSystem is not a valid member of Workspace \"Workspace\"`. Since 0.743 it",
+      "status": "studio",
+      "kind": "negative",
+      "source": "execute_luau + playtest Script + LocalScript, Studio 0.743.0.7431133",
+      "evidence": "0.742: \"not a valid member\"; 0.743: \"The current thread cannot read 'PlayerScriptsUseInputActionSystem' (lacking capability RobloxScript)\" from all three.",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "project-structure-023",
+      "file": "references/input-action-system.md",
+      "quote": "to work — IAS does not remove these APIs, but new code should prefer IAS",
+      "status": "dump",
+      "kind": "negative",
+      "source": "API dump 0.742",
+      "evidence": "UIS/CAS present, not deprecated.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "project-structure-029",
+      "file": "references/input-action-system.md",
+      "quote": "2026-07-09, and its official setup requires `PlayerScriptsUseInputActionSystem` to be enabled",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum 4727993; creator-docs projects/server-authority",
+      "evidence": "Full release 2026-07-09; setup requires PlayerScriptsUseInputActionSystem.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "project-structure-030",
+      "file": "references/input-action-system.md",
+      "quote": "is `RobloxScriptSecurity`, and in Studio 0.743.0.7431133 (re-tested in 0.744.0.7441077) a Script, a LocalScript and",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.744.0.7441077, test place 118652544255235, 2026-10-22",
+      "evidence": "0.744: Script, LocalScript and execute_luau each \"lacking capability RobloxScript\"",
+      "checked": "2026-10-22, engine 0.744.0.7441077"
+    },
+    {
+      "id": "project-structure-031",
+      "file": "references/input-action-system.md",
+      "quote": "`execute_luau` each fail with `The current thread cannot read 'PlayerScriptsUseInputActionSystem'",
+      "status": "studio",
+      "kind": "negative",
+      "source": "playtest Script/LocalScript + execute_luau, Studio 0.743.0.7431133 (place 118652544255235), 2026-10-17",
+      "evidence": "Exact message.",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "project-structure-032",
+      "file": "references/input-action-system.md",
+      "quote": "**The delta key codes report a velocity, not a delta.** Per the `KeyCode` reference (2026-10-21),",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs 65621e8c enums/KeyCode.yaml",
+      "evidence": "MouseWheel/TrackpadPinch: scroll units per second under Direction1D; MouseDelta/TouchDelta/TrackpadPan: pixels per second under Direction2D; TouchPinch: pixels per second under Direction1D",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "project-structure-033",
+      "file": "references/input-action-system.md",
+      "quote": "0.743.0.7431133 with a `Direction1D` action bound to `MouseWheel`: one simulated wheel notch",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.743.0.7431133, test place 118652544255235, 2026-10-21",
+      "evidence": "See legacy-migration-144",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "project-structure-034",
+      "file": "references/input-action-system.md",
+      "quote": "(MCP `user_mouse_input`) set the state to about `15` for about 0.066 s, then back to `0`; scrolling",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.743.0.7431133, test place 118652544255235, 2026-10-21",
+      "evidence": "14.804 / 14.993 / -14.998, each back to 0 after 0.064-0.067 s",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "project-structure-038",
+      "file": "references/input-action-system.md",
+      "quote": "\"[Studio Beta] Expanding the Character Controller Library\", 2026-09-10; the guide pages say so",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "characters/character-controller-library pages in a47045f: BetaAlert \"AvatarAbilities Character Controller Library\"; includes/studio/character-controller.md.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "project-structure-039",
+      "file": "references/input-action-system.md",
+      "quote": "too since 2026-11-04: enable it under Beta Features, then in Avatar Settings).",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "characters/character-controller-library pages in a47045f: BetaAlert \"AvatarAbilities Character Controller Library\"; includes/studio/character-controller.md.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "project-structure-040",
+      "file": "references/input-action-system.md",
+      "quote": "Measured 2026-11-07 (Studio 0.746.0.7461269) with one context per location, a Bool action in each, and",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "One InputContext per location with a Bool action; user_keyboard_input key presses: Press_RS, Press_WS, Press_PlayerGui, Press_PlayerScripts = 1; templates in StarterGui and StarterPlayerScripts: no attribute written.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "project-structure-041",
+      "file": "references/input-action-system.md",
+      "quote": "The template left in `StarterPlayerScripts` or `StarterGui` | **No.** A script that connects to the template never hears anything",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "One InputContext per location with a Bool action; user_keyboard_input key presses: Press_RS, Press_WS, Press_PlayerGui, Press_PlayerScripts = 1; templates in StarterGui and StarterPlayerScripts: no attribute written.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "project-structure-042",
+      "file": "references/input-action-system.md",
+      "quote": "`InputContext.Priority` defaults to `1000`; only the order between contexts matters. A mouse button is",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "execute_luau: Instance.new(\"InputContext\").Priority 1000; Enum.KeyCode.MouseButton1 errors with this text; MouseLeftButton valid.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "project-structure-043",
+      "file": "references/input-action-system.md",
+      "quote": "`Enum.KeyCode.MouseLeftButton`, not `Enum.KeyCode.MouseButton1`, which errors (`MouseButton1 is not a",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "execute_luau: Instance.new(\"InputContext\").Priority 1000; Enum.KeyCode.MouseButton1 errors with this text; MouseLeftButton valid.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    }
+  ]
+}

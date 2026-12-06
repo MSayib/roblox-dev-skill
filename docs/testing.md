@@ -13,7 +13,7 @@ them.
 | **Runtime in Studio** (`tools/skill-test/studio/`) | What only running shows: capability gates, features present but not enabled, logic bugs, compile errors the Roblox compiler raises | see below |
 | **API audit** (`tools/robloxdocs/audit-skill-examples.py`) | Examples and prose that name elevated, `NotScriptable`, capability-gated (`PluginOrOpenCloud`), deprecated or missing members | `python3 tools/robloxdocs/audit-skill-examples.py references` |
 | **Evals** (`evals/evals.json`) | Whether an agent using the skill answers correctly, including the traps the defects above came from | see below |
-| **Claims register** (`tools/skill-test/claims.json`) | Prose claims: what each says, how it was verified, and whether text verified wrong has come back | `python3 tools/skill-test/check_claims.py --strict --report docs/claims.md` |
+| **Claims register** (`tools/skill-test/claims/*.json` shards) | Prose claims: what each says, how it was verified, and whether text verified wrong has come back | `python3 tools/skill-test/check_claims.py --strict --report docs/claims.md` |
 
 ## Static analysis
 
@@ -43,7 +43,7 @@ The runtime layer runs each complete example the way a developer would paste it,
 during a playtest. It is synced with **Rojo on port 34871**:
 
 ```bash
-python3 tools/skill-test/build_suite.py "$OUT"   # after run_static.py; writes studio/generated/
+python3 tools/skill-test/build_suite.py "$OUT"   # after run_static.py; writes studio/generated/suite/ per-domain modules
 cd tools/skill-test/studio
 rojo serve default.project.json --port 34871
 ```
@@ -78,8 +78,8 @@ it returns `[SKILLTEST] DONE plugin cases=N ok=N expect-pass=E expect-fail=0`.
   to the end and is not tested.
 
 Blocks that must not run (they ban, prompt a purchase, or teleport), and blocks that only show a
-legacy, anti-pattern or beta form, are skipped with a reason recorded in
-`generated/SkillTestSuite.luau`.
+legacy, anti-pattern or beta form, are skipped with a reason recorded in the per-domain modules
+under `generated/suite/` (replacing the old monolithic `generated/SkillTestSuite.luau`).
 
 ## Preludes and expectations
 
@@ -119,7 +119,7 @@ Use the HTML form for anything that only concerns the tests (`prelude`, `expect`
 |---|---|
 | `--@skilltest: legacy` | A "do not do this" form kept to be recognised; deprecated calls are expected |
 | `--@skilltest: antipattern` | Same, for a pattern that is wrong rather than deprecated |
-| `--@skilltest: beta-syntax` | Syntax that only exists behind a Studio beta (`if local`) |
+| `--@skilltest: beta-syntax` | Syntax that only exists behind a Studio beta |
 | `--@skilltest: plugin` | Runs at plugin / command-bar level, not as a game Script |
 | `--@skilltest: client` | A `LocalScript` |
 | `--@skilltest: actor` | Must run inside an `Actor` (Parallel Luau) |
@@ -134,7 +134,8 @@ Use the HTML form for anything that only concerns the tests (`prelude`, `expect`
 
 ## Claims register
 
-Code is checked by running it; prose is checked against the register (`SKILL.md` and
+Code is checked by running it; prose is checked against the per-file JSON shards under
+`tools/skill-test/claims/` (replacing the old monolithic `claims.json`, covering `SKILL.md` and
 `references/*.md`; `README.md` and `docs/*.md` are outside the register and audited by hand on each
 release). Each entry anchors to an exact quote of the text and records its status: **studio** (run in
 Studio), **docs** (official documentation), **dump** (the API dump), **source** (Luau/Roblox source,

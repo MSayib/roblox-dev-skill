@@ -52,7 +52,7 @@ check "installer exits 0"                         "[ $rc -eq 0 ]"
 PAYLOAD="$H/.local/share/$SKILL/$SKILL"
 check "Claude Code link resolves to SKILL.md"     "[ -f '$H/.claude/skills/$SKILL/SKILL.md' ]"
 check "universal link resolves to SKILL.md"       "[ -f '$H/.agents/skills/$SKILL/SKILL.md' ]"
-check "payload has references/ (14 files)"        "[ \$(ls '$PAYLOAD/references' | wc -l) -eq 14 ]"
+check "payload has references/ (20 files)"        "[ \$(ls '$PAYLOAD/references' | wc -l) -eq 20 ]"
 check "payload has docs/ the README links to"     "[ -f '$PAYLOAD/docs/installation.md' ]"
 check "payload excludes tools/ and evals/"        "[ ! -e '$PAYLOAD/tools' ] && [ ! -e '$PAYLOAD/evals' ]"
 

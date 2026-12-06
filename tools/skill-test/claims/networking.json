@@ -1,0 +1,794 @@
+{
+  "claims": [
+    {
+      "id": "false-unreliable-same-throttle",
+      "file": "references/networking.md",
+      "quote": "Same ~500 requests/sec client-to-server throttle as regular RemoteEvents",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Counted per type; excess handling differs.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-unreliable-silent",
+      "file": "references/networking.md",
+      "quote": "events exceeding this are silently dropped",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Docs: Studio logs the overflow.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "networking-001",
+      "file": "references/networking.md",
+      "quote": "**Never trust the client** — always validate all data received from clients",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "networking-002",
+      "file": "references/networking.md",
+      "quote": "**Does not yield** the firing script.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs RemoteEvent / UnreliableRemoteEvent / RemoteFunction reference; scripting/events/remote.md",
+      "evidence": "\"Scripts firing a RemoteEvent do not yield.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "networking-003",
+      "file": "references/networking.md",
+      "quote": "fired it. This is engine-injected and **cannot be spoofed**. Never accept a",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs RemoteEvent / UnreliableRemoteEvent / RemoteFunction reference; scripting/events/remote.md",
+      "evidence": "OnServerEvent receives the firing Player as its first argument, supplied by the engine.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "networking-004",
+      "file": "references/networking.md",
+      "quote": "**Never use `OnClientInvoke` for security-sensitive operations.**",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "networking-005",
+      "file": "references/networking.md",
+      "quote": "If the client **throws an error**, the server throws too",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs RemoteEvent / UnreliableRemoteEvent / RemoteFunction reference; scripting/events/remote.md",
+      "evidence": "\"If the client throws an error, the server throws the error too.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "networking-006",
+      "file": "references/networking.md",
+      "quote": "If the client **disconnects**, `InvokeClient` throws an error",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs RemoteEvent / UnreliableRemoteEvent / RemoteFunction reference; scripting/events/remote.md",
+      "evidence": "\"If the client disconnects while it's being invoked, InvokeClient() throws an error.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "networking-007",
+      "file": "references/networking.md",
+      "quote": "If the client **never returns**, the server yields **forever**",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs RemoteEvent / UnreliableRemoteEvent / RemoteFunction reference; scripting/events/remote.md",
+      "evidence": "\"If the client doesn't return a value, the server yields forever.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "networking-008",
+      "file": "references/networking.md",
+      "quote": "whenever possible — it's async and doesn't have these risks.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "networking-011",
+      "file": "references/networking.md",
+      "quote": "3. **Cyclic table references cause errors** — tables referencing themselves fail",
+      "status": "studio",
+      "kind": "negative",
+      "source": "execute_luau Edit 2026-10-11",
+      "evidence": "BindableEvent:Fire(cyclic) -> \"tables cannot be cyclic\"; metatables were stripped.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "networking-012",
+      "file": "references/networking.md",
+      "quote": "Message size | 1 KB",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs MessagingService.yaml",
+      "evidence": "1kB message size.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "networking-013",
+      "file": "references/networking.md",
+      "quote": "Subscribe requests per server | 240 per minute",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs MessagingService.yaml",
+      "evidence": "\"Subscribe requests per game server: 240 requests per minute\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "networking-014",
+      "file": "references/networking.md",
+      "quote": "**Payload limit: 1000 bytes** — larger events are dropped (in Studio, the Output says by how",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs RemoteEvent / UnreliableRemoteEvent / RemoteFunction reference; scripting/events/remote.md",
+      "evidence": "\"Events with payloads larger than 1000 bytes are dropped ... in Studio, a log message\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "networking-015",
+      "file": "references/networking.md",
+      "quote": "This limit is client-to-server (`FireServer`) only",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs RemoteEvent / UnreliableRemoteEvent / RemoteFunction reference; scripting/events/remote.md",
+      "evidence": "\"rate limits when sent from the client to the server with FireServer\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "networking-016",
+      "file": "references/networking.md",
+      "quote": "create remotes, never the client.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "networking-017",
+      "file": "references/networking.md",
+      "quote": "A ~500 requests/sec per-client throttle on `FireServer`, like `RemoteEvent` but counted",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs RemoteEvent / UnreliableRemoteEvent / RemoteFunction reference; scripting/events/remote.md",
+      "evidence": "\"approximately 500 requests per second, per client ... shared among all remote events of the same type\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "networking-018",
+      "file": "references/networking.md",
+      "quote": "`RemoteEvent` and `UnreliableRemoteEvent` each have a **~500 requests/sec per client** limit,",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs RemoteEvent / UnreliableRemoteEvent / RemoteFunction reference; scripting/events/remote.md",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "networking-019",
+      "file": "references/networking.md",
+      "quote": "(page added 2026-10-20) · [TextChannelWindow](https://create.roblox.com/docs/reference/engine/classes/TextChannelWindow) ·",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: content/en-us/chat/platform-integrated-chat.md added (+205)",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-020",
+      "file": "references/networking.md",
+      "quote": "renders chat, and **your code can no longer read what players type**. The docs page says it",
+      "status": "studio",
+      "kind": "negative",
+      "source": "playtest with TextChatService.PlatformIntegratedChat set to Enabled in Properties by the owner; probe Script + LocalScript, message typed via MCP user_keyboard_input; Studio 0.743.0.7431133, test place 118652544255235, 2026-10-21",
+      "evidence": "Text and PrefixText read \"\" ; Player.Chatted did not fire",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "networking-021",
+      "file": "references/networking.md",
+      "quote": "becomes **required for all games starting in May 2027**, when the APIs below are deprecated. So",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs platform-integrated-chat.md",
+      "evidence": "\"Starting in May 2027, platform-integrated chat will be required for all games. The unsupported APIs will be deprecated\"",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "networking-022",
+      "file": "references/networking.md",
+      "quote": "(`Enum.RolloutState`). It is `RobloxScriptSecurity`: in Studio 0.743.0.7431133 a Script, a",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.743.0.7431133, test place 118652544255235, 2026-10-21",
+      "evidence": "pcall read from server Script and LocalScript: \"The current thread cannot read 'PlatformIntegratedChat' (lacking capability RobloxScript)\"; same from execute_luau Edit",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "networking-023",
+      "file": "references/networking.md",
+      "quote": "LocalScript and MCP `execute_luau` each fail to read it with `The current thread cannot read",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.743.0.7431133, test place 118652544255235, 2026-10-21",
+      "evidence": "Same error text from all three contexts",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "networking-024",
+      "file": "references/networking.md",
+      "quote": "**What changes with it `Enabled`**, measured in Studio 0.743.0.7431133 on 2026-10-21 with a",
+      "status": "studio",
+      "kind": "number",
+      "source": "playtest with TextChatService.PlatformIntegratedChat set to Enabled in Properties by the owner; probe Script + LocalScript, message typed via MCP user_keyboard_input; Studio 0.743.0.7431133, test place 118652544255235, 2026-10-21",
+      "evidence": "See legacy-migration-138",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "networking-025",
+      "file": "references/networking.md",
+      "quote": "`TextChatService.MessageReceived` → `TextChatMessage.Text` / `.PrefixText` | the text | fires, but both are `\"\"`, and each read logs `TextChatMessage.Text is deprecated when PlatformIntegratedChat is Enabled. Please use TextChannelWindow to build your custom chat UI.`",
+      "status": "studio",
+      "kind": "negative",
+      "source": "playtest with TextChatService.PlatformIntegratedChat set to Enabled in Properties by the owner; probe Script + LocalScript, message typed via MCP user_keyboard_input; Studio 0.743.0.7431133, test place 118652544255235, 2026-10-21",
+      "evidence": "MessageReceived: text=\"\" prefix=\"\"; LogService: \"TextChatMessage.Text is deprecated when PlatformIntegratedChat is Enabled. Please use TextChannelWindow to build your custom chat UI.\" and the same for PrefixText",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "networking-026",
+      "file": "references/networking.md",
+      "quote": "`TextChannel:SendAsync()` | sends; returns the `TextChatMessage` | returns `nil`, delivers nothing, and warns `TextChannel:SendAsync() is deprecated when PlatformIntegratedChat is Enabled`",
+      "status": "studio",
+      "kind": "negative",
+      "source": "playtest with TextChatService.PlatformIntegratedChat set to Enabled in Properties by the owner; probe Script + LocalScript, message typed via MCP user_keyboard_input; Studio 0.743.0.7431133, test place 118652544255235, 2026-10-21",
+      "evidence": "Disabled: SendAsync returned a TextChatMessage with Text \"probe via SendAsync\" and Chatted fired; Enabled: pcall ok, result nil, no MessageReceived, warning \"TextChannel:SendAsync() is deprecated when PlatformIntegratedChat is Enabled. Please use TextChannelWindow to build your custom chat UI.\"",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "networking-027",
+      "file": "references/networking.md",
+      "quote": "say the Global channel cannot be a custom window's target. `ChatWindowConfiguration` settings do",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs platform-integrated-chat.md, TextChannelWindow.yaml",
+      "evidence": "\"The Global channel isn't available as a target for a custom window\"; \"Properties set on ChatWindowConfiguration do not apply to this window\"",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "networking-028",
+      "file": "references/networking.md",
+      "quote": "not apply to it: set `UseDefaultFont = false` and then `FontFace`. Tested 2026-10-21 from a",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.743.0.7431133, test place 118652544255235, 2026-10-21; harness case networking__L486 (client 28/28)",
+      "evidence": "TextChannelWindow Target=RBXGeneral, UseDefaultFont=false, FontFace Arcade -> PressStart2P family",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "networking-029",
+      "file": "references/networking.md",
+      "quote": "**`ChatWindowConfiguration.TextChannelDisplayMode`** (show a custom channel only in its own",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs platform-integrated-chat.md",
+      "evidence": "\"Show a custom channel only in its own window\" section",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "networking-030",
+      "file": "references/networking.md",
+      "quote": "window) is set in Studio. A LocalScript can read it, and writing fails with `lacking capability",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.743.0.7431133, test place 118652544255235, 2026-10-21",
+      "evidence": "LocalScript read Enum.TextChannelDisplayMode.AllTextChannels; write failed \"lacking capability PluginOrOpenCloud\"",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "networking-031",
+      "file": "references/networking.md",
+      "quote": "PluginOrOpenCloud` (tested 2026-10-21).",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.743.0.7431133, test place 118652544255235, 2026-10-21",
+      "evidence": "See networking-030",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "networking-032",
+      "file": "references/networking.md",
+      "quote": "limit of at least 1 minute, moderation). A game that needs `PrefixText` chat tags should not",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs platform-integrated-chat.md FAQ",
+      "evidence": "In-world text: no two-way communication, rate limiting of at least 1 minute, moderation",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "networking-033",
+      "file": "references/networking.md",
+      "quote": "enable the mode yet, because prefixes are not supported.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs platform-integrated-chat.md",
+      "evidence": "PrefixText: \"Not supported. If your game requires prefixes, don't enable platform-integrated chat yet.\"",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "networking-034",
+      "file": "references/networking.md",
+      "quote": "0.744.0.7441077. Ask the user to flip it.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.744.0.7441077, test place 118652544255235, 2026-10-22 (probe Script/LocalScript removed afterwards; execute_luau Edit)",
+      "evidence": "execute_luau Edit 0.744: PlatformIntegratedChat read -> lacking capability RobloxScript",
+      "checked": "2026-10-22, engine 0.744.0.7441077"
+    },
+    {
+      "id": "networking-035",
+      "file": "references/networking.md",
+      "quote": "(new 2026-10-27) · [TeleportOptions](https://create.roblox.com/docs/reference/engine/classes/TeleportOptions)",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) projects/teleport-private-servers.md, TeleportOptions.yaml, TeleportAsyncResult.yaml",
+      "evidence": "Routing-field exclusivity, GUID flow, 'does not actually reserve a server in advance' quote, legacy codes keep working",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "networking-036",
+      "file": "references/networking.md",
+      "quote": "Since 2026-10-27 the docs route private-server teleports through two `TeleportOptions` fields",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) projects/teleport-private-servers.md, TeleportOptions.yaml, TeleportAsyncResult.yaml",
+      "evidence": "Routing-field exclusivity, GUID flow, 'does not actually reserve a server in advance' quote, legacy codes keep working",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "networking-037",
+      "file": "references/networking.md",
+      "quote": "`TeleportOptions.ReservedServerAccessCode` and `ShouldReserveServer` as deprecated:",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) projects/teleport-private-servers.md, TeleportOptions.yaml, TeleportAsyncResult.yaml",
+      "evidence": "Routing-field exclusivity, GUID flow, 'does not actually reserve a server in advance' quote, legacy codes keep working",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "networking-038",
+      "file": "references/networking.md",
+      "quote": "Only **one** routing field (`ReservedServerId`, `VipServerId`, `ForcePublicServer`, `ReservedServerAccessCode`,",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) projects/teleport-private-servers.md, TeleportOptions.yaml, TeleportAsyncResult.yaml",
+      "evidence": "Routing-field exclusivity, GUID flow, 'does not actually reserve a server in advance' quote, legacy codes keep working",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "networking-039",
+      "file": "references/networking.md",
+      "quote": "`ShouldReserveServer`, `ServerInstanceId`) may be set per teleport (`ForcePublicServer` is mutually exclusive with all of them). `ReserveServerAsync` \"does not",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) projects/teleport-private-servers.md, TeleportOptions.yaml, TeleportAsyncResult.yaml",
+      "evidence": "Routing-field exclusivity, GUID flow, 'does not actually reserve a server in advance' quote, legacy codes keep working",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "networking-040",
+      "file": "references/networking.md",
+      "quote": "**What Studio 0.745 does with them (2026-10-29):** both fields can be set and read back (a",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: TeleportAsync with ReservedServerId (alone or with another field) failed 'ReservedServerId and VipServerId require the Access Code V2 feature, which is not enabled on this server.'",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-041",
+      "file": "references/networking.md",
+      "quote": "non-GUID string is accepted too), but `TeleportAsync` with either one fails `ReservedServerId and",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: TeleportAsync with ReservedServerId (alone or with another field) failed 'ReservedServerId and VipServerId require the Access Code V2 feature, which is not enabled on this server.'",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-042",
+      "file": "references/networking.md",
+      "quote": "VipServerId require the Access Code V2 feature, which is not enabled on this server.` A live",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: TeleportAsync with ReservedServerId (alone or with another field) failed 'ReservedServerId and VipServerId require the Access Code V2 feature, which is not enabled on this server.'",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-043",
+      "file": "references/networking.md",
+      "quote": "server was not tested. Studio cannot complete any teleport (a plain `TeleportAsync` fails",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: TeleportAsync with ReservedServerId (alone or with another field) failed 'ReservedServerId and VipServerId require the Access Code V2 feature, which is not enabled on this server.'",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-044",
+      "file": "references/networking.md",
+      "quote": "`Request Context Failure`, `ReserveServerAsync` fails `HTTP 403`), and the 0.745 dump has no",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: TeleportAsync with ReservedServerId (alone or with another field) failed 'ReservedServerId and VipServerId require the Access Code V2 feature, which is not enabled on this server.'",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-045",
+      "file": "references/networking.md",
+      "quote": "`Deprecated` tag on `ReserveServerAsync`. So before you ship the new fields, try them between two",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: TeleportAsync with ReservedServerId (alone or with another field) failed 'ReservedServerId and VipServerId require the Access Code V2 feature, which is not enabled on this server.'",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-046",
+      "file": "references/networking.md",
+      "quote": "places of a **published** game. Existing `ReserveServerAsync` code does not need to change yet.",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: ",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-047",
+      "file": "references/networking.md",
+      "quote": "**What Studio 0.746 does with them (2026-11-05):** both fields can be set and read back (a",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-048",
+      "file": "references/networking.md",
+      "quote": "non-GUID string is accepted too). The Access Code V2 refusal that 0.745 gave is gone, but Studio",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-049",
+      "file": "references/networking.md",
+      "quote": "still cannot complete any teleport: `ReservedServerId` fails `HTTP 403 (Forbidden)`, `VipServerId`",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-050",
+      "file": "references/networking.md",
+      "quote": "and a plain `TeleportAsync` fail `Request Context Failure`, and `ReserveServerAsync` fails `HTTP",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-051",
+      "file": "references/networking.md",
+      "quote": "403`. A live server was not tested. The 0.746 dump tags `ReserveServerAsync`,",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-052",
+      "file": "references/networking.md",
+      "quote": "`ReservedServerAccessCode` and `ShouldReserveServer` `Deprecated`, so use the new fields in new",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-053",
+      "file": "references/networking.md",
+      "quote": "code and try them between two places of a **published** game before you ship. The docs say servers",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-054",
+      "file": "references/networking.md",
+      "quote": "made with access codes keep working, so existing code still runs.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-055",
+      "file": "references/networking.md",
+      "quote": "**VIP server access is checked per player at connect time** (*docs*, 2026-11-03): the server's",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-056",
+      "file": "references/networking.md",
+      "quote": "Friends Allowed setting, its allowlist or a link code must grant access at that moment, and owners",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-057",
+      "file": "references/networking.md",
+      "quote": "can change them at any time. In a group teleport, players without access fail individually and the",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-058",
+      "file": "references/networking.md",
+      "quote": "rest go through. Always handle `TeleportService.TeleportInitFailed`: the player sees a \"restricted\"",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-059",
+      "file": "references/networking.md",
+      "quote": "error, and the server may also have been closed or switched.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Studio 0.746 2026-11-05: ReservedServerId HTTP 403; VipServerId and plain TeleportAsync Request Context Failure; ReserveServerAsync HTTP 403. Deprecated tags in dump 0.746. VIP checks: projects/teleport-private-servers.md (3417729). FFlagAccessCodeV2Teleports4 True in all published flags.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-060",
+      "file": "references/networking.md",
+      "quote": "-- In Studio 0.746 this is \"HTTP 403 (Forbidden)\": Studio cannot complete a teleport.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "As above.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-061",
+      "file": "references/networking.md",
+      "quote": "(page added 2026-10-20) · [Chat guidelines](https://create.roblox.com/docs/chat/guidelines)",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "chat/guidelines.md rewritten in 3417729 (2026-11-03).",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-062",
+      "file": "references/networking.md",
+      "quote": "(rewritten 2026-11-03) · [TextChannelWindow](https://create.roblox.com/docs/reference/engine/classes/TextChannelWindow) ·",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "chat/guidelines.md rewritten in 3417729 (2026-11-03).",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-063",
+      "file": "references/networking.md",
+      "quote": "**Which text must be chat** (*docs*): anything that lets players hold a back-and-forth conversation",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "chat/guidelines.md rewritten in 3417729 (2026-11-03).",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-064",
+      "file": "references/networking.md",
+      "quote": "in under 60 seconds must go through `TextChatService`, including custom chat, radios, phones and",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "chat/guidelines.md rewritten in 3417729 (2026-11-03).",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-065",
+      "file": "references/networking.md",
+      "quote": "admin tools where people can reply; otherwise Roblox \"might take your game down\". Since November 2026",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "chat/guidelines.md rewritten in 3417729 (2026-11-03).",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-066",
+      "file": "references/networking.md",
+      "quote": "text others can see (signs, pet names, comments) is not chat only if it is filtered **and**",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "chat/guidelines.md rewritten in 3417729 (2026-11-03).",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-067",
+      "file": "references/networking.md",
+      "quote": "rate-limited to one submission per minute per player; filtering alone is not enough, and comments",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "chat/guidelines.md rewritten in 3417729 (2026-11-03).",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-068",
+      "file": "references/networking.md",
+      "quote": "may not support replies. Preset phrases from a fixed list and one-way developer text are not chat.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "chat/guidelines.md rewritten in 3417729 (2026-11-03).",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "networking-069",
+      "file": "references/networking.md",
+      "quote": "every filtered player-text surface drops to one submission per 60 seconds and shows `⏱️⏱️⏱️` in between.",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs ui/temporary-limits.md",
+      "evidence": "Creator-docs commit (2026-11): non-TextChatService filtered surfaces rate-limited to 1 submission/60s with timer icon.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "networking-070",
+      "file": "references/networking.md",
+      "quote": "`ForcePublicServer` | `true` (added in 0.748; `Teleport` capability) | Forces a public server for a single-player teleport when no other routing field is set, skipping automatic VIP-server return inference",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.748 dump + TeleportOptions.yaml",
+      "evidence": "0.748 dump: TeleportOptions.ForcePublicServer bool, Teleport capability; TeleportOptions.yaml documents VIP-server inference bypass.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "networking-071",
+      "file": "references/networking.md",
+      "quote": "reserved server (in Studio both read `\"\"` and `0`). Since November 2026 (`projects/teleport.md#test-teleports-in-studio`),",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs projects/teleport.md",
+      "evidence": "projects/teleport.md (*Test teleports in Studio*) added in Nov 2026.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "networking-072",
+      "file": "references/networking.md",
+      "quote": "modes (opening the destination as a new test server; deprecated `Teleport()` / `TeleportPartyAsync()` /",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs projects/teleport.md",
+      "evidence": "projects/teleport.md: deprecated Teleport/TeleportPartyAsync/TeleportToPlaceAsync unsupported in Studio teleport testing.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "networking-073",
+      "file": "references/networking.md",
+      "quote": "`TeleportToPlaceAsync()` are not supported). Note `DataModel.ServerRegion` (0.748, `ReadOnly`, `NotReplicated`)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "0.748 dump + Studio 0.748.0.7481526",
+      "evidence": "0.748 dump: DataModel.ServerRegion ReadOnly/NotReplicated; Studio 0.748 probe read ''.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "networking-074",
+      "file": "references/networking.md",
+      "quote": "returns a `StandardQueue` (`PublishAsync`, `SubscribeAsync`, `BatchCommitAsync`). In engine **`0.749.0.7491426`**:",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "StandardQueue:PublishAsync param 1 renamed to messageValue and QueueMessage class added in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "networking-075",
+      "file": "references/networking.md",
+      "quote": "command text, so admin and debug commands with arguments keep working. In engine **`0.749.0.7491426`**",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "TextChatCommand.DeliverMessage and MatchMode added in 0.749 and tested writable across Plugin, Server, Client, and Actor.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "networking-076",
+      "file": "references/networking.md",
+      "quote": "(tested writable across Plugin, Server, Client, and Actor on `2026-12-06`), `TextChatCommand` gained",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "DeliverMessage and MatchMode verified writable in all 4 contexts on 2026-12-06.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "networking-077",
+      "file": "references/networking.md",
+      "quote": "**❌ `SocialService` Call Invite / Phone Book APIs (newly `Deprecated` in engine 0.749):**",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "5 SocialService Call Invite / Phone Book APIs newly tagged Deprecated in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "networking-078",
+      "file": "references/networking.md",
+      "quote": "Following the July 15, 2026 Roblox Connect sunset, `SocialService:PromptPhoneBook()`,",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.749.0.7491426 API dump + creator-docs (2026-12-06)",
+      "evidence": "Following July 15, 2026 Roblox Connect sunset, SocialService Call Invite / Phone Book APIs carry Deprecated tag in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "networking-079",
+      "file": "references/networking.md",
+      "quote": "`Deprecated` in `0.749.0.7491426`. Remove any remaining call sites.",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Deprecated tag verified in 0.749.0.7491426 dump.",
+      "checked": "2026-12-06"
+    }
+  ]
+}
