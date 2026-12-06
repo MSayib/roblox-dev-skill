@@ -1,0 +1,334 @@
+{
+  "claims": [
+    {
+      "id": "worked-examples-009",
+      "file": "references/worked-examples-ops.md",
+      "quote": "**Trigger:** \"this errors\", \"it stopped working\", a pasted stack trace.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-010",
+      "file": "references/worked-examples-ops.md",
+      "quote": "update, check whether Luau 0.739's stricter in-body generic checking is the cause",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau release 0.739",
+      "evidence": "\"Typecheck generics within function bodies more strictly\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-012",
+      "file": "references/worked-examples-ops.md",
+      "quote": "`multi_edit` fails with no match | `old_string` must match **exactly**, whitespace included. You skipped `script_read`",
+      "status": "studio",
+      "kind": "negative",
+      "source": "multi_edit run 2026-10-11",
+      "evidence": "A non-matching old_string errors.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-014",
+      "file": "references/worked-examples-ops.md",
+      "quote": "**Trigger:** \"modernize this\", \"remove deprecated calls\", a deprecation warning in the console.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-015",
+      "file": "references/worked-examples-ops.md",
+      "quote": "working code with no deprecation warning is not a migration target",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-017",
+      "file": "references/worked-examples-ops.md",
+      "quote": "A `Deprecated` tag often carries a `PreferredDescriptorName` naming the replacement — that is",
+      "status": "dump",
+      "kind": "negative",
+      "source": "API dumps",
+      "evidence": "Deprecated members carry PreferredDescriptorName (e.g. PlayerOwnsAsset -> PlayerOwnsAssetAsync).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-018",
+      "file": "references/worked-examples-ops.md",
+      "quote": "`multi_edit` per script — one call each. `replace_all: true` only when the symbol is unambiguous.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "MCP schema",
+      "evidence": "One file_path per call.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-019",
+      "file": "references/worked-examples-ops.md",
+      "quote": "**cannot write it**. This is the check that would have caught a broken `CollisionFidelity`",
+      "status": "studio",
+      "kind": "negative",
+      "source": "SkillTestClaimProbe 2026-10-11",
+      "evidence": "CollisionFidelity write from a Script failed.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-020",
+      "file": "references/worked-examples-ops.md",
+      "quote": "`RemoteEvent` (in Studio 0.742 it wrote `Humanoid.Health` and assigned `OnServerInvoke`), but",
+      "status": "studio",
+      "kind": "number",
+      "source": "2.15.0 probes",
+      "evidence": "Health write and OnServerInvoke assignment from a plain Script.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-023",
+      "file": "references/worked-examples-ops.md",
+      "quote": "`Tags` — `Deprecated`, `Yields`, `ReadOnly`, `NotScriptable`.",
+      "status": "dump",
+      "kind": "negative",
+      "source": "API dump 0.742",
+      "evidence": "Member tag names as in the dump.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "worked-examples-024",
+      "file": "references/worked-examples-ops.md",
+      "quote": "**Not this:** a request that only *sounds* insecure but is not. Client-side *prediction* with server",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-025",
+      "file": "references/worked-examples-ops.md",
+      "quote": "reconciliation is a legitimate, standard pattern. Client-side *authority* is not. The distinction is",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-026",
+      "file": "references/worked-examples-ops.md",
+      "quote": "state the exposure in one line so it is on the record. What you must not do is weaken the",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-027",
+      "file": "references/worked-examples-ops.md",
+      "quote": "why, so the next reader is not misled.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "worked-examples-046",
+      "file": "references/worked-examples-ops.md",
+      "quote": "`UserInputService` → IAS. Neither `UserInputService` nor `ContextActionService` is deprecated",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) ContextActionService.yaml (f7a0847..142c105); dump 0.745",
+      "evidence": "Page: 'aren't recommended for new work and are planned for deprecation'; BindAction has no Deprecated tag in 0.745",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "worked-examples-048",
+      "file": "references/worked-examples-ops.md",
+      "quote": "binding methods are \"planned for deprecation\" (2026-10-22), so new bindings belong in IAS",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) ContextActionService.yaml (f7a0847..142c105); dump 0.745",
+      "evidence": "Page: 'aren't recommended for new work and are planned for deprecation'; BindAction has no Deprecated tag in 0.745",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "worked-examples-049",
+      "file": "references/worked-examples-ops.md",
+      "quote": "[Debug a runtime error through MCP](#2-debug-a-runtime-error-through-mcp)",
+      "status": "advice",
+      "kind": "negative",
+      "source": "worked-examples TOC",
+      "evidence": "",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "worked-examples-050",
+      "file": "references/worked-examples-ops.md",
+      "quote": "[Migrate a deprecated API](#3-migrate-a-deprecated-api)",
+      "status": "advice",
+      "kind": "negative",
+      "source": "worked-examples TOC",
+      "evidence": "",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "worked-examples-058",
+      "file": "references/worked-examples-ops.md",
+      "quote": "`--!strict` Luau type errors, DataStore session locking, or server-authoritative `RemoteEvent`",
+      "status": "advice",
+      "kind": "negative",
+      "source": "worked-examples Example 10 Not-this",
+      "evidence": "",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "worked-examples-059",
+      "file": "references/worked-examples-ops.md",
+      "quote": "A host whose live tool list still exposes `list_skills` / `skill` (Studio 0.745–0.746) → use",
+      "status": "docs",
+      "kind": "number",
+      "source": "MCP schemas 0.745-0.746 vs 0.748",
+      "evidence": "0.745-0.746 hosts exposed list_skills/skill; 0.748 exposes list_roblox_skills/get_roblox_skill.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "worked-examples-ops-021",
+      "file": "references/worked-examples-ops.md",
+      "quote": "**Do not stop at generated code.** Every example ends in a verification step. If MCP is not",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Workflow instruction requiring verification after code generation.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-ops-022",
+      "file": "references/worked-examples-ops.md",
+      "quote": "In Studio `0.749`, you can also toggle built-in Studio debugger panels (such as `Breakpoints`)",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 live list_plugin_actions + open_plugin test (2026-12-06)",
+      "evidence": "Toggled built-in Breakpoints panel open and closed via open_plugin in Studio 0.749.0.7491426.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-ops-023",
+      "file": "references/worked-examples-ops.md",
+      "quote": "`multi_edit` fails during a playtest | Its `datamodel_type` enum is `Edit` only. Step 6 is mandatory",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Studio 0.749 live multi_edit schema",
+      "evidence": "multi_edit accepts datamodel_type Edit only.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-ops-024",
+      "file": "references/worked-examples-ops.md",
+      "quote": "**Verification:** step 9 is not \"no error\". It is *no error and no new warning* — a deprecation",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Verification instruction.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-ops-025",
+      "file": "references/worked-examples-ops.md",
+      "quote": "existed for two weeks before vanishing, and Engine `0.749` replaced 9 verbose",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Engine 0.749 removed 9 verbose Enum.ModerationResultLabel items and replaced them with 5 concise labels.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-ops-026",
+      "file": "references/worked-examples-ops.md",
+      "quote": "for `Capabilities` & `PluginOrOpenCloud` behavior.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Cross-reference to moderation-and-sandboxing.md.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-ops-027",
+      "file": "references/worked-examples-ops.md",
+      "quote": "**not `PluginOrOpenCloud`**: those calls fail with `lacking capability PluginOrOpenCloud` even",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742-0.749 probes",
+      "evidence": "PluginOrOpenCloud members fail with lacking capability PluginOrOpenCloud even when Security is None.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-ops-028",
+      "file": "references/worked-examples-ops.md",
+      "quote": "when `Security` is `None` (in Studio `0.749`, `StarterGui.InteractionMode` and",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "StarterGui.InteractionMode and StarterPlayer:GetLoadCharacterLayeredClothing carry PluginOrOpenCloud in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-ops-029",
+      "file": "references/worked-examples-ops.md",
+      "quote": "`StarterPlayer:GetLoadCharacterLayeredClothing` also carry `PluginOrOpenCloud` and block game",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "Confirmed both block game Scripts on both read and write with lacking capability PluginOrOpenCloud.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-ops-030",
+      "file": "references/worked-examples-ops.md",
+      "quote": "Scripts on both read and write). Treat `Security: None` + `PluginOrOpenCloud` as plugin-only.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Rule to treat Security: None + PluginOrOpenCloud as plugin-only.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-ops-031",
+      "file": "references/worked-examples-ops.md",
+      "quote": "`0.749` — device-size UI testing, network latency/loss simulation, MicroProfiler or Luau heap",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 list_roblox_skills (2026-12-06)",
+      "evidence": "Studio 0.749 exposes 18 built-in rbx-* skills covering device UI, network simulation, profiling, and UGC validation.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-ops-032",
+      "file": "references/worked-examples-ops.md",
+      "quote": "**Verification:** Confirm the target inspection, validation, or test succeeded with 0 errors in",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Verification checklist instruction.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-ops-033",
+      "file": "references/worked-examples-ops.md",
+      "quote": "confirm the original instance is untouched and only the `<Name>_fixed` copy was modified.",
+      "status": "source",
+      "kind": "negative",
+      "source": "Studio 0.749 get_roblox_skill(\"rbx-ugc-validation\") (2026-12-06)",
+      "evidence": "/fix-ugc modifies only a <Name>_fixed copy and leaves the original instance untouched.",
+      "checked": "2026-12-06"
+    }
+  ]
+}

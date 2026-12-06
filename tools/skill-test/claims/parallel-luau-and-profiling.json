@@ -1,0 +1,204 @@
+{
+  "claims": [
+    {
+      "id": "parallel-luau-and-profiling-012",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "and work since (*tested* 2026-11-07, Studio 0.746.0.7461269; unchanged in 0.749). The calling script must be under an",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461269 (2026-11-07) & 0.749.0.7491426 (2026-12-06)",
+      "evidence": "BindToSimulationParallel / BindToAnimationParallel work under an Actor; unchanged in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "parallel-luau-and-profiling-013",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "Studio 0.742).",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.742.0.7421053 probe",
+      "evidence": "ConnectParallel outside an Actor errored in Studio 0.742.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "parallel-luau-and-profiling-014",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "2026-10-21 it returned GitHub's HTML page (~1 MB in 7 lines) rather than raw markdown.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.743 http_get probe (2026-10-21)",
+      "evidence": "http_get on github.com blob URL returned ~1 MB HTML in 7 lines rather than raw markdown.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "parallel-luau-and-profiling-015",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "`SceneAnalysisService` works from a game Script (*tested* 2026-11-23, Studio `0.748.0.7481526`; unchanged in `0.749`), and",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.748.0.7481526 (2026-11-23) & 0.749.0.7491426 (2026-12-06)",
+      "evidence": "SceneAnalysisService works from a game Script; unchanged in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "parallel-luau-and-profiling-016",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "**`GetCollisionGeometryMemoryAsync`** (flipped usable in 0.748 with `FFlagSceneAnalysisCollisionGeometryMemoryEnabled = True`; works in Play `Server`/`Client`/`Actor` and in `Edit` mode, measured 5.14 ms in Play Server)",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.748.0.7481526 (2026-11-23) & 0.749.0.7491426 (2026-12-06)",
+      "evidence": "GetCollisionGeometryMemoryAsync works in Edit, Server, Client, and Actor (measured 5.14 ms in Play Server).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "parallel-luau-and-profiling-017",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "`HeapProfilerService` takes a full Luau heap snapshot, and it is **plugin-only**: a game `Script` fails",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269 probe (2026-11-07)",
+      "evidence": "HeapProfilerService is plugin-only; game Script fails with security error.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "parallel-luau-and-profiling-018",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "`HeapProfilerService:ServerRequestDataAsync()` returned a JSON string of 1.6 MB with the keys",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461269 & 0.748.0.7481526 Play Server probes",
+      "evidence": "HeapProfilerService:ServerRequestDataAsync() returned 1.6 MB JSON with Report and Refs keys in 0.24-0.4 s in Play Server.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "parallel-luau-and-profiling-019",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "`Report` and `Refs` in 0.24–0.4 s — summarize it in Luau rather than returning the raw JSON to the agent.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461269 & 0.748.0.7481526 Play Server probes",
+      "evidence": "Returned Report and Refs in 0.24-0.4 s; summarize in Luau to avoid flooding context.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "parallel-luau-and-profiling-020",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "**In `Edit` mode it never returns:** the call hangs until `Request timeout`.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269 Edit probe (2026-11-07)",
+      "evidence": "Calling ServerRequestDataAsync() in Edit mode hung until Request timeout.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "performance-optimization-038",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "`ConnectParallel` fail (\"Scripts that connect in parallel must be rooted under an Actor\", seen in",
+      "status": "studio",
+      "kind": "negative",
+      "source": "metadata.json 2.16.0 verified_by",
+      "evidence": "ConnectParallel outside an Actor failed with that message (2.16.0).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "performance-optimization-040",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "**Warning**: You cannot use `require()` in a desynchronized parallel phase.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs scripting/multithreading.md",
+      "evidence": "\"You can't use require() in a desynchronized parallel phase.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "performance-optimization-041",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "**Unsafe** | Cannot read or write in parallel | Cannot call in parallel",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs scripting/multithreading.md",
+      "evidence": "Unsafe: cannot be read or written / called in parallel.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "performance-optimization-042",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "**Read Parallel** | Read only in parallel | N/A",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs scripting/multithreading.md",
+      "evidence": "Read Parallel: can be read but not written in parallel; N/A for functions.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "performance-optimization-050",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "**Roblox targets 60 FPS** (one frame every 16.67ms) — monitor frame budget",
+      "status": "docs",
+      "kind": "number",
+      "source": "creator-docs performance-optimization/index.md",
+      "evidence": "\"By default, Roblox games target 60 FPS, which is one frame every 16.67 milliseconds\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "performance-optimization-058",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "**Local Safe** | Read/write within the same Actor; other Actors may read but not write in parallel | Call within the same Actor; other Actors cannot call in parallel",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs scripting/multithreading.md",
+      "evidence": "Local Safe: used within the same Actor; other Actors may read but not write / cannot call in parallel.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "performance-optimization-067",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "[`ALL-SCOPES.md`](https://github.com/Roblox/libmp/blob/main/docs/ALL-SCOPES.md) (2026-10-20).",
+      "status": "source",
+      "kind": "number",
+      "source": "Roblox/creator-docs 74006430 performance-optimization/microprofiler/tag-table.md; curl 2026-10-21",
+      "evidence": "Link added; github.com URL 200, raw file begins \"# Complete MicroProfiler Scope Reference\"",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "performance-optimization-092",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "callback in parallel without you calling `task.desynchronize()`. They refused until 0.746.0.7461264",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "Script under an Actor: BindToSimulationParallel ticks=11 and BindToAnimationParallel ticks=2 in 0.4 s; plain Script: The calling script must be rooted under an Actor. Handler: read OK, Transparency write not safe in parallel.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "performance-optimization-094",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "`Actor`: from a plain Script they fail `The calling script must be rooted under an Actor.` Inside the",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "Script under an Actor: BindToSimulationParallel ticks=11 and BindToAnimationParallel ticks=2 in 0.4 s; plain Script: The calling script must be rooted under an Actor. Handler: read OK, Transparency write not safe in parallel.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "performance-optimization-095",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "callback, reading `part.Position` works and writing fails `Property BasePart.Transparency is not safe",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "Script under an Actor: BindToSimulationParallel ticks=11 and BindToAnimationParallel ticks=2 in 0.4 s; plain Script: The calling script must be rooted under an Actor. Handler: read OK, Transparency write not safe in parallel.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "performance-optimization-098",
+      "file": "references/parallel-luau-and-profiling.md",
+      "quote": "`StudioDeviceSimulatorService` (plugin-only; `GetDeviceListAsync()` returned 43 devices), and",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "execute_luau Edit: #GetDeviceListAsync() = 43; dump PluginSecurity.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    }
+  ]
+}

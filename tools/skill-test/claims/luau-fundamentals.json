@@ -1,0 +1,1104 @@
+{
+  "claims": [
+    {
+      "id": "false-200-locals-not-in-studio",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**Not in Studio yet.** The gate (`LuauBytecodeSlotAlloc`) defaults to off and is not in Studio's published flags.",
+      "kind": "regression",
+      "status": "false",
+      "source": "Studio 0.744.0.7441077, test place 118652544255235, 2026-10-22",
+      "evidence": "Outdated by Studio 0.744: Scripts with 210 and 300 sequential single-use locals ran; only simultaneously-live locals still hit the limit.",
+      "checked": "2026-10-22, engine 0.744.0.7441077"
+    },
+    {
+      "id": "false-classes-runtime-new-0742",
+      "file": "references/luau-fundamentals.md",
+      "quote": "`DebugLuauUserDefinedClassesRuntime` (new in 0.742)",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "In the 0.737 source and 0.737 release notes.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-native-localscript-nothing",
+      "file": "references/luau-fundamentals.md",
+      "quote": "`--!native` LocalScript gains nothing from the comment",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Docs only describe server-side scripts.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-type-function-heap-limits",
+      "file": "references/luau-fundamentals.md",
+      "quote": "with `pcall`/`xpcall` error handling and runtime heap limits",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Heap limit is DebugLuauTypeFunctionRuntimeHeapLimit, default 0, unset in Studio.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-002",
+      "file": "references/luau-fundamentals.md",
+      "quote": "0.736 | Better generalization of lambdas defined in table literals; fewer internal errors on generics | Some previously-annotated tables may now infer correctly on their own",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau release 0.736 (GitHub releases API)",
+      "evidence": "\"better generalization of types for lambdas defined in table literals\", \"less ICE on generics\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-003",
+      "file": "references/luau-fundamentals.md",
+      "quote": "0.736 | Modules without a `return` can join cyclic groups; better cyclic-require errors | Cycle mistakes report more usefully",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau release 0.736 (GitHub releases API)",
+      "evidence": "\"modules without return make their way in cyclic groups\", \"better error messages for cyclic requires\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-004",
+      "file": "references/luau-fundamentals.md",
+      "quote": "0.737 | Type arguments are now typechecked in explicit instantiation | Code that passed a bad explicit type argument may now error — a **fix**, not a regression",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau release 0.737 (GitHub releases API)",
+      "evidence": "\"Fixed type arguments not being typechecked in explicit instantiation\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-005",
+      "file": "references/luau-fundamentals.md",
+      "quote": "0.737 | `keyof` produces unions in lexicographic order | `keyof` results are stable across platforms",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau release 0.737 (GitHub releases API)",
+      "evidence": "\"keyof now produces unions in lexicographic order\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-006",
+      "file": "references/luau-fundamentals.md",
+      "quote": "0.737 | Table indexers no longer leak their generics into unsealed tables passed as arguments | Fewer spurious inference results",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau release 0.737 (GitHub releases API)",
+      "evidence": "\"Table indexers no longer allow their generics to leak into unsealed tables passed as arguments.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-007",
+      "file": "references/luau-fundamentals.md",
+      "quote": "0.737 | The require-cycle length limit was removed | Long cycles no longer hit an arbitrary cap (they are still bad design)",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau release 0.737 (GitHub releases API)",
+      "evidence": "\"Require cycle length limit has been removed\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-008",
+      "file": "references/luau-fundamentals.md",
+      "quote": "0.737 | Fixed upvalue handling in `repeat..until` loops using `continue` | A real miscompile; if you hit odd upvalue behaviour there, it was this",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau release 0.737 (GitHub releases API)",
+      "evidence": "\"Fixed handling of upvalues in repeat..until loops with continue\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-009",
+      "file": "references/luau-fundamentals.md",
+      "quote": "0.738 | Free types now generalize at the enclosing *function* scope, not the block | Fewer \"could not generalize\" false positives inside `if`/`for` blocks",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau release 0.738 (GitHub releases API)",
+      "evidence": "\"free types are associated with the enclosing function scope, not just the block scope\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-010",
+      "file": "references/luau-fundamentals.md",
+      "quote": "0.738 | Generic-to-`unknown` replacement narrowed to generics used exactly once in negative position | `local function get(model) model:Find(\"leg\") end` now infers `<T...>` instead of `unknown`",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau release 0.738 (GitHub releases API)",
+      "evidence": "Generic -> unknown only when it occurs exactly once in negative position; the get(model) example now <T...>.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-011",
+      "file": "references/luau-fundamentals.md",
+      "quote": "0.738 | Read-only table indexers infer better; integer types exposed to user-defined type functions | Inference fixes only",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau release 0.738 (GitHub releases API)",
+      "evidence": "\"Improve inference of read-only table indexers\"; \"Expose integer types to UDTFs\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-012",
+      "file": "references/luau-fundamentals.md",
+      "quote": "0.738 | Linter reports deprecation inside union/intersection types | `A | DeprecatedThing` now warns where it used to be silent",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau release 0.738 (GitHub releases API)",
+      "evidence": "\"The linter now properly reports deprecation warnings ... within intersection and union types.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-013",
+      "file": "references/luau-fundamentals.md",
+      "quote": "0.738 | Bidirectional inference for table literals passed to `setmetatable` (`setmetatable({}, { test = nil })` against `setmetatable<{}, { test: DateTime? }>`) | Fewer annotations needed on metatable-based classes",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau release 0.738 (GitHub releases API)",
+      "evidence": "Bidirectional inference for table literals passed to setmetatable, with the same example.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-014",
+      "file": "references/luau-fundamentals.md",
+      "quote": "0.738 | Zero-trip-count loop unrolling is now free; SCCP pass improved; `luaV_equalval` `__eq` metatable fix | Internals",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau release 0.738 (GitHub releases API)",
+      "evidence": "Zero-trip-count unrolling, SCCP improvement, luaV_equalval __eq fix listed.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-015",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.739** | **Generics are typechecked more strictly *inside* function bodies** | The one item here that can surface **new errors in code that used to pass**. `local function call<T>(fn: (T) -> T) fn(nil) end` was wrongly accepted and now errors. If `--!strict` starts complaining after a Studio update, check calls made *to* a generic parameter inside its own function body. It is a **fix**, not a regression — the old code was unsound",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau release 0.739 (GitHub releases API)",
+      "evidence": "\"Typecheck generics within function bodies more strictly\" with the call<T> example.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-016",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.739** | Better error when indexing a value whose type was refined to `table` | Clearer diagnostic, same code",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau release 0.739 (GitHub releases API)",
+      "evidence": "\"Improve the error ... index from a type refined to table\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-017",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.739** | VM: Luau→Luau metamethod calls inlined; table get/set slow paths faster; **metamethod lookup cache on frozen metatables** | Metatable-heavy code gets faster with no edit. `table.freeze` on a metatable now also buys cheaper metamethod dispatch — see `performance-optimization.md`",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau release 0.739 (GitHub releases API)",
+      "evidence": "Inline Luau-to-Luau metamethod calls; faster table get/set slow paths; metamethod lookup cache on frozen metatables.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-018",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.739** | Fixed an integer overflow after `table.move` that caused an out-of-bounds access | A real memory-safety bug. Drop any workaround you had for odd `table.move` behaviour on large ranges",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau release 0.739 (GitHub releases API)",
+      "evidence": "\"Fixed integer overflow after table.move causing an OOB access.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-019",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.740** | Function normalization no longer uses argument types as return types — `local z: () -> () = x` where `x: (() -> string \\| number) & (() -> number \\| boolean)` used to be accepted and now errors | Like 0.739, a soundness **fix** that can surface new errors in code that used to pass, here around intersections of function types. Fix the annotation; do not loosen to `--!nonstrict`",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau release 0.740 (GitHub releases API)",
+      "evidence": "Function normalization fix with the same example.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-020",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.740** | Fixed an internal error on exceptionally large types (\"Internal recursion counter limit exceeded in ReferenceCountInitializer\") | If huge generated types used to crash the type checker, this was it",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau release 0.740 (GitHub releases API)",
+      "evidence": "Internal recursion counter error fix, same message.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-021",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.740** | VM: OOM during table re-hash or freeze no longer leaves the table in a bad state; A64 array-iteration fast path in `FORGLOOP`; faster `string.split`; x64 register-allocation spill fix | Internals, no edit. The `FORGLOOP` fast path is in native-code lowering, so it only touches `--!native` code compiled for ARM64 — not ordinary interpreted loops",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau release 0.740 (GitHub releases API)",
+      "evidence": "OOM during re-hash/freeze, A64 FORGLOOP fast path, string.split, x64 regalloc fix.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-022",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.741** | Analysis: jump-to-definition now works on function **return** annotations; fixed a crash on a type assertion inside `typeof(...)` inside a type alias (`type T = typeof(x :: Foo)`) | If the type checker used to crash on that pattern, this was it",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau release 0.741 (GitHub releases API)",
+      "evidence": "Jump-to-definition on return annotations; crash on type assertion in typeof in a type alias.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-023",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.741** | Compiler reuses a local's register after its last use; GC allocation-rate underflow fixed when the heap shrinks between cycles; NCG buffer range-check bug fixed | Internals, no edit. The buffer fix only touches `--!native` code that uses `buffer`",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau release 0.741 (GitHub releases API)",
+      "evidence": "Register reuse after last use; GC allocation rate underflow; NCG buffer range check fix.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-024",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.742** | Analysis: better scope handling in the strict-mode checker, MLStruct-style unifier rewrite rules, a `~nil` refinement of blocked types that never simplified, grouped `error` calls in control-flow analysis, autocomplete for function statements | Inference fixes, no edit expected. The release notes do not call any of them a soundness change; if `--!strict` reports something new after a Studio update, these are where to look",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau release 0.742 (GitHub releases API)",
+      "evidence": "Strict-mode scope handling, MLStruct-style rewrite rules, ~nil refinement fix, grouped error calls.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-025",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.742** | `string.gsub` is faster when the pattern has no special characters; compiler and NCG (`--!native`) correctness fixes, including constant propagation on tables with metamethods | No edit. Plain-text `gsub` calls get faster on their own",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau release 0.742 (GitHub releases API)",
+      "evidence": "Optimize string.gsub for patterns without special characters; constant propagation with metamethods; NCG fixes.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-026",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.742** | `coroutine.finally` is no longer behind a `Debug` flag in the open-source VM | **Still not in Roblox.** See the table below: the gate was renamed, not removed, and `coroutine.finally` is `nil` in Studio 0.742",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29 (probe Script, LocalScript, execute_luau); clientsettingscdn PCStudioApp/MacStudioApp/PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp",
+      "evidence": "Outdated by Studio 0.745: typeof(coroutine.finally) == 'function' from a Script, a LocalScript and execute_luau; FFlagLuauCoroutineFinally True in Studio and all player-client flags.",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-027",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Since **2026-10-06** this is a **Studio Beta Feature** (\"If Local/Const Bindings\", announced in",
+      "status": "false",
+      "kind": "number",
+      "source": "DevForum topic 4918297 (Roblox Staff jjtangerine, 2026-10-06; post #41 Yuria_theWitch)",
+      "evidence": "Graduated to GA in Engine/Luau 0.749 (2026-12-06): FFlagLuauExperimentalIfLocalSyntax2=True across all 6 apps, FFlagLuauIfLocalBetaFeature=False, compiled & ran in Script and LocalScript.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-028",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**Studio betas are not enabled in published experiences** — stated by Roblox staff in the",
+      "status": "false",
+      "kind": "negative",
+      "source": "DevForum topic 4918297 (Roblox Staff jjtangerine, 2026-10-06; post #41 Yuria_theWitch)",
+      "evidence": "if local / if const graduated out of Studio beta in Engine/Luau 0.749 (2026-12-06): FFlagLuauExperimentalIfLocalSyntax2=True across all 6 apps; FFlagLuauIfLocalBetaFeature=False.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-029",
+      "file": "references/luau-fundamentals.md",
+      "quote": "fully released\". Code using it runs in the opted-in developer's Studio and **fails to compile",
+      "status": "false",
+      "kind": "negative",
+      "source": "DevForum topic 4918297 (Roblox Staff jjtangerine, 2026-10-06; post #41 Yuria_theWitch)",
+      "evidence": "if local / if const graduated to GA in Engine/Luau 0.749 (2026-12-06): no longer Studio-beta-only; compiles and runs across Studio and all player clients.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-031",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Studio's published flags (re-checked 2026-11-23) still set `FFlagLuauIfLocalBetaFeature = True` with",
+      "status": "false",
+      "kind": "number",
+      "source": "clientsettingscdn PCStudioApp (25,075 flags, 2026-10-11)",
+      "evidence": "Superseded in 0.749 (2026-12-06): FFlagLuauIfLocalBetaFeature is now False while FFlagLuauExperimentalIfLocalSyntax2 and FFlagLuauExperimentalWhileLocalSyntax are True across all 6 apps.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-033",
+      "file": "references/luau-fundamentals.md",
+      "quote": "`FIntLuauIfLocalBetaFeatureRolloutPercent = 0` (`RoleSet = 4`) — opt-in Studio beta only, not on by default.",
+      "status": "false",
+      "kind": "number",
+      "source": "clientsettingscdn PCStudioApp/MacStudioApp 2026-10-17",
+      "evidence": "Superseded in 0.749 (2026-12-06): if local / while local graduated to GA across all 6 apps.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-039",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**`coroutine.finally`** (RFC #187), 0.738 | `LuauCoroutineFinally`, `LuauCoroutineFinallyAnalysis` (renamed from `DebugLuauCoroutineFinally` in 0.742)",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29 (probe Script, LocalScript, execute_luau); clientsettingscdn PCStudioApp/MacStudioApp/PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp",
+      "evidence": "Outdated by Studio 0.745: coroutine.finally is a function and its flags are True; row removed from the not-usable table.",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-041",
+      "file": "references/luau-fundamentals.md",
+      "quote": "An **`integer`** library (`integer.idiv` was fixed in 0.740) | `LuauIntegerLibrary` | Present in the open-source VM since at least 0.737, not enabled in Studio. Not a Roblox API",
+      "status": "false",
+      "kind": "negative",
+      "source": "luau-lang/luau source tarballs 0.737-0.742; release 0.740; execute_luau",
+      "evidence": "Superseded in Luau 0.747 (RFC #269): all in-progress integer library/type code and LuauIntegerLibrary flags were clipped/removed from open-source Luau; integer remains nil in Studio 0.748.0.7481526.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "luau-fundamentals-045",
+      "file": "references/luau-fundamentals.md",
+      "quote": "There is **NO new standard-library function usable in Roblox in 0.736–0.743**",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29 (probe Script, LocalScript, execute_luau); clientsettingscdn PCStudioApp/MacStudioApp/PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp",
+      "evidence": "Outdated by Studio 0.745: coroutine.finally is a new callable standard-library function.",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-047",
+      "file": "references/luau-fundamentals.md",
+      "quote": "`--!nonstrict` | Only checks explicitly annotated types (the default)",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs luau/type-checking.md",
+      "evidence": "\"--!nonstrict — Only asserts variable types if they are explicitly annotated.\" Default mode per the GA post.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-048",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**Put nothing else on a directive line.** `--!strict -- my comment` is not a strict script: the",
+      "status": "studio",
+      "kind": "negative",
+      "source": "luau-lsp 1.69 (New Solver)",
+      "evidence": "\"--!strict -- my comment\" -> CommentDirective \"extra symbols at the end of the line\" and the type error on line 2 unreported; the same file without the comment reports it.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-049",
+      "file": "references/luau-fundamentals.md",
+      "quote": "with luau-analyze 0.742: a type error in such a file goes unreported). Write the comment on the next",
+      "status": "studio",
+      "kind": "negative",
+      "source": "luau-lsp 1.69; luau-analyze 0.742 (2.16.0)",
+      "evidence": "As 048.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-050",
+      "file": "references/luau-fundamentals.md",
+      "quote": "The **New Type Solver** is the standard type engine for Luau (GA since November 2025):",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4084991",
+      "evidence": "General release 2025-11-20.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-052",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Config: Studio → Workspace Properties → Scripting → `LuauTypeCheckMode` (Properties window only:",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742 playtest probe Script",
+      "evidence": "Workspace.LuauTypeCheckMode: even reading it from a Script fails (PluginOrOpenCloud).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-053",
+      "file": "references/luau-fundamentals.md",
+      "quote": "a game Script cannot write it — \"lacking capability PluginOrOpenCloud\", tested in Studio 0.742)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742 playtest probe Script",
+      "evidence": "As 052.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-056",
+      "file": "references/luau-fundamentals.md",
+      "quote": "top-level code usually runs once and does not benefit.",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: As 069.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "luau-fundamentals-057",
+      "file": "references/luau-fundamentals.md",
+      "quote": "In Luau 0.735+, the VM introduces `LOP_FASTPCALL`. The release note's exact claim is that",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau release 0.735 (GitHub releases API)",
+      "evidence": "\"Added new LOP_FASTPCALL instruction: pcall/xpcall overhead should be around two times lower.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-058",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Legacy (deprecated) | Modern | Notes",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "luau-fundamentals-059",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**Is it on in your place?** At general release (2025-11-20, DevForum topic 4084991) Roblox turned",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4084991; clientsettingscdn PCStudioApp (25,075 flags, 2026-10-11)",
+      "evidence": "GA: default for nonstrict/nocheck, strict opt-in; DFFlagStudioLuauNewSolverOptOutPlacesWithStrictScripts=True.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-060",
+      "file": "references/luau-fundamentals.md",
+      "quote": "it on by default for **nonstrict and nocheck** scripts only; strict-mode users opt in. Studio",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4084991",
+      "evidence": "As 059.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-061",
+      "file": "references/luau-fundamentals.md",
+      "quote": "0.742 still publishes `DFFlagStudioLuauNewSolverOptOutPlacesWithStrictScripts = True`, so a place",
+      "status": "source",
+      "kind": "number",
+      "source": "clientsettingscdn PCStudioApp (25,075 flags, 2026-10-11)",
+      "evidence": "DFFlagStudioLuauNewSolverOptOutPlacesWithStrictScripts=True.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-062",
+      "file": "references/luau-fundamentals.md",
+      "quote": "(Properties window, Scripting; `NotScriptable`). The features above need it, and this skill's",
+      "status": "dump",
+      "kind": "negative",
+      "source": "API dump 0.742",
+      "evidence": "Workspace.UseNewLuauTypeSolver NotScriptable; static layer runs with LuauSolverV2=true.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-063",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**Classes** RFC prototype | `DebugLuauUserDefinedClasses`, `DebugLuauUserDefinedClassesRuntime` (in source since at least 0.737)",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau source tarballs 0.737-0.742; release 0.737",
+      "evidence": "Both class flags defined in the 0.737 source and listed as required flags in the 0.737 release notes.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "luau-fundamentals-064",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Supports **user-defined type functions** (`type function`). In Luau 0.742 their runtime has the",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-0.742 Analysis/src/TypeFunctionRuntime.cpp",
+      "evidence": "Base library registered; unavailableGlobals = gcinfo, getfenv, newproxy, setfenv. luau-lsp 1.69 still rejects pcall (\"not supported in type functions\").",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-065",
+      "file": "references/luau-fundamentals.md",
+      "quote": "base library, `pcall`/`xpcall` included; only `gcinfo`, `getfenv`, `newproxy` and `setfenv` are",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-0.742 TypeFunctionRuntime.cpp",
+      "evidence": "As 064.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-066",
+      "file": "references/luau-fundamentals.md",
+      "quote": "removed (`TypeFunctionRuntime.cpp`). Older analyzers reject `pcall` there (luau-lsp 1.69: \"this",
+      "status": "studio",
+      "kind": "negative",
+      "source": "luau-lsp 1.69 analyze",
+      "evidence": "pcall inside a type function: \"this function is not supported in type functions\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-067",
+      "file": "references/luau-fundamentals.md",
+      "quote": "function is not supported in type functions\")",
+      "status": "studio",
+      "kind": "negative",
+      "source": "luau-lsp 1.69 analyze",
+      "evidence": "As 066.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "luau-fundamentals-068",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**Server-side only.** The official docs scope this to \"server-side scripts in your game\" and",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: As 054.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "luau-fundamentals-069",
+      "file": "references/luau-fundamentals.md",
+      "quote": "describe nothing for the client, so do not expect a gain from `--!native` in a LocalScript. Only the script's *functions* are compiled;",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: \"Only the script's functions are compiled natively\"; top-level scope does not benefit as much.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "luau-fundamentals-070",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.743** | `table.find` is faster, most on small arrays and when the value has no `__eq` metamethod; clearer analysis error when a read-only table (e.g. one passed through `table.freeze`) is given to a parameter whose type needs a read-write property; type-only cyclic modules with a conditional early return fixed | No edit. The new message names the read-only property instead of printing two identical-looking types",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau release 0.743 notes",
+      "evidence": "table.find faster; clearer read-only/read-write property error; type-only cyclic modules with conditional early return fixed.",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "luau-fundamentals-071",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**Active in Studio 0.744, not in 0.743.**",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.743.0.7431133 (2026-10-17) and Studio 0.744.0.7441077, test place 118652544255235, 2026-10-22",
+      "evidence": "0.743: 210 sequential locals failed \"Out of local registers ... exceeded limit 200\"; 0.744: Scripts with 210 and 300 sequential locals ran; 210 simultaneously-live locals still fail (loadstring and Script)",
+      "checked": "2026-10-22, engine 0.744.0.7441077"
+    },
+    {
+      "id": "luau-fundamentals-073",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.742** | `coroutine.finally` is no longer behind a `Debug` flag in the open-source VM | **On in Roblox since the 0.745 build.** It was `nil` in Studio 0.742, 0.743 and 0.744; in Studio 0.745 it is a function, and `FFlagLuauCoroutineFinally` is `True` in the published flags of Studio and of every player client (checked 2026-10-29). See [`coroutine.finally`](#coroutinefinally--cleanup-when-a-coroutine-ends) below.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); luau-lang/luau 0.744 release notes and source tarball (0.743 for comparison); clientsettingscdn PCStudioApp/MacStudioApp and PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp, 2026-10-29",
+      "evidence": "finished: 'second:finished | first:finished:5,x', resume true 5 x; error: 'error:boom', resume false boom; close: 'cancelled n=0'; dead: 'cannot register a finalizer on dead coroutine'; wrap: 'cannot run finalizers from a wrapped coroutine'; callback error: resume false cbfail, earlier-registered callback not run; task.cancel -> cancelled; engine-resumed -> finished 7 / error late (also printed as script error); LocalScript finished:42; harness case luau-fundamentals__L164 3/3",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-074",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.744** | Correctness fixes to `bit32.lrotate` and the `integer` library's `lrotate` / `extract` / `replace`; a dead-store-elimination bug, an Arm64 crash on functions with more than 256 constants, a `FORGLOOP` register bug and a compiler `uint8_t`→`int8_t` cast fixed | No edit. In Studio 0.745 `bit32.lrotate(0x80000001, 1)` is `3`, `lrotate(1, 33)` is `2`, `lrotate(0xF0000000, -4)` is `0x0F000000` and `lrotate(0x12345678, 8)` is `0x34567812` *(Studio)*. The `integer` library is still `nil` in Roblox",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau 0.744 release notes and source tarball (0.743 for comparison); clientsettingscdn PCStudioApp/MacStudioApp and PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp, 2026-10-29; Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards)",
+      "evidence": "0.744 notes: DSE fix, Arm64 >256 constants, bit32/integer lrotate/extract/replace fixes, FORGLOOP, private class fields prototype. Gates in 0.744: DebugLuauParseExactTables, DebugLuauUserDefinedClasses*, LuauIntegerLibrary; DebugLuauWarnOnUnannotatedTopLevelFunctions in 0.743, absent in 0.744. Studio flags ~26,100; only FFlagLuauCoroutineFinally(+Analysis) True. lrotate values and integer == nil in Studio",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-075",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.744** | Type system: width subtyping no longer injects `nil` for a stand-in property; type-pack handling in a call's tail argument fixed in nonstrict | Inference fixes, no edit",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau 0.744 release notes and source tarball (0.743 for comparison); clientsettingscdn PCStudioApp/MacStudioApp and PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp, 2026-10-29; Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards)",
+      "evidence": "0.744 notes: DSE fix, Arm64 >256 constants, bit32/integer lrotate/extract/replace fixes, FORGLOOP, private class fields prototype. Gates in 0.744: DebugLuauParseExactTables, DebugLuauUserDefinedClasses*, LuauIntegerLibrary; DebugLuauWarnOnUnannotatedTopLevelFunctions in 0.743, absent in 0.744. Studio flags ~26,100; only FFlagLuauCoroutineFinally(+Analysis) True. lrotate values and integer == nil in Studio",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-076",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.744** | Prototype: runtime support for **private class fields** | Part of the classes prototype, still behind `DebugLuauUserDefinedClasses` (off). Not usable",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau 0.744 release notes and source tarball (0.743 for comparison); clientsettingscdn PCStudioApp/MacStudioApp and PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp, 2026-10-29; Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards)",
+      "evidence": "0.744 notes: DSE fix, Arm64 >256 constants, bit32/integer lrotate/extract/replace fixes, FORGLOOP, private class fields prototype. Gates in 0.744: DebugLuauParseExactTables, DebugLuauUserDefinedClasses*, LuauIntegerLibrary; DebugLuauWarnOnUnannotatedTopLevelFunctions in 0.743, absent in 0.744. Studio flags ~26,100; only FFlagLuauCoroutineFinally(+Analysis) True. lrotate values and integer == nil in Studio",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-088",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**Usable in Studio 0.745** from a Script, a LocalScript and `execute_luau` (tested 2026-10-29), and",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); luau-lang/luau 0.744 release notes and source tarball (0.743 for comparison); clientsettingscdn PCStudioApp/MacStudioApp and PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp, 2026-10-29",
+      "evidence": "finished: 'second:finished | first:finished:5,x', resume true 5 x; error: 'error:boom', resume false boom; close: 'cancelled n=0'; dead: 'cannot register a finalizer on dead coroutine'; wrap: 'cannot run finalizers from a wrapped coroutine'; callback error: resume false cbfail, earlier-registered callback not run; task.cancel -> cancelled; engine-resumed -> finished 7 / error late (also printed as script error); LocalScript finished:42; harness case luau-fundamentals__L164 3/3",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-089",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Android and iOS clients. Roblox does not publish its game servers' flags, so a server Script in a",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); luau-lang/luau 0.744 release notes and source tarball (0.743 for comparison); clientsettingscdn PCStudioApp/MacStudioApp and PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp, 2026-10-29",
+      "evidence": "finished: 'second:finished | first:finished:5,x', resume true 5 x; error: 'error:boom', resume false boom; close: 'cancelled n=0'; dead: 'cannot register a finalizer on dead coroutine'; wrap: 'cannot run finalizers from a wrapped coroutine'; callback error: resume false cbfail, earlier-registered callback not run; task.cancel -> cancelled; engine-resumed -> finished 7 / error late (also printed as script error); LocalScript finished:42; harness case luau-fundamentals__L164 3/3",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-090",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Errored | `\"error\"`, the error value. `coroutine.resume` still returns `false, err`",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); luau-lang/luau 0.744 release notes and source tarball (0.743 for comparison); clientsettingscdn PCStudioApp/MacStudioApp and PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp, 2026-10-29",
+      "evidence": "finished: 'second:finished | first:finished:5,x', resume true 5 x; error: 'error:boom', resume false boom; close: 'cancelled n=0'; dead: 'cannot register a finalizer on dead coroutine'; wrap: 'cannot run finalizers from a wrapped coroutine'; callback error: resume false cbfail, earlier-registered callback not run; task.cancel -> cancelled; engine-resumed -> finished 7 / error late (also printed as script error); LocalScript finished:42; harness case luau-fundamentals__L164 3/3",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-091",
+      "file": "references/luau-fundamentals.md",
+      "quote": "`coroutine.resume` / `close` return only after the callbacks have run. If a callback errors,",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); luau-lang/luau 0.744 release notes and source tarball (0.743 for comparison); clientsettingscdn PCStudioApp/MacStudioApp and PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp, 2026-10-29",
+      "evidence": "finished: 'second:finished | first:finished:5,x', resume true 5 x; error: 'error:boom', resume false boom; close: 'cancelled n=0'; dead: 'cannot register a finalizer on dead coroutine'; wrap: 'cannot run finalizers from a wrapped coroutine'; callback error: resume false cbfail, earlier-registered callback not run; task.cancel -> cancelled; engine-resumed -> finished 7 / error late (also printed as script error); LocalScript finished:42; harness case luau-fundamentals__L164 3/3",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-092",
+      "file": "references/luau-fundamentals.md",
+      "quote": "`resume` returns `false` and that error, and the callbacks after it do not run.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); luau-lang/luau 0.744 release notes and source tarball (0.743 for comparison); clientsettingscdn PCStudioApp/MacStudioApp and PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp, 2026-10-29",
+      "evidence": "finished: 'second:finished | first:finished:5,x', resume true 5 x; error: 'error:boom', resume false boom; close: 'cancelled n=0'; dead: 'cannot register a finalizer on dead coroutine'; wrap: 'cannot run finalizers from a wrapped coroutine'; callback error: resume false cbfail, earlier-registered callback not run; task.cancel -> cancelled; engine-resumed -> finished 7 / error late (also printed as script error); LocalScript finished:42; harness case luau-fundamentals__L164 3/3",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-093",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Registering on a **dead** coroutine errors `cannot register a finalizer on dead coroutine`.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); luau-lang/luau 0.744 release notes and source tarball (0.743 for comparison); clientsettingscdn PCStudioApp/MacStudioApp and PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp, 2026-10-29",
+      "evidence": "finished: 'second:finished | first:finished:5,x', resume true 5 x; error: 'error:boom', resume false boom; close: 'cancelled n=0'; dead: 'cannot register a finalizer on dead coroutine'; wrap: 'cannot run finalizers from a wrapped coroutine'; callback error: resume false cbfail, earlier-registered callback not run; task.cancel -> cancelled; engine-resumed -> finished 7 / error late (also printed as script error); LocalScript finished:42; harness case luau-fundamentals__L164 3/3",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-094",
+      "file": "references/luau-fundamentals.md",
+      "quote": "A coroutine from **`coroutine.wrap`** that ends with a callback registered errors",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); luau-lang/luau 0.744 release notes and source tarball (0.743 for comparison); clientsettingscdn PCStudioApp/MacStudioApp and PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp, 2026-10-29",
+      "evidence": "finished: 'second:finished | first:finished:5,x', resume true 5 x; error: 'error:boom', resume false boom; close: 'cancelled n=0'; dead: 'cannot register a finalizer on dead coroutine'; wrap: 'cannot run finalizers from a wrapped coroutine'; callback error: resume false cbfail, earlier-registered callback not run; task.cancel -> cancelled; engine-resumed -> finished 7 / error late (also printed as script error); LocalScript finished:42; harness case luau-fundamentals__L164 3/3",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-095",
+      "file": "references/luau-fundamentals.md",
+      "quote": "`cannot run finalizers from a wrapped coroutine`. Use `coroutine.create` or `task.spawn`.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); luau-lang/luau 0.744 release notes and source tarball (0.743 for comparison); clientsettingscdn PCStudioApp/MacStudioApp and PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp, 2026-10-29",
+      "evidence": "finished: 'second:finished | first:finished:5,x', resume true 5 x; error: 'error:boom', resume false boom; close: 'cancelled n=0'; dead: 'cannot register a finalizer on dead coroutine'; wrap: 'cannot run finalizers from a wrapped coroutine'; callback error: resume false cbfail, earlier-registered callback not run; task.cancel -> cancelled; engine-resumed -> finished 7 / error late (also printed as script error); LocalScript finished:42; harness case luau-fundamentals__L164 3/3",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-096",
+      "file": "references/luau-fundamentals.md",
+      "quote": "a separate thread. When that thread errors, the callback still gets `\"error\"` and the error is",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); luau-lang/luau 0.744 release notes and source tarball (0.743 for comparison); clientsettingscdn PCStudioApp/MacStudioApp and PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp, 2026-10-29",
+      "evidence": "finished: 'second:finished | first:finished:5,x', resume true 5 x; error: 'error:boom', resume false boom; close: 'cancelled n=0'; dead: 'cannot register a finalizer on dead coroutine'; wrap: 'cannot run finalizers from a wrapped coroutine'; callback error: resume false cbfail, earlier-registered callback not run; task.cancel -> cancelled; engine-resumed -> finished 7 / error late (also printed as script error); LocalScript finished:42; harness case luau-fundamentals__L164 3/3",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-097",
+      "file": "references/luau-fundamentals.md",
+      "quote": "also printed to the output as a script error.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); luau-lang/luau 0.744 release notes and source tarball (0.743 for comparison); clientsettingscdn PCStudioApp/MacStudioApp and PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp, 2026-10-29",
+      "evidence": "finished: 'second:finished | first:finished:5,x', resume true 5 x; error: 'error:boom', resume false boom; close: 'cancelled n=0'; dead: 'cannot register a finalizer on dead coroutine'; wrap: 'cannot run finalizers from a wrapped coroutine'; callback error: resume false cbfail, earlier-registered callback not run; task.cancel -> cancelled; engine-resumed -> finished 7 / error late (also printed as script error); LocalScript finished:42; harness case luau-fundamentals__L164 3/3",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "luau-fundamentals-098",
+      "file": "references/luau-fundamentals.md",
+      "quote": "thread that never yields is already dead by then. To keep code working on a build without it,",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "luau-fundamentals-099",
+      "file": "references/luau-fundamentals.md",
+      "quote": "| **0.745** | Syntax: **`while local` / `while const`** loops, one binding scoped to the condition and body | **Not usable.** Gated by `DebugLuauWhileLocalSyntax` / `Debu",
+      "status": "false",
+      "kind": "number",
+      "source": "luau-lang/luau 0.745; Studio 0.746.0.7461264",
+      "evidence": "Flag renamed in Luau 0.746 from DebugLuauWhileLocalSyntax/Analysis to LuauExperimentalWhileLocalSyntax/Analysis (still absent from published flags and syntax error in Studio 0.748).",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "luau-fundamentals-100",
+      "file": "references/luau-fundamentals.md",
+      "quote": "| **0.745** | `table.create` and `table.clear` are fast calls; native codegen can auto-promote hot functions by call and loop counts | No edit for the fast calls. Auto-pr",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau 0.745; Studio 0.746.0.7461264",
+      "evidence": "luau-lang/luau 0.745 release notes (2026-10-30); 0.744..0.745 flag diff; clientsettingscdn PCStudioApp/MacStudioApp/PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp 2026-11-05; loadstring run in Studio 0.746.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "luau-fundamentals-101",
+      "file": "references/luau-fundamentals.md",
+      "quote": "| **0.745** | Type checking: negated intersection types normalized; class method context reset in type functions; analysis blow-up on large table-like literals fixed. C A",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau 0.745; Studio 0.746.0.7461264",
+      "evidence": "luau-lang/luau 0.745 release notes (2026-10-30); 0.744..0.745 flag diff; clientsettingscdn PCStudioApp/MacStudioApp/PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp 2026-11-05; loadstring run in Studio 0.746.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "luau-fundamentals-102",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Reference for AI coding skill — verified against official Roblox documentation and Luau language release specs (**v0.749**, released 2026-12-04; engine `0.749.0.7491426`, re-tested 2026-12-06).",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lang/luau 0.749 (2026-12-04) + Studio 0.749.0.7491426 (2026-12-06)",
+      "evidence": "Verified against Luau v0.749 release and Studio 0.749.0.7491426 on 2026-12-06.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-103",
+      "file": "references/luau-fundamentals.md",
+      "quote": "(`LuauExperimentalWhileLocalSyntax` / `Analysis`), is not in the beta, and fails in Studio 0.748.",
+      "status": "false",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Graduated to GA in Engine/Luau 0.749 (2026-12-06): FFlagLuauExperimentalWhileLocalSyntax=True across all 6 apps; real --!strict Script and LocalScript execute while local cleanly.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-104",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**Server scripts and Android clients only.** Since 2026-11-03 the docs say \"only supported for",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "luau/native-code-gen.md (3417729, 2026-11-03); FFlagLuauCodegen: AndroidApp/PCStudioApp/MacStudioApp True, PCDesktopClient/MacDesktopClient/iOSApp False on 2026-11-05.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "luau-fundamentals-105",
+      "file": "references/luau-fundamentals.md",
+      "quote": "server-side scripts and client-side scripts on Android devices\"; the published flag agrees",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "luau/native-code-gen.md (3417729, 2026-11-03); FFlagLuauCodegen: AndroidApp/PCStudioApp/MacStudioApp True, PCDesktopClient/MacDesktopClient/iOSApp False on 2026-11-05.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "luau-fundamentals-106",
+      "file": "references/luau-fundamentals.md",
+      "quote": "(`FFlagLuauCodegen` is `True` for Android, `False` for the Windows, Mac and iOS clients, checked",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "luau/native-code-gen.md (3417729, 2026-11-03); FFlagLuauCodegen: AndroidApp/PCStudioApp/MacStudioApp True, PCDesktopClient/MacDesktopClient/iOSApp False on 2026-11-05.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "luau-fundamentals-107",
+      "file": "references/luau-fundamentals.md",
+      "quote": "2026-11-05). So `--!native` in a LocalScript speeds up Android players at most, and was not",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "luau/native-code-gen.md (3417729, 2026-11-03); FFlagLuauCodegen: AndroidApp/PCStudioApp/MacStudioApp True, PCDesktopClient/MacDesktopClient/iOSApp False on 2026-11-05.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "luau-fundamentals-108",
+      "file": "references/luau-fundamentals.md",
+      "quote": "measured on a device. Only the script's *functions* are compiled; top-level code usually runs",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "luau/native-code-gen.md (3417729, 2026-11-03); FFlagLuauCodegen: AndroidApp/PCStudioApp/MacStudioApp True, PCDesktopClient/MacDesktopClient/iOSApp False on 2026-11-05.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "luau-fundamentals-109",
+      "file": "references/luau-fundamentals.md",
+      "quote": "once and does not benefit.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs c8f5276..a47045f (2026-10-30..11-04)",
+      "evidence": "luau/native-code-gen.md (3417729, 2026-11-03); FFlagLuauCodegen: AndroidApp/PCStudioApp/MacStudioApp True, PCDesktopClient/MacDesktopClient/iOSApp False on 2026-11-05.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "luau-fundamentals-110",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Most releases below are **fixes, VM internals, and flag-gated prototypes**; the notable features now **GA in Roblox** are `coroutine.finally` (since 0.745) and **`if local` / `if const` + `while local` / `while const`** (graduated to GA across all 6 apps by 0.749, 2026-12-06). Everything else is listed so nobody mistakes an internal or Studio-only flag for a shippable feature.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 + clientsettingscdn (2026-12-06)",
+      "evidence": "coroutine.finally GA since 0.745; if local/if const and while local/while const GA across all 6 apps by 0.749 (2026-12-06).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-111",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.745** | Syntax: **`while local` / `while const`** loops, one binding scoped to the condition and body | **Not usable.** Gate renamed `DebugLuauWhileLocal*` → `LuauExperimentalWhileLocalSyntax` / `LuauExperimentalWhileLocalAnalysis` in 0.746; still absent from Studio's and every client's published flags, and fails to compile in Studio 0.746/0.748 *(Studio)*",
+      "status": "false",
+      "kind": "negative",
+      "source": "luau-lang/luau 0.746 + clientsettingscdn + Studio 0.748",
+      "evidence": "Graduated to GA in Engine/Luau 0.749 (2026-12-06): while local / while const is enabled across all 6 apps and ran cleanly in Studio 0.749.0.7491426 Script and LocalScript.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-112",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.746** | Analysis: globals read and never assigned no longer leak a blocked type; globals in type functions no longer affect outer inference; iteration over unions containing non-table tables errors. Runtime: string-table hash salting (`lua_setpointerencodekey`); functions calling `require` skipped from runtime inlining. NCG: tag-guided runtime recompilation. Classes RFC fixes (`DebugLuauUserDefinedClasses*`, off) | Inference and runtime internals, no edit. `while local` remains off",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau 0.746 release notes",
+      "evidence": "luau-lang/luau 0.746 release (2026-11-07) + flag diff.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "luau-fundamentals-113",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.745** | Syntax: **`while local` / `while const`** loops, one binding scoped to the condition and body | **GA in 0.749 (2026-12-06).** Was off in 0.746–0.748; `FFlagLuauExperimentalWhileLocalSyntax` and `FFlagLuauExperimentalWhileLocalAnalysis2` are now `True` across Studio and all player clients, and `--!strict` scripts execute it cleanly in Studio `0.749.0.7491426` *(Studio)*. See [`if local` / `while local`](#if-local--if-const-and-while-local--while-const-ga-in-0749) below",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 + clientsettingscdn (2026-12-06)",
+      "evidence": "FFlagLuauExperimentalWhileLocalSyntax and FFlagLuauExperimentalWhileLocalAnalysis2 are True across all 6 apps; real --!strict Script and LocalScript executed while local cleanly in Studio 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-114",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.748** | Embedded builtin definitions refactored (`LuauEZAddBuiltins`); `LuauDecomposeIntersectionOfFreeType` reverted; type functions no longer leak expression globals (`X = 42` inside `type function`); inlined captured-call clobber fix; NCG constant-load sinking | Inference, runtime, and NCG fixes; no edit",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau-lang/luau 0.748 release notes",
+      "evidence": "luau-lang/luau 0.748 release (2026-11-20).",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "luau-fundamentals-115",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.747** | `buffer.readvectorf32x2/x3` and `buffer.writevectorf32x2/x3` (RFC #198); **all in-progress `integer` library/type code clipped** (RFC #269); `luau_loadlazy`; analysis rejects iterating over non-iterable unions (`boolean \\| number \\| vector \\| {}`); NCG direct userdata access, frozen metatable cache, lower promotion thresholds (`LuauCodegenRuntimeFeedback` / `LuauPromoteProto`); Classes `local`/nested classes | `buffer.readvector*f32` / `writevector*f32` are behind `DebugLuauBufferVectorLibrary` / `DebugLuauBufferVectorFastcalls` and remain **`nil` in Studio `0.749.0.7491426`** *(Studio)*. `integer` remains `nil` and its prototype flags were removed from Luau",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes + luau 0.747 source (2026-12-06)",
+      "evidence": "buffer.readvector*f32 / writevector*f32 and integer remain nil in Studio 0.749.0.7491426 across all 4 contexts.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-116",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**`while local` / `while const`** syntax, 0.745 | `LuauExperimentalWhileLocalSyntax`, `LuauExperimentalWhileLocalAnalysis` (renamed from `DebugLuauWhileLocal*` in 0.746) | Not in the `if local` Studio beta; absent from published flags",
+      "status": "false",
+      "kind": "number",
+      "source": "luau-lang/luau 0.746..0.748 + clientsettingscdn",
+      "evidence": "Graduated to GA in Engine/Luau 0.749 (2026-12-06): FFlagLuauExperimentalWhileLocalSyntax=True across all 6 apps.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-117",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**0.749** | `@noinline` function attribute; `coroutine.wrap` finalizer fix (`LuauCoroWrapFinalizeClear`); `AssignIndexConstraint` union handling; generic bounds capture `any`; `types` library autocomplete; fp64 vector GC/allocation optimization; self-referential metatable iteration fix | **Do NOT ship `@noinline` in published games yet:** `FFlagLuauNoInline = True` in `PCStudioApp`/`MacStudioApp` ONLY — NOT set on live client apps (`PCDesktopClient`, `MacDesktopClient`, `AndroidApp`, `iOSApp`, checked 2026-12-06). All other items are automatic analysis/VM fixes",
+      "status": "source",
+      "kind": "negative",
+      "source": "luau 0.749 release + clientsettingscdn all 6 apps (2026-12-06)",
+      "evidence": "FFlagLuauNoInline=True in PCStudioApp and MacStudioApp ONLY; absent/false in PCDesktopClient, MacDesktopClient, AndroidApp, and iOSApp.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-118",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**Graduated to GA (verified 2026-12-06).** `if local` / `if const` (formerly the \"If Local/Const Bindings\" Studio beta) and `while local` / `while const` are now enabled across **all 6 apps** (`PCStudioApp`, `MacStudioApp`, `PCDesktopClient`, `MacDesktopClient`, `AndroidApp`, `iOSApp`):",
+      "status": "source",
+      "kind": "number",
+      "source": "clientsettingscdn all 6 apps (2026-12-06)",
+      "evidence": "if local/if const and while local/while const flags are True across PCStudioApp, MacStudioApp, PCDesktopClient, MacDesktopClient, AndroidApp, and iOSApp.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-119",
+      "file": "references/luau-fundamentals.md",
+      "quote": "`buffer` page (added 2026-11-05, landed in Luau 0.747 behind `DebugLuauBufferVectorLibrary`) and",
+      "status": "source",
+      "kind": "number",
+      "source": "Roblox/creator-docs buffer.yaml + Luau 0.747",
+      "evidence": "Documented on buffer page; behind DebugLuauBufferVectorLibrary in Luau 0.747.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "luau-fundamentals-120",
+      "file": "references/luau-fundamentals.md",
+      "quote": "`FFlagLuauIfLocalBetaFeature = False` in Studio (the opt-in beta gate is retired), while `FFlagLuauExperimentalIfLocalSyntax2 = True`, `FFlagLuauExperimentalIfLocalAnalysis3 = True`, `FFlagLuauExperimentalWhileLocalSyntax = True`, and `FFlagLuauExperimentalWhileLocalAnalysis2 = True` across all 6 apps (`clientsettingscdn`, 2026-12-06).",
+      "status": "source",
+      "kind": "number",
+      "source": "clientsettingscdn all 6 apps (2026-12-06)",
+      "evidence": "Verified FFlagLuauIfLocalBetaFeature=False in Studio and FFlagLuauExperimentalIfLocalSyntax2/Analysis3 + WhileLocalSyntax/Analysis2 = True across all 6 apps.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-121",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Real `--!strict` server `Script` and client `LocalScript` instances compiled and executed `if local`, `if const`, and `while local` cleanly in Studio `0.749.0.7491426` *(Studio)*.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 live Script & LocalScript test (2026-12-06)",
+      "evidence": "Real --!strict Script and LocalScript compiled and executed if local, if const, and while local without errors in Studio 0.749.0.7491426.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-122",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**Syntax limits:** one name, one value per binding (`if local ok, err = pcall(f) then` and compound conditions like `if local x = a(); local y = b() then` are not supported).",
+      "status": "source",
+      "kind": "negative",
+      "source": "Luau parser / RFC for if local & while local",
+      "evidence": "Syntax supports one binding name and one value expression per statement; multi-return or compound declarations are rejected by the parser.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-123",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**External tooling note:** `if local` / `if const` is supported by `luau-lsp 1.70.1` (when syntax flags are enabled), while `while local` may still require a newer `luau-lsp` release (and `<!-- skilltest: beta-syntax -->` under `--no-flags-enabled` static checks) until `luau-lsp` ships Luau 0.749 support.",
+      "status": "source",
+      "kind": "number",
+      "source": "luau-lsp 1.70.1 test run (2026-12-06)",
+      "evidence": "luau-lsp 1.70.1 predates Luau 0.749 while-local defaults; beta-syntax skip tag applies until luau-lsp ships 0.749 support.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-124",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**Still Studio-only beta:** **Luau Modularity** (`FFlagLuauModularityBetaFeature = True`, `RolloutPercent = 0`, `RoleSet = 4`, DevForum topic `4988432` — export values and cyclic requires) remains an opt-in Studio beta and must **not** be relied upon in published games yet.",
+      "status": "source",
+      "kind": "negative",
+      "source": "clientsettingscdn PCStudioApp/MacStudioApp (2026-12-06) + DevForum 4988432",
+      "evidence": "FFlagLuauModularityBetaFeature=True with RolloutPercent=0, RoleSet=4 (Studio-only opt-in beta).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-125",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Checked against the Luau **0.749** source and Studio/client published settings",
+      "status": "source",
+      "kind": "number",
+      "source": "luau 0.749 source + clientsettingscdn (2026-12-06)",
+      "evidence": "Checked against Luau 0.749 source and Studio/client published settings on 2026-12-06.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-126",
+      "file": "references/luau-fundamentals.md",
+      "quote": "(`clientsettingscdn.roblox.com/v2/settings/application/*` for `PCStudioApp`, `MacStudioApp`, `PCDesktopClient`, `MacDesktopClient`, `AndroidApp`, `iOSApp`; re-checked **2026-12-06** on Studio `0.749.0.7491426`). `coroutine.finally` (0.745) and `if local` / `if const` + `while local` / `while const` (0.749) graduated out of this table; none of the items below is shippable to live players:",
+      "status": "source",
+      "kind": "number",
+      "source": "clientsettingscdn all 6 apps (2026-12-06)",
+      "evidence": "All 6 app flag payloads re-checked on 2026-12-06 against Studio 0.749.0.7491426.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-127",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Prototype | Gate in 0.749 | Notes",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "Table header.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-128",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**`@noinline` attribute**, 0.749 | `FFlagLuauNoInline` | **`True` in `PCStudioApp`/`MacStudioApp` ONLY — NOT set on live client apps** (`clientsettingscdn`, 2026-12-06). Do **not** ship `@noinline` in published games",
+      "status": "source",
+      "kind": "negative",
+      "source": "clientsettingscdn all 6 apps (2026-12-06)",
+      "evidence": "FFlagLuauNoInline is True in PCStudioApp/MacStudioApp only and unset on live player clients; do not ship @noinline.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-129",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**Exact tables by default** — `{ x: number }` rejects extra fields, `{ x: number, ... }` allows them (RFC luau-lang/rfcs#11), 0.740 | `DebugLuauParseExactTables`, `DebugLuauExactTableTypes` | Experimental; do not write `...` in a table type for Roblox",
+      "status": "source",
+      "kind": "number",
+      "source": "luau 0.740-0.749 source + clientsettingscdn (2026-12-06)",
+      "evidence": "DebugLuauParseExactTables / DebugLuauExactTableTypes remain debug-gated and off.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-130",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**`buffer.readvector*f32` / `writevector*f32`**, 0.747 | `DebugLuauBufferVectorLibrary`, `DebugLuauBufferVectorFastcalls` | Documented on `buffer`, but remains **`nil` in Studio `0.749.0.7491426`** *(Studio)*",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "buffer.readvector*f32 / writevector*f32 remain nil in Studio 0.749.0.7491426 across all 4 contexts.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-131",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**`integer`** library (`LuauIntegerLibrary`) | **Clipped in 0.747** (RFC #269); flags removed from open-source Luau | Remains **`nil` in Studio `0.749.0.7491426`** *(Studio)*. Not a Roblox API",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes + luau 0.747 RFC #269 (2026-12-06)",
+      "evidence": "integer library clipped in 0.747 and remains nil in Studio 0.749.0.7491426.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-132",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**Apart from `coroutine.finally` and `if local` / `while local`, none of these is shippable to live players.** Do not write them into published game code — features that are Studio-only (`@noinline`) or off (`buffer.readvector*f32`, `integer`, Classes, exact tables) will fail for players even if they look shipped in a release note.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 + clientsettingscdn (2026-12-06)",
+      "evidence": "Summary warning: coroutine.finally and if local/while local are GA; @noinline is Studio-only and buffer.readvector*f32/integer/Classes/exact tables are off.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-133",
+      "file": "references/luau-fundamentals.md",
+      "quote": "remain **`nil` in Studio `0.749.0.7491426`** from Script, LocalScript, Actor, and `execute_luau`",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "buffer.readvectorf32x2/x3 and writevectorf32x2/x3 returned nil in Script, LocalScript, Actor, and execute_luau.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "luau-fundamentals-134",
+      "file": "references/luau-fundamentals.md",
+      "quote": "(*tested* 2026-12-06). Do not call them yet: read three floats with `buffer.readf32` instead.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "Tested 2026-12-06: use buffer.readf32 until buffer vector helpers are enabled.",
+      "checked": "2026-12-06"
+    }
+  ]
+}

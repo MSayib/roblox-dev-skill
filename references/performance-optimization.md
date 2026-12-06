@@ -3,8 +3,11 @@
 > **Source**: Roblox official performance documentation  
 > https://create.roblox.com/docs/en-us/performance-optimization  
 > https://create.roblox.com/docs/en-us/performance-optimization/improve  
-> https://create.roblox.com/docs/en-us/scripting/multithreading  
 > https://create.roblox.com/docs/en-us/workspace/streaming
+>
+> For **Parallel Luau (`Actor`s, `BindToSimulationParallel`)**, **MicroProfiler & LibMP**,
+> **`SceneAnalysisService`**, **`HeapProfilerService`**, and **Device Testing**, see
+> [`parallel-luau-and-profiling.md`](parallel-luau-and-profiling.md).
 
 ## Table of Contents
 
@@ -14,14 +17,10 @@
 4. [Rendering Optimization](#4-rendering-optimization)
 5. [Script Optimization](#5-script-optimization)
 6. [Connection Cleanup](#6-connection-cleanup)
-7. [Parallel Luau with Actors](#7-parallel-luau-with-actors)
-8. [Object Pooling Pattern](#8-object-pooling-pattern)
-9. [Content Streaming](#9-content-streaming-streamingenabled)
-10. [MicroProfiler Usage](#10-microprofiler-usage)
-11. [Device Testing](#11-device-testing)
-12. [Collections: Live Groups of Instances](#12-collections-live-groups-of-instances)
-13. [Measuring Memory and Scene Cost](#13-measuring-memory-and-scene-cost)
-14. [LEGACY Section](#14-legacy-section)
+7. [Object Pooling Pattern](#7-object-pooling-pattern)
+8. [Content Streaming](#8-content-streaming-streamingenabled)
+9. [Collections: Live Groups of Instances](#9-collections-live-groups-of-instances)
+10. [LEGACY Section](#10-legacy-section)
 
 ---
 
@@ -404,123 +403,11 @@ game.ServerLowMemoryWarning:Connect(function()
 end)
 ```
 
----
-
-## 7. Parallel Luau with Actors
-
-### Actors as Unit of Parallel Execution
-
-`Actor` instances (an `Actor` is a `Model`: `Actor` → `Model` → `PVInstance` → `Instance`) are the unit of execution isolation.
-Scripts under different Actors can run on multiple CPU cores simultaneously.
-
-- Scripts under the **same Actor** always execute sequentially with respect to each other
-- Scripts under **different Actors** can run in true parallel
-- Actors should be placed in appropriate containers or replace top-level entities (NPCs)
-
-### Fixed-step parallel callbacks
-
-`RunService:BindToSimulationParallel(fn, frequency?, priority?)` and `BindToAnimationParallel` run a
-callback in parallel without you calling `task.desynchronize()`. They refused until 0.746.0.7461264
-and work since (*tested* 2026-11-07, Studio 0.746.0.7461269). The calling script must be under an
-`Actor`: from a plain Script they fail `The calling script must be rooted under an Actor.` Inside the
-callback, reading `part.Position` works and writing fails `Property BasePart.Transparency is not safe
-to write in parallel`, like any other parallel code.
-
-### task.desynchronize() / task.synchronize()
-
-By default, code under Actors still runs serially. You must explicitly switch to parallel.
-**The Script must be a descendant of an `Actor`**: outside one, `task.desynchronize()` and
-`ConnectParallel` fail ("Scripts that connect in parallel must be rooted under an Actor", seen in
-Studio 0.742).
-
-```luau
---!strict
---@skilltest: actor
--- A Script inside an Actor.
-local RunService = game:GetService("RunService")
-
-RunService.Heartbeat:Connect(function()
-    task.desynchronize()
-    -- This runs in PARALLEL (can read the DataModel, limited writes)
-    -- ... expensive computation ...
-
-    task.synchronize()
-    -- This runs SERIALLY (can modify instances freely)
-    -- ... apply results to the DataModel ...
-end)
-```
-
-**Alternative**: `signal:ConnectParallel()` starts the callback already in parallel, so it needs no
-`task.desynchronize()` (same Actor requirement).
-
-> **Warning**: You cannot use `require()` in a desynchronized parallel phase.
-> Require modules first in a serial context.
-
-### Thread Safety Levels
-
-| Safety Level    | Properties                        | Functions                         |
-|-----------------|-----------------------------------|-----------------------------------|
-| **Unsafe**      | Cannot read or write in parallel  | Cannot call in parallel           |
-| **Read Parallel** | Read only in parallel          | N/A                               |
-| **Local Safe**  | Read/write within the same Actor; other Actors may read but not write in parallel | Call within the same Actor; other Actors cannot call in parallel |
-| **Safe**        | Read and write freely             | Call freely                       |
-
-Check thread safety tags on the API reference for each member.
-
-### Master-Worker Pattern
-
-From the official Parallel Luau docs — a master script creates worker Actors and
-distributes tasks via `Actor:SendMessage()`:
-
-```luau
---!strict
--- Master script: creates workers and dispatches tasks
-local Workspace = game:GetService("Workspace")
-
-local WORKER_COUNT = 32
-local actor = script:GetActor()
-if actor == nil then
-    -- This is the master: create workers
-    local workers: { Actor } = {}
-    for i = 1, WORKER_COUNT do
-        local workerActor = Instance.new("Actor")
-        script:Clone().Parent = workerActor
-        table.insert(workers, workerActor)
-    end
-
-    for _, worker in workers do
-        worker.Parent = script
-    end
-
-    -- Distribute work across workers
-    task.defer(function()
-        local rand = Random.new()
-        for taskIndex = 1, 100 do
-            local workerIndex = rand:NextInteger(1, #workers)
-            workers[workerIndex]:SendMessage("DoWork", taskIndex)
-        end
-    end)
-    return -- Master exits; workers handle the rest
-end
-
--- Worker script: receives and processes tasks
-actor:BindToMessageParallel("DoWork", function(taskIndex: number)
-    -- Parallel computation here
-    local result = taskIndex * taskIndex -- example work
-
-    task.synchronize()
-    -- Apply results to DataModel (serial)
-    print("Task", taskIndex, "result:", result)
-end)
-```
-
-**Best practice from docs**: Use more Actors than CPU cores. Even on 4-core devices,
-64 Actors enables better load balancing. But don't use so many that they become
-unmaintainable.
+> For diagnosing memory leaks with `HeapProfilerService` and auditing scene budgets with `SceneAnalysisService`, see [`parallel-luau-and-profiling.md`](parallel-luau-and-profiling.md).
 
 ---
 
-## 8. Object Pooling Pattern
+## 7. Object Pooling Pattern
 
 Per docs: *"Instead of destroying an NPC completely, send the NPC to a pool of inactive
 NPCs. This minimizes the amount of times characters need to be instantiated."*
@@ -614,7 +501,7 @@ npcPool:release(npc)
 
 ---
 
-## 9. Content Streaming (StreamingEnabled)
+## 8. Content Streaming (StreamingEnabled)
 
 Per docs: *"Instance streaming selectively loads out parts of the data model that are not
 required, which can lead to considerably reduced load times and increase the client's
@@ -676,64 +563,7 @@ disappears and the world renders.
 
 ---
 
-## 10. MicroProfiler Usage
-
-The MicroProfiler (`Ctrl+F6` / `⌘+F6`) is the primary tool for identifying performance
-bottlenecks. It shows per-frame timing of engine subsystems.
-
-**Key scopes to watch:**
-
-| Scope                          | What it means                          |
-|--------------------------------|----------------------------------------|
-| `RunService.PreRender`         | Code on PreRender event                |
-| `RunService.PreSimulation`     | Code on Stepped event                  |
-| `RunService.PostSimulation`    | Code on Heartbeat event                |
-| `physicsStepped`               | Overall physics computation            |
-| `worldStep`                    | Discrete physics steps per frame       |
-| `Prepare and Perform`          | Overall rendering                      |
-| `ShadowMapSystem`             | Shadow mapping cost                    |
-| `updateInvalidatedFastClusters`| Avatar instantiation/modification      |
-| `ProcessPackets`               | Incoming network packet processing     |
-
-For every scope, not just these, the MicroProfiler tag table now links LibMP's
-[`ALL-SCOPES.md`](https://github.com/Roblox/libmp/blob/main/docs/ALL-SCOPES.md) (2026-10-20).
-Read it as raw text (`https://raw.githubusercontent.com/Roblox/libmp/main/docs/ALL-SCOPES.md`)
-with curl or the host's fetch tool. MCP `http_get` accepts the `github.com/…/blob/…` URL, but on
-2026-10-21 it returned GitHub's HTML page (about 1 MB in 7 lines), not the markdown.
-
-**Custom profiling in scripts:**
-
-```luau
---!strict
-local function expensiveOperation()
-    debug.profilebegin("MyExpensiveOperation") -- custom MicroProfiler label
-    -- ... work ...
-    debug.profileend()
-end
-```
-
----
-
-## 11. Device Testing
-
-Always test on target devices, especially mobile and low-end hardware:
-
-- **Mobile devices** have significantly less memory and CPU — test with Device Emulator
-  in Studio and on physical devices
-- **Roblox targets 60 FPS** (one frame every 16.67ms) — monitor frame budget
-- Use **Developer Console** (`F9`) to monitor:
-  - `LuaHeap` — high/growing suggests memory leak
-  - `InstanceCount` — growing count suggests leaked references
-  - `PlaceScriptMemory` — per-script memory breakdown
-- Enable **Render Stats** (`Shift+F2`) to see draw calls and frame timing in-client
-- Test with lower graphics quality settings to match low-end device experience
-- From an MCP client, `get_roblox_skill("rbx-device-simulator-lua")` switches devices and orientation through
-  `StudioDeviceSimulatorService` (plugin-only; `GetDeviceListAsync()` returned 43 devices), and
-  `get_roblox_skill("rbx-network-simulator")` adds latency and packet loss to a playtest
-
----
-
-## 12. Collections: Live Groups of Instances
+## 9. Collections: Live Groups of Instances
 
 `CollectionService:CreateCollection(query, root?)` tracks every descendant of `root` (default
 `Workspace`) that matches a CSS-like query, and attaches your callbacks to each one as it joins and
@@ -788,26 +618,7 @@ immediately. The Collections Debugger widget in Studio shows every active collec
 
 ---
 
-## 13. Measuring Memory and Scene Cost
-
-`SceneAnalysisService` works from a game Script (*tested* 2026-11-23, Studio `0.748.0.7481526`), and
-`get_roblox_skill("rbx-scene-analysis")` builds a full audit on it. `GetInstanceCompositionAsync`,
-`GetScriptMemoryAsync`, `GetUnparentedInstancesAsync`, `GetAnimationMemoryAsync`,
-`GetAudioMemoryAsync`, `GetTriangleCompositionAsync`, and **`GetCollisionGeometryMemoryAsync`**
-(flipped in 0.748 with `FFlagSceneAnalysisCollisionGeometryMemoryEnabled = True`) each return a table of nested
-`{ Name, Children, Size }` nodes (both in Play `Server`/`Client`/`Actor` and in `Edit` mode, measured 5.14 ms in Play Server). `GetTriangleCompositionAsync` depends on what the camera sees, and
-each of its entries holds `Sizes.Triangles` and `Sizes.Drawcalls`.
-
-`HeapProfilerService` takes a full Luau heap snapshot, and it is plugin-only: a game Script fails
-`lacking capability Plugin`. Through `execute_luau` in the `Server` datamodel during a playtest,
-`ServerRequestDataAsync()` returned a JSON string of 1.6 MB with the keys `Report` and `Refs` in 0.24–0.4 s,
-so summarize it rather than returning it to the agent. **In `Edit` it never returns:** the call hangs
-until `Request timeout`. For leaks, take a snapshot before and after the action and compare them; see
-`get_roblox_skill("rbx-luau-heap-profiling")`.
-
----
-
-## 14. LEGACY Section
+## 10. LEGACY Section
 
 These patterns are outdated but may appear in older codebases. Migrate to modern
 alternatives.

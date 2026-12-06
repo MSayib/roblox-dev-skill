@@ -288,6 +288,8 @@ end)
 
 UI code runs on the **client** in `LocalScripts`.
 
+> **`StarterGui.InteractionMode` (`Enum.UIInteractionMode`, engine `0.749.0.7491426`):** Although the 0.749 API dump lists Read `['UI', 'PluginOrOpenCloud']` and Write `['PluginOrOpenCloud']`, plain game `Script`, `LocalScript`, and `Actor` threads fail on **both read and write** with `lacking capability PluginOrOpenCloud` *(tested 2026-12-06; Plugin / `execute_luau` works)*. Configure `StarterGui.InteractionMode` in the Studio Properties window rather than from game code.
+
 ```luau
 --!strict
 -- ShopController (LocalScript under ShopGui)
@@ -499,15 +501,22 @@ clients; the UI guide still labels them under the **Upgraded UIGradients** beta,
 not visually verified here, so check visually in a playtest before relying on non-`Linear` gradients
 in production.
 
-### `GuiObject.SelectionGained` / `SelectionLost` and `ParticleEmitter2D` (0.748)
+### `GuiObject.SelectionGained` / `SelectionLost`, `ParticleEmitter`, and `ParticleEmitter2D` (0.748–0.749)
 
 - **`GuiObject.SelectionGained` / `SelectionLost`** now include `inputDirection: Enum.GuiNavigationDirection`
-  in the 0.748 dump (`None`, `Up`, `Down`, `Left`, `Right`, `Forward`, `Backward`), and `SelectionGained`
+  in the 0.748+ dump (`None`, `Up`, `Down`, `Left`, `Right`, `Forward`, `Backward`), and `SelectionGained`
   passes one argument (`Enum.GuiNavigationDirection.None`) in Studio `0.748.0.7481526` *(Studio)*.
+- **`ParticleEmitter` (+19 properties in `0.749.0.7491426`)**: gained `AlphaErosion`, 9 `Detail*` properties
+  (`DetailEnabled`, `DetailContent`, `DetailSize`, `DetailSquash`, `DetailRotation`, `DetailRotSpeed`,
+  `DetailScrollSpeedX`, `DetailScrollSpeedY`, `DetailWarpStrength`), and 9 `Warp*` / `BaseWarpStrength`
+  properties (`WarpEnabled`, `WarpContent`, `WarpSize`, `WarpSquash`, `WarpRotation`, `WarpRotSpeed`,
+  `WarpScrollSpeedX`, `WarpScrollSpeedY`, `BaseWarpStrength`) — all `Security: None`, not `NotBrowsable`,
+  and tested writable in Studio `0.749.0.7491426` *(2026-12-06)*.
 - **`ParticleEmitter2D`** (2D UI particles emitted from a `GuiObject` under `ScreenGui`, `SurfaceGui`,
   or `BillboardGui`): behind the **UI Particles** Studio beta (`ui/2D-particle-emitters.md`,
   2026-11-19). In 0.748 `ParticleEmitter2D.LightEmission` was removed and replaced by
-  `ParticleEmitter2D.LightInfluence`. Treat as Studio beta until full release.
+  `ParticleEmitter2D.LightInfluence`; in 0.749 it gained the same 19 `AlphaErosion` / `Detail*` / `Warp*`
+  properties (still `NotBrowsable`). Treat as Studio beta until full release.
 
 ---
 

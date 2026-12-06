@@ -1,0 +1,464 @@
+{
+  "claims": [
+    {
+      "id": "false-percorner-beta-required",
+      "file": "references/ui-systems.md",
+      "quote": "Per-corner properties require the **New UI Capabilities** beta",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Fully released 2026-06-23; flag removed.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-playergui-property",
+      "file": "references/ui-systems.md",
+      "quote": "screenGui.Parent = player.PlayerGui\n",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "luau-lsp strict: Key PlayerGui not found in Player.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-playergui-child",
+      "file": "references/ui-systems.md",
+      "quote": "a child, not a property: `.PlayerGui` fails --!strict",
+      "kind": "behavior",
+      "status": "studio",
+      "source": "run_static.py (luau-lsp 1.69, strict) + ui-systems ScreenGui case",
+      "evidence": "luau-lsp strict: Key 'PlayerGui' not found in external type 'Player'; the WaitForChild form ran in a playtest client (expect hud-gui 3/3).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-002",
+      "file": "references/ui-systems.md",
+      "quote": "[StyleQuery — Responsive Style Queries (May 2026)](#stylequery--responsive-style-queries-may-2026)",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4566519 (Roblox Staff, 2026-04-09; update 2026-05-11)",
+      "evidence": "Full release 2026-05-11.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-003",
+      "file": "references/ui-systems.md",
+      "quote": "**`AnchorPoint`** shifts the origin (0–1 per axis). Center an element:",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "ui-systems-004",
+      "file": "references/ui-systems.md",
+      "quote": "`ZIndex` | `number` | Render order among sibling `UIShadow` instances (negative values only)",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs UIShadow.yaml",
+      "evidence": "\"Since all shadows are rendered below the parent instance, ZIndex can only be negative.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-005",
+      "file": "references/ui-systems.md",
+      "quote": "Does **not** render text-shaped shadows — only the rectangular bounding box.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs UIShadow.yaml",
+      "evidence": "\"renders a shadow of the object's rectangular bounding area, not of the text\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-006",
+      "file": "references/ui-systems.md",
+      "quote": "Cannot apply `UIGradient` to a `UIShadow`.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs UIShadow.yaml",
+      "evidence": "\"You cannot apply textures or UIGradients to a UIShadow.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-007",
+      "file": "references/ui-systems.md",
+      "quote": "`StyleQuery.IsActive` (read-only `boolean`) — `true` when all conditions match.",
+      "status": "dump",
+      "kind": "negative",
+      "source": "API dump 0.742",
+      "evidence": "StyleQuery.IsActive tags ReadOnly.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-009",
+      "file": "references/ui-systems.md",
+      "quote": "**Legacy comparison — uniform rounding only:**",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "ui-systems-010",
+      "file": "references/ui-systems.md",
+      "quote": "Fully released 2026-05-11 (staff update to \"[Full Release] StyleQuery + More Styling Features!\");",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4566519 (Roblox Staff, 2026-04-09; update 2026-05-11)",
+      "evidence": "\"StyleQuery and enhanced pseudoinstance styling are now fully released\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-011",
+      "file": "references/ui-systems.md",
+      "quote": "it had been a Studio beta since 2026-04-09.",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4566519 (Roblox Staff, 2026-04-09; update 2026-05-11)",
+      "evidence": "Topic created 2026-04-09 as a Studio beta.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-012",
+      "file": "references/ui-systems.md",
+      "quote": "2026-06-23 (\"[Full Release] New UI Capabilities: Shadows & Individual Corners!\", Roblox staff",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4636263 (Roblox Staff, 2026-05-14; update 2026-06-23)",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-013",
+      "file": "references/ui-systems.md",
+      "quote": "update), and the \"New UI Capabilities\" Studio beta flag was removed. The official `UICorner`",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4636263 (Roblox Staff, 2026-05-14; update 2026-06-23)",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-014",
+      "file": "references/ui-systems.md",
+      "quote": "reference still says \"currently in beta\" (checked 2026-10-11); the staff post is newer. In",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs UICorner.yaml (2026-10-11)",
+      "evidence": "TopLeftRadius etc.: \"This property is currently in beta\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-015",
+      "file": "references/ui-systems.md",
+      "quote": "Studio 0.742 a LocalScript set and read back all four properties. Writing to `CornerRadius`",
+      "status": "studio",
+      "kind": "number",
+      "source": "expect/per-corner-radius.luau",
+      "evidence": "3/3 PASS in the client harness 2026-10-11.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-016",
+      "file": "references/ui-systems.md",
+      "quote": "**Upgraded UIShadows (Studio beta, documented 2026-10-13):** the UI guide (*Appearance",
+      "status": "docs",
+      "kind": "positive",
+      "source": "Roblox/creator-docs ui/appearance-modifiers.md#shadow (commit 2026-10-13)",
+      "evidence": "BetaAlert betaName=\"Upgraded UIShadows\" (File > Beta Features); Mode Shape/Text follows text glyphs of TextLabel/TextButton/TextBox; Inset; ShowBehindParent; \"insert a UIGradient as a child of the UIShadow\". No DevForum announcement found 2026-10-14 (staff jaydubs808 in topic 4896854, 2026-09-30: \"Yes we're working on it\").",
+      "checked": "2026-10-14, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-017",
+      "file": "references/ui-systems.md",
+      "quote": "The three properties are in the 0.742 API dump. In Studio 0.742 a plugin, a server `Script` and a",
+      "status": "studio",
+      "kind": "positive",
+      "source": "API dump 0.742 UIShadow",
+      "evidence": "API dump 0.742: Inset (bool, false), Mode (ApplyShadowMode, Shape), ShowBehindParent (bool, true); enum ApplyShadowMode {Shape=0, Text=1}. Studio 0.742.0.7421053 on 2026-10-14: execute_luau in Edit read those defaults and set/read back Mode=Text, Inset=true, ShowBehindParent=false and parented a UIGradient to the UIShadow; a playtest server Script and StarterPlayerScripts LocalScript printed Mode=ok Inset=ok SBP=ok Gradient=ok. Rendering was not inspected.",
+      "checked": "2026-10-14, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-018",
+      "file": "references/ui-systems.md",
+      "quote": "render without the beta or in a published game was not checked, and the class reference still",
+      "status": "false",
+      "kind": "regression",
+      "source": "Roblox/creator-docs reference/engine/classes/UIShadow.yaml",
+      "evidence": "Outdated 2026-10-15: UIShadow.yaml now documents Mode, Inset, ShowBehindParent and the UIGradient child; remaining limits are Path2D and textures.",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "ui-systems-019",
+      "file": "references/ui-systems.md",
+      "quote": "- Does **not** work with `Path2D` (the beta does not change this).",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs ui/appearance-modifiers.md#shadow (commit 2026-10-13)",
+      "evidence": "Guide (beta-era text): \"UIShadow doesn't support Path2D or textures.\" Class reference: \"UIShadow does not support Path2D.\"",
+      "checked": "2026-10-14, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-020",
+      "file": "references/ui-systems.md",
+      "quote": "child without error — so a write succeeding does **not** tell you the beta is on; whether they",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742.0.7421053 probe 2026-10-14",
+      "evidence": "Writes succeeded from plugin, server Script and LocalScript; the beta toggle state of that Studio was not read, so success is not evidence the beta is enabled (the property writes are not gated by script context).",
+      "checked": "2026-10-14, engine 0.742.0.7421053"
+    },
+    {
+      "id": "ui-systems-022",
+      "file": "references/ui-systems.md",
+      "quote": "render without the beta or in a published game was not checked. Since 2026-10-15 the `UIShadow`",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.742 plugin/Script/LocalScript probes (2.17.1); UIShadow.yaml 2026-10-15",
+      "evidence": "Set/read back without error; rendering not inspected; class reference now documents Mode, Inset, ShowBehindParent, UIGradient child.",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "ui-systems-023",
+      "file": "references/ui-systems.md",
+      "quote": "class reference documents them too (without a beta notice), and its only remaining limits are",
+      "status": "docs",
+      "kind": "negative",
+      "source": "UIShadow.yaml (creator-docs 2026-10-15)",
+      "evidence": "Limitations section: no Path2D, no textures; no beta wording (grep 'beta' empty).",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "ui-systems-024",
+      "file": "references/ui-systems.md",
+      "quote": "Since 2026-10-15 the UI guide (*Appearance modifiers → Gradient*) documents `UIGradient.Type`",
+      "status": "docs",
+      "kind": "number",
+      "source": "appearance-modifiers.md (creator-docs 2026-10-15); GradientTileMode enum in dump 0.743",
+      "evidence": "Type/Scale/TileMode sections each carry BetaAlert 'Upgraded UIGradients'; TileMode Clamp/Repeat/Mirror.",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "ui-systems-025",
+      "file": "references/ui-systems.md",
+      "quote": "Upgraded UIGradients**. All three are `NotBrowsable` in the 0.743 API dump (hidden from the",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: UIGradient.Type, Scale, TileMode tagged NotBrowsable.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "ui-systems-026",
+      "file": "references/ui-systems.md",
+      "quote": "Properties window). In Studio 0.743 a `LocalScript` set and read back `Type = Elliptical`,",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: LocalScript: Type=Elliptical, Scale 1->0.25, TileMode Clamp->Mirror, no error.",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "ui-systems-027",
+      "file": "references/ui-systems.md",
+      "quote": "published flags (`clientsettingscdn`, 2026-11-23), `FFlagUpgradedUIGradientsBetaFeature` is now `False` in Studio while `FFlagUIGradientExtendedModes4` is `True` across Studio and all player",
+      "status": "studio",
+      "kind": "negative",
+      "source": "playtest Script/LocalScript + execute_luau, Studio 0.743.0.7431133 (place 118652544255235), 2026-10-17",
+      "evidence": "clientsettingscdn 2026-11-23: FFlagUpgradedUIGradientsBetaFeature=False in Studio, FFlagUIGradientExtendedModes4=True across all 6 apps.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "ui-systems-028",
+      "file": "references/ui-systems.md",
+      "quote": "not visually verified here, so check visually in a playtest before relying on non-`Linear` gradients",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "ui-systems-029",
+      "file": "references/ui-systems.md",
+      "quote": "**`Enum.EasingStyle.Spring` and `Bezier` exist but cannot be used.** Engine 0.744 added both",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.744.0.7441077, test place 118652544255235, 2026-10-22 (probe Script/LocalScript removed afterwards; execute_luau Edit)",
+      "evidence": "Enum.EasingStyle.Bezier.Value 11, Spring.Value 12",
+      "checked": "2026-10-22, engine 0.744.0.7441077"
+    },
+    {
+      "id": "ui-systems-030",
+      "file": "references/ui-systems.md",
+      "quote": "items, and in Studio 0.744.0.7441077 `TweenInfo.new(0.3, Enum.EasingStyle.Spring)` and",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.744.0.7441077, test place 118652544255235, 2026-10-22 (probe Script/LocalScript removed afterwards; execute_luau Edit)",
+      "evidence": "TweenInfo.new(0.5/1, Spring) errors from Script and LocalScript",
+      "checked": "2026-10-22, engine 0.744.0.7441077"
+    },
+    {
+      "id": "ui-systems-031",
+      "file": "references/ui-systems.md",
+      "quote": "`TweenService:GetValue(…, Enum.EasingStyle.Spring, …)` error with `does not support",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.744.0.7441077, test place 118652544255235, 2026-10-22 (probe Script/LocalScript removed afterwards; execute_luau Edit)",
+      "evidence": "GetValue error text \"TweenService:GetValue does not support Enum.EasingStyle.Spring or Enum.EasingStyle.Bezier\"; UIPageLayout reads Back",
+      "checked": "2026-10-22, engine 0.744.0.7441077"
+    },
+    {
+      "id": "ui-systems-032",
+      "file": "references/ui-systems.md",
+      "quote": "(`Enum.GradientTileMode.Clamp` / `Repeat` / `Mirror`). All three were `NotBrowsable` in the 0.743",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Dump 0.746 drops NotBrowsable; Script read Enum.GradientType.Linear, 1, Enum.GradientTileMode.Clamp in 0.746.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "ui-systems-033",
+      "file": "references/ui-systems.md",
+      "quote": "API dump and lost the tag in 0.746 (a Script reads `Linear`, `1`, `Clamp` on a new gradient).",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Dump 0.746 drops NotBrowsable; Script read Enum.GradientType.Linear, 1, Enum.GradientTileMode.Clamp in 0.746.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "ui-systems-034",
+      "file": "references/ui-systems.md",
+      "quote": "`Color3:GetLuminance()`, `GetContrastRatio(other)` and `GetContrastingColor(...)` (documented",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Run in Studio 0.746 2026-11-05 (Script and LocalScript): red luminance 0.2125999927520752, white 1, black/white ratio 20.999998092651367, orange -> black, dark blue -> white. Docs Color3.yaml (a47045f range).",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "ui-systems-035",
+      "file": "references/ui-systems.md",
+      "quote": "2026-11-03) follow the WCAG 2.1 definitions and work from a Script and a LocalScript in Studio 0.746.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Run in Studio 0.746 2026-11-05 (Script and LocalScript): red luminance 0.2125999927520752, white 1, black/white ratio 20.999998092651367, orange -> black, dark blue -> white. Docs Color3.yaml (a47045f range).",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "ui-systems-036",
+      "file": "references/ui-systems.md",
+      "quote": "With no arguments `GetContrastingColor` chooses between black and white; a tie resolves to the earliest",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Run in Studio 0.746 2026-11-05 (Script and LocalScript): red luminance 0.2125999927520752, white 1, black/white ratio 20.999998092651367, orange -> black, dark blue -> white. Docs Color3.yaml (a47045f range).",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "ui-systems-037",
+      "file": "references/ui-systems.md",
+      "quote": "candidate. They return 32-bit values, so compare with a threshold: in Studio black against white gives",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Run in Studio 0.746 2026-11-05 (Script and LocalScript): red luminance 0.2125999927520752, white 1, black/white ratio 20.999998092651367, orange -> black, dark blue -> white. Docs Color3.yaml (a47045f range).",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "ui-systems-038",
+      "file": "references/ui-systems.md",
+      "quote": "`20.999998…`, not the documented `21`, and pure red gives `0.2125999…`, not `0.2126`.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Run in Studio 0.746 2026-11-05 (Script and LocalScript): red luminance 0.2125999927520752, white 1, black/white ratio 20.999998092651367, orange -> black, dark blue -> white. Docs Color3.yaml (a47045f range).",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "ui-systems-039",
+      "file": "references/ui-systems.md",
+      "quote": "published flags (`clientsettingscdn`, 2026-11-23), `FFlagUpgradedUIGradientsBetaFeature` is now",
+      "status": "source",
+      "kind": "number",
+      "source": "clientsettingscdn 2026-11-23",
+      "evidence": "clientsettingscdn PCStudioApp/MacStudioApp + 4 clients: FFlagUpgradedUIGradientsBetaFeature=False in Studio, FFlagUIGradientExtendedModes4=True across all 6 apps.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "ui-systems-041",
+      "file": "references/ui-systems.md",
+      "quote": "passes one argument (`Enum.GuiNavigationDirection.None`) in Studio `0.748.0.7481526` *(Studio)*.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.748.0.7481526",
+      "evidence": "probe_claims.luau Client run: SelectionGained fired with argc=1, Enum.GuiNavigationDirection.None.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "ui-systems-042",
+      "file": "references/ui-systems.md",
+      "quote": "2026-11-19). In 0.748 `ParticleEmitter2D.LightEmission` was removed and replaced by",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.746->0.748 API dump diff",
+      "evidence": "ParticleEmitter2D.LightEmission removed and LightInfluence added in 0.748 dump.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "ui-systems-043",
+      "file": "references/ui-systems.md",
+      "quote": "**`StarterGui.InteractionMode` (`Enum.UIInteractionMode`, engine `0.749.0.7491426`):** Although the 0.749 API dump lists Read `['UI', 'PluginOrOpenCloud']` and Write `['PluginOrOpenCloud']`, plain game `Script`, `LocalScript`, and `Actor` threads fail on **both read and write** with `lacking capability PluginOrOpenCloud` *(tested 2026-12-06; Plugin / `execute_luau` works)*. Configure `StarterGui.InteractionMode` in the Studio Properties window rather than from game code.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes + dump (2026-12-06)",
+      "evidence": "StarterGui.InteractionMode failed both read and write with lacking capability PluginOrOpenCloud in Script, LocalScript, and Actor; Plugin/execute_luau worked.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "ui-systems-044",
+      "file": "references/ui-systems.md",
+      "quote": "in the 0.748+ dump (`None`, `Up`, `Down`, `Left`, `Right`, `Forward`, `Backward`), and `SelectionGained`",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.748 & 0.749.0.7491426 API dumps",
+      "evidence": "Enum.GuiNavigationDirection has 7 items (None, Up, Down, Left, Right, Forward, Backward) and is passed to SelectionGained/SelectionLost.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "ui-systems-045",
+      "file": "references/ui-systems.md",
+      "quote": "**`ParticleEmitter` (+19 properties in `0.749.0.7491426`)**: gained `AlphaErosion`, 9 `Detail*` properties",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "ParticleEmitter gained 19 properties (AlphaErosion, 9 Detail*, 9 Warp*) in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "ui-systems-046",
+      "file": "references/ui-systems.md",
+      "quote": "and tested writable in Studio `0.749.0.7491426` *(2026-12-06)*.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "New ParticleEmitter Detail/Warp/AlphaErosion properties tested writable in Studio 0.749.0.7491426.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "ui-systems-047",
+      "file": "references/ui-systems.md",
+      "quote": "`ParticleEmitter2D.LightInfluence`; in 0.749 it gained the same 19 `AlphaErosion` / `Detail*` / `Warp*`",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.748 & 0.749.0.7491426 API dumps (2026-12-06)",
+      "evidence": "ParticleEmitter2D gained LightInfluence in 0.748 and the 19 AlphaErosion/Detail*/Warp* properties in 0.749 (remains NotBrowsable).",
+      "checked": "2026-12-06"
+    }
+  ]
+}

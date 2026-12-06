@@ -11,6 +11,70 @@ reference content was verified against at that time.
 
 ---
 
+## 2.24.0 — Dec 6, 2026
+
+**Engine `0.749.0.7491426`, Luau `0.749`, `41` Studio MCP tools, `18` built-in `rbx-*` skills,
+`video_capture` fixed in Play `Client`, and progressive-disclosure modular split (`14 → 20` flat
+`references/*.md`).** Full API dump `8,915,032` B (`968` classes `+8`, `101 / 2,064 / 4,913 / 107,211` B;
+`667` enums `+3`; `273` `*Service` files, `354` `Service`-tagged; `48` deprecated classes, `585`
+deprecated members). Every developer-visible `0.749` change was probed live across `Plugin`
+(`execute_luau`), `Server` (`Script`), `Client` (`LocalScript`), and `Actor` (Parallel).
+`luau-lsp 1.70.1 --strict`: `146` blocks (`60` with prelude/expect, `1` with unresolved names), `0`
+unexplained; `audit-skill-examples.py`: `0` defects; `check_claims.py --strict`: `1355` claims
+(`0` unverified, `160` false, `0` stale, `0` uncovered, `0` missing); `27` markdown files / `249`
+internal links & anchors (`0` broken); `check_sources.py`: passed; `test_unix.sh`: `48/48`;
+`test_install_e2e.sh`: `13/13`; `skills-ref validate`: valid (`SKILL.md` `447` lines); evals
+`110 → 116` (`100` positive, `16` negative); Rojo `34871` harness (`146` cases across `17`
+sharded modules: `actor=1 client=28 plugin=3 server=105 skip=9`): server `106/106` (`105 + 1` actor,
+`28/28` expectations), client `28/28` (`5/5`), plugin `3/3` (`2/2`), `0` runtime errors, `0` infinite yields.
+
+### Engine `0.749` & Luau `0.749`
+
+- **Luau `0.749` (`if local` / `while local` GA vs `@noinline` Studio-only):** `if local` / `if const`
+  and `while local` / `while const` graduated to GA across all 6 apps (`PCStudioApp`, `MacStudioApp`,
+  `PCDesktopClient`, `MacDesktopClient`, `AndroidApp`, `iOSApp` — `FFlagLuauExperimentalIfLocalSyntax2=True`,
+  `FFlagLuauExperimentalWhileLocalSyntax=True`, `FFlagLuauIfLocalBetaFeature=False`; verified compiling
+  and executing in real `--!strict` `Script` and `LocalScript` instances). By contrast, **`@noinline`**
+  is `FFlagLuauNoInline=True` in `PCStudioApp`/`MacStudioApp` **only** (not on live player clients —
+  do not ship). `buffer.readvector*f32` and `integer` remain `nil`.
+- **Unlocked & usable in Studio `0.749.0.7491426` (*tested*):** `AnimationPlayer` (14/15 members flipped
+  `RobloxScriptSecurity` → `None`; `AutoPlay = true`, `Loop = true`, `Play()` / `Stop()` work across all
+  4 contexts; `SetParameter()` still errors `is not available yet!`), `ParticleEmitter` (+19 writable
+  `Detail*` / `Warp*` / `AlphaErosion` properties; `ParticleEmitter2D` remains `NotBrowsable`),
+  `TextChatCommand.DeliverMessage` / `MatchMode`, `HapticEffect:GetWaveformKeys()` (returns table when
+  `Type == Enum.HapticEffectType.Custom`), `Enum.InputActionType.CFrame` & 9 IMU/spatial `KeyCode`s
+  (`InputBinding:Recalibrate()` still errors `is not enabled`), `AvatarCreationService:ValidateUGCAccessoryAsync`
+  (runs in Edit, `3.76 s` measured), and `Enum.DomainType.Global`.
+- **Breaking changes, deprecations & still-gated APIs (*tested*):** `Enum.ModerationResultLabel`
+  removed 9 verbose labels and now has 7 items (`HighSeverity`, `Bullying`, `Discrimination`, `Violence`,
+  `RomanticOrSexual`, `Profanity`, `Other`); 5 `SocialService` Call Invite / Phone Book APIs and
+  `Player:LoadCharacterBlocking()` (`LocalUserSecurity`) newly `Deprecated`;
+  `Workspace.ReplicateInstanceDestroySetting` removed; `StandardQueue:PublishAsync` param 1 renamed
+  `data` → `messageValue` alongside new `QueueMessage` class; `AnimationClipProvider` animated-image
+  methods still error `AnimatedImage is not enabled` in all 4 contexts; `StarterGui.InteractionMode`
+  (`PluginOrOpenCloud`) blocks **both read and write** in game scripts;
+  `StarterPlayer:Get/SetLoadCharacterLayeredClothing` and `AssetService:GetComposedDecalLayers` fail
+  `PluginOrOpenCloud` in game scripts and `is not yet enabled` even in Plugin; `NavigationService`
+  returns `nil` and `NavigationGenerator` / `NavigationLink` / `NavigationModifier` fail `InternalTest`.
+
+### Studio MCP (`41` tools), `18` `rbx-*` Skills & Modular Split
+
+- **MCP `0.749` additions & fixes:** `41` live tools (`30` in `studio/mcp.md` `2026-11-24`): added
+  `list_plugin_actions` and `open_plugin` (tested live toggling `Breakpoints`; built-in Studio plugins
+  only — cloud/local plugins still use `PluginGuiService` via `execute_luau`); **`video_capture` fixed**
+  in Play `Client` (`status: "completed"`, `warnings: []`, local `mp4` + `manifest.json` + `pts.json`
+  artifacts — keep `screen_capture` default for static frames); added 18th built-in skill
+  **`rbx-ugc-validation`** (`/validate-ugc` report-only, `/fix-ugc` edits `<Name>_fixed` copy only,
+  never uploads/publishes).
+- **Progressive-disclosure modular split & tooling:** Split oversized reference files from `14 → 20`
+  flat `references/*.md` (`+engine-release-history.md`, `+parallel-luau-and-profiling.md`,
+  `+input-action-system.md`, `+moderation-and-sandboxing.md`, `+mcp-skills-and-open-cloud.md`,
+  `+worked-examples-ops.md`), sharded `tools/skill-test/claims/*.json` and `generated/suite/*.luau`,
+  fixed the broken `physics-and-world.md` reference link, and updated `check_claims.py` report
+  sanitization so `docs/claims.md` has `0` broken relative links or `#anchor` links.
+
+---
+
 ## 2.23.0 — Nov 23, 2026
 
 **Engine `0.748.0.7481526`, Luau `0.748`, `39` Studio MCP tools, automatic `rbx-*` skill routing, and

@@ -70,7 +70,7 @@ so a plugin that needed the setting would be unusable on local files. It doesn't
 **MCP `execute_luau` is not a plugin in this respect.** With `HttpEnabled` `true`, it was refused
 on 2026-11-07: `HttpService request denied: domain example.com is not in the Assistant HTTP
 allowlist`. The user adds domains under **MCP Permissions → Connect to the internet**
-(`mcp-integration.md`).
+(`mcp-skills-and-open-cloud.md`).
 
 ### The misleading error
 
@@ -155,7 +155,10 @@ Resolve the path programmatically rather than hardcoding it. Lune exposes
 `studioPluginPath` (along with `studioApplicationPath` and `studioContentPath`)
 via `@lune/roblox`.
 
-Studio must be restarted to pick up a newly added plugin file.
+Studio must be restarted to pick up a newly added plugin file. To open or close **built-in**
+Studio plugin panels via MCP, use `list_plugin_actions` + `open_plugin` (`mcp-integration.md`);
+local and cloud plugins still require toggling their `PluginGuiService` widget's `Enabled` property
+via `execute_luau`.
 
 ---
 

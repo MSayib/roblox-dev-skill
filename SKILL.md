@@ -4,13 +4,13 @@ description: >
   Verified, current Roblox and Luau knowledge for writing, reviewing, debugging and testing Roblox
   experiences. Use for ANY Roblox, Luau or Roblox Studio task, even a quick snippet: scripts,
   RemoteEvents, DataStores/ProfileStore, ProcessReceipt, UI, Input Action System, Parallel Luau,
-  performance, security, deprecated APIs, Rojo, and Studio MCP tools (list_roblox_skills,
-  get_roblox_skill for built-in rbx-* skills, execute_luau, multi_edit, script_read,
-  open_cloud_invoke, generate_mesh, generate_procedural_model, generate_animation, store_image,
-  start_stop_play, screen_capture, video_capture, save_place). Holds facts general knowledge gets
-  wrong (Script capability gates, unenabled features, Studio betas, engine 0.748 / Luau 0.748) and
-  Studio-tested workflows; consult before answering from memory. Not for non-Roblox Lua (Redis,
-  OpenResty, WoW, LOVE) or other engines.
+  performance, security, deprecated APIs, Rojo, and Studio's 41 MCP tools & 18 rbx-* skills
+  (list_roblox_skills, get_roblox_skill, rbx-ugc-validation, execute_luau, multi_edit, script_read,
+  open_cloud_invoke, list_plugin_actions, open_plugin, generate_mesh, generate_procedural_model,
+  generate_animation, store_image, start_stop_play, screen_capture, video_capture, save_place).
+  Holds facts general knowledge gets wrong (Script capability gates, unenabled features, Studio
+  betas, engine 0.749 / Luau 0.749) and Studio-tested workflows; consult before answering from
+  memory. Not for non-Roblox Lua (Redis, OpenResty, WoW, LOVE) or other engines.
 ---
 
 # Roblox Game Development Skill
@@ -19,15 +19,15 @@ Expert development companion for building Roblox experiences with Luau. Grounded
 official Roblox documentation (https://create.roblox.com/docs), the Luau language spec
 (https://luau.org), and the Roblox Lua Style Guide (https://roblox.github.io/lua-style-guide/).
 
-> **Engine**: Roblox Studio **0.748.0.7481526** with **Luau 0.748** (released 2026-11-20) — dump
-> downloaded, re-split, and diffed against 0.746 on **2026-11-23**, with every developer-visible
-> change run in Studio 0.748. 960 classes / 664 enums; locally, 270 class files named `*Service`
-> (351 classes carry the `Service` tag) and 48 deprecated classes (579 members). The official docs
-> were checked through 2026-11-23. Newly usable in 0.748: `EditableMesh:AddFace`,
-> `SceneAnalysisService:GetCollisionGeometryMemoryAsync`, `AssetService:GetLatestVersionUriAsync`,
-> `BoxHandleAdornment.DoubleSided`, `PhysicsActivitySensor`, and `GuiObject.SelectionGained`
-> direction. Also usable: `RaycastParams.Margin` / `SizeGradient`, `Color3` contrast methods,
-> `GamepadService:EnableGamepadCursor()` with no argument.
+> **Engine**: Roblox Studio **0.749.0.7491426** with **Luau 0.749** — dump downloaded, re-split,
+> and diffed against 0.748 on **2026-12-06**, with every developer-visible change run in Studio
+> 0.749. 968 classes / 667 enums; locally, 273 class files named `*Service` (354 classes carry the
+> `Service` tag) and 48 deprecated classes (585 deprecated members). Official docs checked through
+> 2026-12-06. Newly usable in 0.749: `if local` / `if const` & `while local` graduated across all
+> 6 apps (Studio + PC/Mac/Android/iOS Clients); `AnimationPlayer` unlocked (14/15 members `None`,
+> `SetParameter` still unavailable); `ParticleEmitter` Detail/Warp/AlphaErosion;
+> `TextChatCommand.MatchMode` / `DeliverMessage`; `HapticEffect:GetWaveformKeys()` on `Custom`;
+> `video_capture` in Play `Client`; `AvatarCreationService:ValidateUGCAccessoryAsync` in Edit.
 >
 > Roblox ships roughly weekly, so this line is stale by design — never quote it as today's version.
 > Re-derive it instead:
@@ -58,27 +58,29 @@ you:
 2. **Load Studio's built-in `rbx-*` skill first when the domain matches**: Call
    `list_roblox_skills` → `get_roblox_skill` (`list_skills` / `skill` on older Studio hosts)
    whenever a task involves debugging/breakpoints, profiling/heap/scene/network/device simulation,
-   streaming conversion, analytics, Open Cloud/permissions, model import, IAS migration,
-   `ConfigService`, `ProcessReceipt` audit, or unit tests. See **Built-in `rbx-*` Skill Routing**
-   below — and verify known stale `rbx-*` steps against `references/mcp-integration.md`.
+   streaming conversion, analytics, Open Cloud/permissions, model import, UGC validation
+   (`rbx-ugc-validation`), IAS migration, `ConfigService`, `ProcessReceipt` audit, or unit tests.
+   See **Built-in `rbx-*` Skill Routing** below — and verify known stale `rbx-*` steps against
+   `references/mcp-skills-and-open-cloud.md`.
 3. **Safety first**: Before the first mutation of any session, read `references/agent-safety.md`.
    There is no dry-run and no reliable undo; confirm which place you are targeting first.
 
 ### Official Roblox MCP (`Roblox_Studio` server)
 
-`create.roblox.com/docs/studio/mcp` lists **30 tools**. Studio **0.748.0.7481526** exposes **39**
-(those plus `open_cloud_invoke` and undocumented/newer generation, skill, save, capture, and
-feedback tools; full count history in `references/mcp-integration.md`). Detect what your host
-exposes rather than trusting this table.
+`create.roblox.com/docs/studio/mcp` lists **30 tools**. Studio **0.749.0.7491426** exposes **41**
+(those plus `open_cloud_invoke`, `list_plugin_actions`, `open_plugin`, and undocumented/newer
+generation, skill, save, capture, and feedback tools; full count history in
+`references/mcp-integration.md`). Detect what your host exposes rather than trusting this table.
 
 | Tool | Purpose |
 |------|---------|
 | `list_roblox_studios` | Enumerate connected Studio instances (name, `studio_id`, place ID) |
 | `get_studio_state` | Play state **and which `datamodel_type` values are currently available** |
-| `list_roblox_skills` / `get_roblox_skill` | List & load Roblox's 17 first-party `rbx-*` guides (older hosts: `list_skills` / `skill`) |
+| `list_roblox_skills` / `get_roblox_skill` | List & load Roblox's 18 first-party `rbx-*` guides (incl. `rbx-ugc-validation`; older hosts: `list_skills` / `skill`) |
 | `create_skill` / `edit_skill` | Publish/edit a user skill (persistent on Roblox account; ask first) |
 | `execute_luau` | Run Luau in Studio at plugin privilege (`Edit`/`Client`/`Server`) — **returns result or error**; HTTP & DataStores go through MCP Permissions |
 | `open_cloud_invoke` | Call Open Cloud without an API key, gated by MCP Permissions; uploads create permanent assets (ask first) |
+| `list_plugin_actions` / `open_plugin` | Enumerate Studio plugin actions or toggle a **built-in** Studio plugin window (cloud/local plugins still use `PluginGuiService` via `execute_luau`) |
 | `multi_edit` | Exact-match sequential edits to **ONE** script (`Edit` datamodel only; creates if missing) |
 | `script_read` | Read script source (`LINE→CONTENT`), whole or by line range |
 | `script_search` / `script_grep` | Find scripts by name (fuzzy, ≤10) or content (≤50 matches; confirm line numbers with `script_read`) |
@@ -88,7 +90,7 @@ exposes rather than trusting this table.
 | `save_place` | Save open place (Ctrl+S equivalent; creates Roblox version or writes local file; **never publishes**; don't call every edit) |
 | `get_console_output` | Read Output/console logs (history capped at 512 lines; store test telemetry in attributes too) |
 | `screen_capture` | Capture viewport (`capture_id` required; `camera_position` + `look_at_position` as `[x,y,z]` arrays together) |
-| `video_capture` | Record playtest video (`Client` only; returned `Target is not reachable` in 0.748.0.7481526 — keep `screen_capture` primary) |
+| `video_capture` | Record playtest video (`Client` only; working in 0.749.0.7491426 — pair with `screen_capture` for targeted frames) |
 | `character_navigation` | Move character to a position or instance path (`Client` only; requires walkable navmesh) |
 | `user_mouse_input` / `user_keyboard_input` | Simulate ordered mouse/keyboard actions (`Client` only) |
 | `search_asset` / `insert_asset` | Search Creator Store + Inventory; insert by asset ID |
@@ -115,46 +117,51 @@ If MCP tools are NOT available, provide copy-paste-ready Luau scripts with clear
 
 ## Routing Table
 
-Match user intent to the appropriate reference file **and** built-in Studio `rbx-*` skill. Read
-the reference BEFORE generating code.
+Match user intent to the appropriate flat reference file (**20 focused guides** for progressive
+disclosure — load only what the task needs) **and** built-in Studio `rbx-*` skill. Read the
+reference BEFORE generating code.
 
 | User Intent | Reference File |
 |---|---|
-| **How do I sequence this?** End-to-end patterns: server-authoritative feature, MCP debug, deprecation migration, API lookup, unsafe-request refusal, developer product, save migration, IAS toggle, concept-image-to-3D + playtest, `rbx-*` skill routing | `references/worked-examples.md` |
-| Luau syntax, types, naming conventions, style | `references/luau-fundamentals.md` |
-| Project layout, architecture, Rojo, IAS, `ConfigService` | `references/project-structure.md` |
-| Save/load player data, DataStore, ProfileStore | `references/datastore-persistence.md` |
-| Client-server communication, RemoteEvents, input, text chat (`TextChatService`) | `references/networking.md` |
-| Security, anti-exploit, server authority, bans | `references/security-hardening.md` |
-| Agent→Studio safety, destructive MCP ops, `save_place` / `submit_feedback`, prompt injection | `references/agent-safety.md` |
-| Performance, memory, Parallel Luau, live instance groups (`CreateCollection`) | `references/performance-optimization.md` |
-| Studio MCP tools, generative 3D/animation pipeline, playtest automation, `rbx-*` skill audit | `references/mcp-integration.md` |
-| Open Cloud from MCP (`open_cloud_invoke`), MCP Permissions, uploads | `references/mcp-integration.md` + `references/agent-safety.md` |
-| UI, GUI, ScreenGui, menus, HUD, StyleQuery | `references/ui-systems.md` |
-| Migrating legacy code, deprecated APIs, 0.748 engine changes | `references/legacy-migration.md` |
-| Monetization, game passes, developer products, donations, transfers | `references/monetization.md` |
-| File formats, import/export, asset management | `references/file-formats-and-assets.md` |
-| Plugins, `Script.Source` limits, HttpService/engine limits | `references/studio-plugins-and-limits.md` |
+| **Doing tasks (gameplay/data/input/3D)**: server-authoritative feature, developer product, save migration, IAS toggle, concept-image→3D + physics playtest (#1, #6, #7, #8, #9) | `references/worked-examples.md` |
+| **Doing tasks (ops/debug/migrate/refusal)**: MCP debug, deprecation migration, API lookup, unsafe-request refusal, `rbx-*` skill routing (#2, #3, #4, #5, #10) | `references/worked-examples-ops.md` |
+| Luau syntax, types, `if local`/`while local` GA, `@noinline` (Studio-only), `coroutine.finally` | `references/luau-fundamentals.md` |
+| Project layout, services/controllers, Rojo, Script Sync, `ConfigService` | `references/project-structure.md` |
+| Input Action System (`InputContext`, `InputAction`, `InputBinding`, `CFrame`, IMU `KeyCode`s, rebinding) | `references/input-action-system.md` |
+| Save/load player data, DataStoreService, ProfileStore, MemoryStoreService | `references/datastore-persistence.md` |
+| Client-server networking, RemoteEvents/Functions, UnreliableRemoteEvent, TextChatService (`MatchMode`/`DeliverMessage`), teleports, queues | `references/networking.md` |
+| Server authority, remote validation, rate limiting, anti-exploit | `references/security-hardening.md` |
+| `BanAsync`, `ModerationResultLabel`, `DeviceTrustLevel`/`IntegrityService`, Scoped UserIds, Script Capabilities & Sandboxing *(read only for moderation/trust/sandboxing)* | `references/moderation-and-sandboxing.md` |
+| Agent→Studio safety, destructive MCP ops, `save_place` / `submit_feedback`, prompt injection *(required before first MCP mutation)* | `references/agent-safety.md` |
+| Memory, rendering, streaming, RunService pipeline, thick casts (`RaycastParams.Margin`), Collections | `references/performance-optimization.md` |
+| Parallel Luau & Actors, MicroProfiler/LibMP, `HeapProfilerService`, `SceneAnalysisService` *(read only for multithreading/profiling)* | `references/parallel-luau-and-profiling.md` |
+| Studio MCP setup, 41 tools (`list_plugin_actions`, `open_plugin`, `video_capture`), generative 3D/animation & playtest workflows, corrections log | `references/mcp-integration.md` |
+| 18 built-in `rbx-*` skills (`rbx-ugc-validation`) routing & stale-step matrix, `open_cloud_invoke`, MCP Permissions *(pair with `agent-safety.md` for uploads)* | `references/mcp-skills-and-open-cloud.md` |
+| GUI layout, StyleSheets, UIShadow, `Color3` contrast, `StarterGui.InteractionMode`, `ParticleEmitter` / `ParticleEmitter2D` | `references/ui-systems.md` |
+| Deprecated APIs, modern replacements, & recent Engine `0.747–0.749` changes | `references/legacy-migration.md` |
+| Archived `0.723–0.746` per-release API dump history *(read only when checking older 0.723–0.746 changes)* | `references/engine-release-history.md` |
+| Game passes, developer products (`ProcessReceipt`/`BindReceiptHandler`), subscriptions, transfers | `references/monetization.md` |
+| `.rbxl`/`.rbxm`, ZSTD/LZ4, MeshContent, importing, UGC validation pointer | `references/file-formats-and-assets.md` |
+| Plugins, `Script.Source` limits, engine/HttpService limits | `references/studio-plugins-and-limits.md` |
 
 ### Built-in `rbx-*` Skill Routing (when Studio MCP is connected)
 
-Studio's 17 `rbx-*` skills (`list_roblox_skills` / `get_roblox_skill`) own **Studio MCP execution
+Studio's 18 `rbx-*` skills (`list_roblox_skills` / `get_roblox_skill`) own **Studio MCP execution
 recipes**; this repo's `references/` own **`--!strict` Luau, security, architecture, and engine
 truth** (and catch stale `rbx-*` steps). Load both when a task spans both:
 
 | Task Domain | Call `get_roblox_skill(...)` | Pair with `roblox-dev-skill` Reference |
 |---|---|---|
-| Breakpoints / runtime thread inspection | `rbx-debug` | `mcp-integration.md` |
-| MicroProfiler, Luau heap, SceneAnalysis | `rbx-perf-profiling`, `rbx-luau-heap-profiling`, `rbx-scene-analysis` | `performance-optimization.md` + `mcp-integration.md` |
-| Network lag / Device UI sim / Streaming | `rbx-network-simulator`, `rbx-device-simulator-lua`, `rbx-convert-to-streaming` | `performance-optimization.md` + `mcp-integration.md` (stale-step fixes) |
-| Input Action System / `ConfigService` | `rbx-input-action-system`, `rbx-configs-experimentation` | `project-structure.md` |
+| Breakpoints / runtime thread inspection | `rbx-debug` | `mcp-integration.md` + `mcp-skills-and-open-cloud.md` |
+| MicroProfiler, Luau heap, SceneAnalysis | `rbx-perf-profiling`, `rbx-luau-heap-profiling`, `rbx-scene-analysis` | `parallel-luau-and-profiling.md` + `mcp-skills-and-open-cloud.md` |
+| Network lag / Device UI sim / Streaming | `rbx-network-simulator`, `rbx-device-simulator-lua`, `rbx-convert-to-streaming` | `performance-optimization.md` + `mcp-skills-and-open-cloud.md` |
+| Input Action System / `ConfigService` | `rbx-input-action-system`, `rbx-configs-experimentation` | `input-action-system.md`, `project-structure.md` |
 | `ProcessReceipt` audit / Analytics / Unit tests | `rbx-process-receipt-misuse`, `rbx-instrument-analytics`, `rbx-unit-test` | `monetization.md` (`BindReceiptHandler`), `luau-fundamentals.md` |
-| Open Cloud / Permissions / FBX-glTF import | `rbx-permissions`, `rbx-open-cloud-usage`, `rbx-import-asset` | `mcp-integration.md` + `agent-safety.md` + `file-formats-and-assets.md` |
-| Docs search / Custom Studio skill | `rbx-docs-search`, `rbx-create-skill` | `mcp-integration.md` |
+| Open Cloud / Permissions / FBX-glTF / UGC | `rbx-permissions`, `rbx-open-cloud-usage`, `rbx-import-asset`, `rbx-ugc-validation` | `mcp-skills-and-open-cloud.md` + `agent-safety.md` + `file-formats-and-assets.md` |
+| Docs search / Custom Studio skill | `rbx-docs-search`, `rbx-create-skill` | `mcp-skills-and-open-cloud.md` + `mcp-integration.md` |
 
-**Start with `worked-examples.md` when the task is a *doing* task** (build, debug, migrate, look up,
-sell, bind input, generate 3D + playtest, route `rbx-*`). Where an example and a reference file
-disagree, the reference file wins.
+**Start with `worked-examples.md` or `worked-examples-ops.md` when the task is a *doing* task.**
+Where an example and a reference file disagree, the reference file wins.
 
 ---
 
@@ -163,8 +170,8 @@ disagree, the reference file wins.
 ### Priority 1: Local API Reference (`~/RobloxDocs/`)
 
 **Always check local files first** — they are pre-split and require no network. Measured on
-**0.748.0.7481526**: the full dump is **8,798,639 bytes**; the **960** split class files run
-**101 B min, 2,065 B median, 4,887 B mean, 106,393 B max** (~0.02% of the dump per typical class).
+**0.749.0.7491426**: the full dump is **8,915,032 bytes**; the **968** split class files run
+**101 B min, 2,064 B median, 4,913 B mean, 107,211 B max** (~0.02% of the dump per typical class).
 
 ```bash
 # Portable size check (macOS/Linux/Windows; avoid `stat -f %z`, which misreports symlinks/Linux)
@@ -365,7 +372,7 @@ end
 
 ### Concept-Image / 3D Generation & Automated Playtest
 1. Local concept image → `store_image` (≤5 MB png/jpg → `IMAGEID_`) → `generate_procedural_model` / `generate_mesh` / `generate_material` / `generate_animation` (`async: true` → loop `wait_job_finished` while `status == "Running"`, 45s per-call cap). Duplicate before `generate_texture`; pass a single `MeshPart` to `segment_mesh`.
-2. Add `--!strict` physics/gameplay scripts (`multi_edit`), then `start_stop_play` → `character_navigation` / `user_keyboard_input` / `user_mouse_input` → `execute_luau` (`Server`/`Client` attribute assertions) → `screen_capture` (keep primary; `video_capture` failed in 0.748.0.7481526) → stop playtest → `save_place` only when asked.
+2. Add `--!strict` physics/gameplay scripts (`multi_edit`), then `start_stop_play` → `character_navigation` / `user_keyboard_input` / `user_mouse_input` → `execute_luau` (`Server`/`Client` attribute assertions) → `screen_capture` / `video_capture` (working in Play `Client` on 0.749) → stop playtest → `save_place` only when asked.
 
 ### Code Review
 1. Read scripts in the project (`script_grep` + `script_read`)

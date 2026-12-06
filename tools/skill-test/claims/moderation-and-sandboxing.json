@@ -1,0 +1,544 @@
+{
+  "claims": [
+    {
+      "id": "moderation-and-sandboxing-030",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "Verified against Roblox Studio `0.749.0.7491426` on **2026-12-06**.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 probes + dump (2026-12-06)",
+      "evidence": "Verified against Studio 0.749.0.7491426 on 2026-12-06.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-031",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "Since Engine 0.745 the engine rates each player's **device** as they join. `Player.DeviceTrustLevel`",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.745-0.749 probes + API dump",
+      "evidence": "Player.DeviceTrustLevel shipped in engine 0.745 and reads Pending in Studio.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-032",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "validation ([security-hardening.md §1–§3](security-hardening.md#1-core-principle-never-trust-the-client))",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Cross-reference to security-hardening.md.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-033",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "**Updated in Engine 0.749 (`0.749.0.7491426`, verified 2026-12-06):** 9 verbose legacy labels",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.748->0.749.0.7491426 API dump diff (2026-12-06)",
+      "evidence": "9 verbose legacy Enum.ModerationResultLabel items removed in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-034",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "were removed from `Enum.ModerationResultLabel` and replaced with 5 concise labels alongside",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Replaced with 5 concise labels alongside Profanity and Other (7 items total).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-035",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "Current `Enum.ModerationResultLabel` members in Engine 0.749 (7 total):",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Enum.ModerationResultLabel contains exactly 7 items in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-036",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "Label | Status in 0.749",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "Table header.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-037",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "`HighSeverity` | **New in 0.749** (replaces removed verbose labels)",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Enum.ModerationResultLabel.HighSeverity added in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-038",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "`Bullying` | **New in 0.749**",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Enum.ModerationResultLabel.Bullying added in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-039",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "`Discrimination` | **New in 0.749**",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Enum.ModerationResultLabel.Discrimination added in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-040",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "`Violence` | **New in 0.749**",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Enum.ModerationResultLabel.Violence added in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-041",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "`RomanticOrSexual` | **New in 0.749**",
+      "status": "dump",
+      "kind": "number",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Enum.ModerationResultLabel.RomanticOrSexual added in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-042",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "Do not reference pre-0.749 verbose `Enum.ModerationResultLabel` names — indexing a removed enum",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Indexing a removed Enum item raises a runtime error in Roblox Luau.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-043",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "item raises a runtime error. If your moderation or logging table switches on",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Migration advice for switches over Enum.ModerationResultLabel.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-044",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "`Sandboxed` and `Capabilities`, which a script can set); only then does marking a `Model` /",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.740-0.749 API dumps",
+      "evidence": "Sandboxed and Capabilities are scriptable; Workspace.SandboxedInstanceMode is NotScriptable.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-045",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "When sandboxing *is* enabled, a violation raises an error naming the missing capability, e.g.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox Script Capabilities docs",
+      "evidence": "When sandboxing is enabled, capability violations raise an error naming the missing capability.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-046",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "Derived by auditing this skill's own examples against the API dump. In Studio 0.742 a plain",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.742.0.7421053 probes + dump audit",
+      "evidence": "Capability table derived from API dump audit and verified in Studio 0.742.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-047",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "`PluginOrOpenCloud` is different and does **not** belong in the ordinary-script table above: an",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742-0.749 probes",
+      "evidence": "Ordinary unsandboxed game Scripts do not hold PluginOrOpenCloud.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-048",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "ordinary, unsandboxed game Script does not hold it either.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742-0.749 probes",
+      "evidence": "Confirmed across Script, LocalScript, and Actor contexts.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-049",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "In Studio 0.742, a plain server Script writing `part.CollisionFidelity`,",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.742.0.7421053 probe (2026-10-11)",
+      "evidence": "Plain server Script writing CollisionFidelity, StreamingEnabled, or LightingStyle failed with lacking capability PluginOrOpenCloud.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-050",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "`Workspace.StreamingEnabled`, or `Lighting.LightingStyle` fails with",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742.0.7421053 probe (2026-10-11)",
+      "evidence": "Exact properties tested failing PluginOrOpenCloud from server Script.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-051",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "`lacking capability PluginOrOpenCloud`, so those members are plugin-only.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742.0.7421053 probe (2026-10-11)",
+      "evidence": "Exact error message \"lacking capability PluginOrOpenCloud\"; members are plugin-only.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-052",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "In Studio **0.749 (`0.749.0.7491426`, verified 2026-12-06)**, **`StarterGui.InteractionMode`**",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "StarterGui.InteractionMode failed on both read and write with lacking capability PluginOrOpenCloud in Script, LocalScript, and Actor.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-053",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "and **`StarterPlayer:GetLoadCharacterLayeredClothing`** also carry `PluginOrOpenCloud` and",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "StarterPlayer:GetLoadCharacterLayeredClothing failed PluginOrOpenCloud in game scripts and \"is not yet enabled\" even in Plugin.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "moderation-and-sandboxing-054",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "`Security: None` member carrying `PluginOrOpenCloud` as plugin/Open-Cloud-only, never callable",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Rule to treat Security: None + PluginOrOpenCloud as plugin/Open-Cloud-only.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "security-hardening-025",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "`Experimental` in the Properties window — it is `NotScriptable`, so no script can flip it (unlike",
+      "status": "dump",
+      "kind": "negative",
+      "source": "API dump 0.742; Roblox/creator-docs scripting/capabilities.md (read 2026-10-11)",
+      "evidence": "Workspace.SandboxedInstanceMode NotScriptable; docs: set Default -> Experimental in Properties.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-028",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "`The current thread cannot call 'GetSecret' (lacking capability Network)`. Capabilities cover",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs scripting/capabilities.md (read 2026-10-11)",
+      "evidence": "Example error quoted in the docs.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-029",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "docs is unavailable and errors as an `Unassigned` capability.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs scripting/capabilities.md (read 2026-10-11)",
+      "evidence": "Instances not listed \"throw an error saying that an Unassigned capability is not available\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-030",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "**\"Configure minimal Capabilities\" is only actionable if you know what ordinary code needs.**",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "security-hardening-032",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "server Script assigned `humanoid.Health`, `ProcessReceipt` and `OnServerInvoke` without error",
+      "status": "studio",
+      "kind": "negative",
+      "source": "2.15.0 probes",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-038",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "**Added**: June 2026 — `ApplyDeviceBlock` parameter for `Players:BanAsync()`",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs Players.yaml BanAsync; DevForum topic 4668265 (Roblox Staff, 2026-06-04)",
+      "evidence": "Device blocking announced 2026-06-04; ApplyDeviceBlock documented on BanAsync.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-039",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "Device blocking is **desktop only** (Windows and macOS) since June 2026",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs Players.yaml BanAsync; DevForum topic 4668265 (Roblox Staff, 2026-06-04)",
+      "evidence": "\"only blocks players using desktop (Windows and MacOS) devices. It does not apply to mobile or console\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-040",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "Mobile and console device blocking is not yet supported",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs Players.yaml BanAsync; DevForum topic 4668265 (Roblox Staff, 2026-06-04)",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-041",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "**Note**: Always wrap `BanAsync` in `pcall()` — it is a yielding function that can fail",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs Players.yaml",
+      "evidence": "BanAsync tagged Yields; pcall is the skill guidance.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-044",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "using raw `UserId` values, those IDs will no longer match across games",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4677155",
+      "evidence": "Cross-game shared moderation will be impacted.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-047",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "game, but only in games they first visit after the rollout. The June 2026 roadmap put the",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4677155; creator-docs players/users.md",
+      "evidence": "New users only.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-048",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "rollout in October 2026; a staff update on 2026-09-01 delayed it, promising a new timeline in",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4677155",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-049",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "October, and none had been posted by 2026-10-11 (DevForum topic 4677155). Opt-in testing is",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4677155",
+      "evidence": "No staff post after 2026-09-01 as of 2026-10-11.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-055",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "available as a client beta** (official docs, re-read 2026-10-11), and the whole system is **off by",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs scripting/capabilities.md (read 2026-10-11)",
+      "evidence": "\"Script capabilities are experimental and available as a client beta.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "security-hardening-057",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "**A `Player:Kick()` message sent from the server is capped at 500 bytes.** Per the `Player`",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs 65621e8c Player.yaml",
+      "evidence": "Kick: at most 500 bytes from the server; measured in bytes, not characters",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "security-hardening-058",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "reference (2026-10-21), a longer message is discarded and the player sees the default notice.",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs 65621e8c Player.yaml",
+      "evidence": "\"If the message is longer, it's discarded and the user sees the default notice message instead\"",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "security-hardening-062",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "under platform-integrated chat**, which the docs make mandatory from May 2027. In a test with",
+      "status": "studio",
+      "kind": "number",
+      "source": "playtest with TextChatService.PlatformIntegratedChat set to Enabled in Properties by the owner; probe Script + LocalScript, message typed via MCP user_keyboard_input; Studio 0.743.0.7431133, test place 118652544255235, 2026-10-21",
+      "evidence": "Player.Chatted did not fire for a typed message or for SendAsync while Enabled",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "security-hardening-073",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "Roblox-side error), `None` (failed, or a platform often used for cheating), `Standard` (some",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) scripting/security/device-trust.md, IntegrityService.yaml, Player.yaml",
+      "evidence": "Pending on server and own client for 12 s, callback never called; LocalScript assign error; enum values Pending=0 Unknown=1 None=2 Standard=3 Full=4; harness case security-hardening__L683 passed (server 23/23 expectations)",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-074",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "What was run in Studio 0.745 (2026-10-29):",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) scripting/security/device-trust.md, IntegrityService.yaml, Player.yaml",
+      "evidence": "Pending on server and own client for 12 s, callback never called; LocalScript assign error; enum values Pending=0 Unknown=1 None=2 Standard=3 Full=4; harness case security-hardening__L683 passed (server 23/23 expectations)",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-075",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "change in 12 s, and `IntegrityService.EvaluatePlayerDeviceTrust` was **never called**. The docs",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) scripting/security/device-trust.md, IntegrityService.yaml, Player.yaml",
+      "evidence": "Pending on server and own client for 12 s, callback never called; LocalScript assign error; enum values Pending=0 Unknown=1 None=2 Standard=3 Full=4; harness case security-hardening__L683 passed (server 23/23 expectations)",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-076",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "say Roblox does not check devices in Studio, so **nothing you gate on trust can be tested in",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) scripting/security/device-trust.md, IntegrityService.yaml, Player.yaml",
+      "evidence": "Pending on server and own client for 12 s, callback never called; LocalScript assign error; enum values Pending=0 Unknown=1 None=2 Standard=3 Full=4; harness case security-hardening__L683 passed (server 23/23 expectations)",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-077",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "Assigning the callback from a LocalScript fails `EvaluatePlayerDeviceTrust can only be assigned",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) scripting/security/device-trust.md, IntegrityService.yaml, Player.yaml",
+      "evidence": "Pending on server and own client for 12 s, callback never called; LocalScript assign error; enum values Pending=0 Unknown=1 None=2 Standard=3 Full=4; harness case security-hardening__L683 passed (server 23/23 expectations)",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-078",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "Values: `Pending = 0`, `Unknown = 1`, `None = 2`, `Standard = 3`, `Full = 4`. **Never compare",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) scripting/security/device-trust.md, IntegrityService.yaml, Player.yaml",
+      "evidence": "Pending on server and own client for 12 s, callback never called; LocalScript assign error; enum values Pending=0 Unknown=1 None=2 Standard=3 Full=4; harness case security-hardening__L683 passed (server 23/23 expectations)",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-079",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "supports those platforms (only Android, Chromebook and Meta Quest are checked; a web browser",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) scripting/security/device-trust.md",
+      "evidence": "Platform table, ~10 s timeout, accept on nil/invalid/error, measures semantics, PlayerAdded warning, Creator Hub Safety > Anti-cheat",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-080",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "when the level is known, can yield but times out after about 10 s (then the player is accepted),",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) scripting/security/device-trust.md",
+      "evidence": "Platform table, ~10 s timeout, accept on nil/invalid/error, measures semantics, PlayerAdded warning, Creator Hub Safety > Anti-cheat",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-081",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "`nil` return, a bad table or an error also **accepts**. Its second argument `measures` has the",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) scripting/security/device-trust.md",
+      "evidence": "Platform table, ~10 s timeout, accept on nil/invalid/error, measures semantics, PlayerAdded warning, Creator Hub Safety > Anti-cheat",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-082",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "`true` when it is not available, so check the level first. Reject only in the callback, never",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) scripting/security/device-trust.md",
+      "evidence": "Platform table, ~10 s timeout, accept on nil/invalid/error, measures semantics, PlayerAdded warning, Creator Hub Safety > Anti-cheat",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-083",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "from `PlayerAdded` (the level is not known yet). Creator Hub → **Safety → Anti-cheat** estimates",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) scripting/security/device-trust.md",
+      "evidence": "Platform table, ~10 s timeout, accept on nil/invalid/error, measures semantics, PlayerAdded warning, Creator Hub Safety > Anti-cheat",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "security-hardening-084",
+      "file": "references/moderation-and-sandboxing.md",
+      "quote": "Re-checked 2026-10-29: no new staff post; the official page (rewritten 2026-10-23) says scoped",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) players/users.md (46be165, 2026-10-23); DevForum topic 4677155 posts.json (staff posts: last 2026-09-01; #361)",
+      "evidence": "UserId 8935399566, User.Id 1237928291809, User.fromId(UserId).Id 8935399566; page says Player.User.Id equals Player.UserId",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    }
+  ]
+}

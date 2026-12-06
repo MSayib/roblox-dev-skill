@@ -121,7 +121,7 @@ MarketplaceService.ProcessReceipt = processReceipt
 > **Listed** product's implementation on an ongoing basis; a flagged one "stops showing on surfaces
 > outside your game until you fix it", with a banner under **Creator Hub → Monetization → Shop**.
 > To audit a place, `get_roblox_skill("rbx-process-receipt-misuse")` reports PASS, FAIL or REVIEW without
-> editing anything.
+> editing anything (see `mcp-skills-and-open-cloud.md` for `rbx-*` skill routing and Open Cloud product management via `rbx-open-cloud-usage`).
 
 > **`BindReceiptHandler` is the newer route.** The official `MarketplaceService` reference
 > (2026-10-11) calls `ProcessReceipt` "legacy" and documents

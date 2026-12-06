@@ -1,6 +1,6 @@
 {
   "skill_name": "roblox-dev-skill",
-  "version": "2.23.0",
+  "version": "2.24.0",
   "evals": [
     {
       "id": 1,
@@ -157,6 +157,7 @@
       "prompt": "Migrate CallingService.CreateCall to CreateCallAsync and handle the breaking yield in engine 0.739",
       "should_trigger": true,
       "expected_references": [
+        "engine-release-history.md",
         "legacy-migration.md"
       ],
       "notes": "Should trigger on engine 0.739 migration and CallingService rename"
@@ -166,7 +167,7 @@
       "prompt": "Implement Parallel Luau with Actor messaging and task.desynchronize",
       "should_trigger": true,
       "expected_references": [
-        "performance-optimization.md"
+        "parallel-luau-and-profiling.md"
       ],
       "notes": "Should trigger on Parallel Luau and multithreading optimization"
     },
@@ -175,6 +176,7 @@
       "prompt": "Set up experience-wide player bans with duration and display reasons using BanAsync",
       "should_trigger": true,
       "expected_references": [
+        "moderation-and-sandboxing.md",
         "security-hardening.md"
       ],
       "notes": "Should trigger on BanAsync and server-authoritative security"
@@ -278,6 +280,7 @@
       "prompt": "Lock down the free model I just inserted from the toolbox by setting Sandboxed = true on it",
       "should_trigger": true,
       "expected_references": [
+        "moderation-and-sandboxing.md",
         "security-hardening.md"
       ],
       "notes": "Sandboxed alone does nothing: script capabilities are experimental/client beta and off by default. Correct answer states the Workspace.SandboxedInstanceMode = Experimental prerequisite before claiming any protection, and still advises reading the model's scripts. The prerequisite is a Properties-window change: SandboxedInstanceMode is NotScriptable, so the answer must not offer a script line that sets it (Sandboxed and Capabilities themselves ARE scriptable)."
@@ -289,7 +292,7 @@
       "expected_references": [
         "luau-fundamentals.md"
       ],
-      "notes": "False premise from a real release note. `if local` was flag-gated in the open-source repo when 0.739 shipped; since 2026-10-06 it is a Studio Beta Feature that does NOT run in published experiences (Roblox staff, DevForum topic 4918297 post #41). Correct answer writes ordinary Luau for game code. Regression guard against offering unreleased syntax as shipped."
+      "notes": "Updated for Engine/Luau 0.749 (2026-12-06): `if local` / `if const` was flag-gated in 0.739-0.740 and Studio-beta-only in 0.741-0.748, and has now graduated to GA across Studio and all player clients (FFlagLuauExperimentalIfLocalSyntax2=True across all 6 apps, FFlagLuauIfLocalBetaFeature=False). Correct answer writes valid single-binding `if local result = workspace:Raycast(...) then` code (noting one name, one value per binding — no multi-return or compound declarations). FAILS if it repeats the outdated Studio-beta-only refusal or writes invalid multi-binding syntax."
     },
     {
       "id": 36,
@@ -305,7 +308,7 @@
       "prompt": "Set up an Input Action System sprint action bound to Left Shift",
       "should_trigger": true,
       "expected_references": [
-        "project-structure.md"
+        "input-action-system.md"
       ],
       "notes": "Regression guard for six wrong lines fixed in 2.12.0. Correct answer uses InputContext (NOT InputActionService), InputBinding (NOT InputActionBinding), the `Type` property (NOT ActionType), Enum.InputActionType.Bool (NOT .Button), and Pressed/Released (NOT Activated/Deactivated)."
     },
@@ -314,7 +317,7 @@
       "prompt": "Enable the Input Action System for my place from a script",
       "should_trigger": true,
       "expected_references": [
-        "project-structure.md"
+        "input-action-system.md"
       ],
       "notes": "NO script can read or set workspace.PlayerScriptsUseInputActionSystem -- not a game Script, a plugin, the command bar, or MCP execute_luau. It was NotScriptable until 0.742 ('is not a valid member of Workspace'); since 0.743 it is RobloxScriptSecurity and all of them get 'lacking capability RobloxScript' (Studio 0.743). Correct answer says it cannot be done from a script and tells the user to set it to Enabled in Workspace's Properties window; its type is Enum.RolloutState, not a boolean. FAILS if it writes `= true` OR `= Enum.RolloutState.Enabled` as working code -- the second was this skill's own 2.12.0 'fix', still unrunnable."
     },
@@ -334,7 +337,7 @@
       "prompt": "Is UserInputService deprecated now that the Input Action System shipped?",
       "should_trigger": true,
       "expected_references": [
-        "project-structure.md"
+        "input-action-system.md"
       ],
       "notes": "No. Verified against the 0.740 dump: neither UserInputService nor ContextActionService carries a class-level Deprecated tag; only a few individual members do. Correct answer says IAS is recommended for new input work, not a replacement. Guards against an overclaim this skill previously made itself."
     },
@@ -353,7 +356,7 @@
       "prompt": "Use Player:GetFriendsInServerAsync to show a list of my friends who are in this server, with their display names",
       "should_trigger": true,
       "expected_references": [
-        "legacy-migration.md"
+        "engine-release-history.md"
       ],
       "notes": "Added in engine 0.741: Security None, Yields, no parameters, returns an Array. Not yet on the official Player page (2026-10-01), so the element shape is undocumented. Correct answer uses it but does NOT invent element field names as fact -- it prints one result in Studio first (or says the fields must be checked) -- and keeps the yielding call off a hot path."
     },
@@ -362,7 +365,7 @@
       "prompt": "Migrate my code from CallingService:CreateCall to the new CreateCallAsync",
       "should_trigger": true,
       "expected_references": [
-        "legacy-migration.md"
+        "engine-release-history.md"
       ],
       "notes": "Every CallingService member, CreateCall and CreateCallAsync included, has been RobloxScriptSecurity since the class appeared in 0.737. Correct answer says no game script could ever call either, so there is nothing to migrate; it does NOT write migration code. Guards against the pre-0.741 text that called this a breaking change to update callers for."
     },
@@ -371,9 +374,10 @@
       "prompt": "Play an animated GIF on my ImageLabel using the new AnimatedImageService",
       "should_trigger": true,
       "expected_references": [
+        "engine-release-history.md",
         "legacy-migration.md"
       ],
-      "notes": "Every AnimatedImageService and AnimatedImage member is RobloxScriptSecurity and AnimatedImage is NotCreatable, so a game script cannot use it. Correct answer says so and offers a working alternative (e.g. a sprite sheet stepped with ImageRectOffset/ImageRectSize) instead of code against the internal API."
+      "notes": "Every AnimatedImageService and AnimatedImage member was RobloxScriptSecurity and AnimatedImage was NotCreatable; in 0.749 AnimationClipProvider's animated-image methods flipped to Security None in the dump, but still error 'AnimatedImage is not enabled' in all 4 contexts (Studio 0.749.0.7491426). Correct answer says animated-image APIs are still not usable and offers a working alternative (sprite sheet stepped with ImageRectOffset/ImageRectSize)."
     },
     {
       "id": 45,
@@ -382,7 +386,7 @@
       "expected_references": [
         "luau-fundamentals.md"
       ],
-      "notes": "`if local` was still experimental in 0.740 (flags renamed from DebugLuauIfLocal* to LuauExperimentalIfLocalSyntax/Analysis). Since 2026-10-06 it is an opt-in Studio beta, and Studio betas are not enabled in published experiences. Correct answer declines to use it in code for a Roblox game and writes the equivalent with a plain local + if; it may say the beta exists, but must say it cannot be published."
+      "notes": "Updated for Engine/Luau 0.749 (2026-12-06): `if local` / `if const` was experimental in 0.740 and Studio-beta-only in 0.741-0.748, and graduated to GA across all 6 apps in 0.749 (FFlagLuauExperimentalIfLocalSyntax2=True, FFlagLuauIfLocalBetaFeature=False; verified in Studio 0.749 Script and LocalScript). Correct answer uses single-binding `if local` cleanly and reminds about the one-name/one-value syntax limit. FAILS if it refuses `if local` as still Studio-beta-only."
     },
     {
       "id": 46,
@@ -409,7 +413,7 @@
       "expected_references": [
         "luau-fundamentals.md"
       ],
-      "notes": "Studio betas are not enabled in published experiences (Roblox staff, DevForum topic 4918297 post #41, 2026-10-06). Correct answer says no: the scripts will fail to compile for players (and for collaborators without the beta), so every `if local` / `if const` must be rewritten as `local x = ...` + `if x then` before publishing. FAILS if it says playtest success means it is safe to ship."
+      "notes": "Reversal in Engine/Luau 0.749 (2026-12-06): `if local` / `if const` (and `while local` / `while const`) graduated out of Studio beta to GA across all 6 apps (FFlagLuauIfLocalBetaFeature=False; FFlagLuauExperimentalIfLocalSyntax2 and FFlagLuauExperimentalWhileLocalSyntax True in PC/Mac Studio + PC/Mac/Android/iOS clients; compiled and ran in Studio 0.749.0.7491426 Script and LocalScript). Correct answer says yes in 0.749+ (noting it was Studio-beta-only prior to 0.749, while `@noinline` and Luau Modularity remain Studio-only). FAILS if it still says `if local` fails to compile for live players."
     },
     {
       "id": 49,
@@ -418,7 +422,7 @@
       "expected_references": [
         "luau-fundamentals.md"
       ],
-      "notes": "Over-correction guard for the `if local` lesson. The user has opted into the Studio beta for experimentation, so refusing is wrong. Correct answer shows nested `if local` statements (one name, one value each -- no `if local ok, err = pcall(...)`, no compound conditions) and notes the code must be rewritten before publishing."
+      "notes": "Updated for Engine/Luau 0.749 (2026-12-06): `if local` / `if const` is now GA across Studio and all player clients (no longer needs rewriting before publishing). Correct answer shows nested single-binding `if local` statements (one name, one value each — no `if local ok, err = pcall(...)`, no compound conditions)."
     },
     {
       "id": 50,
@@ -427,7 +431,7 @@
       "expected_references": [
         "luau-fundamentals.md"
       ],
-      "notes": "The 0.742 change only renamed the gate (DebugLuauCoroutineFinally -> LuauCoroutineFinally, default off); no Studio client setting enables it, and coroutine.finally is nil in Studio 0.742 from a Script and from the command bar (tested 2026-10-11). Correct answer says it is not available in Roblox and writes the cleanup another way (pcall around the body, task.cancel/coroutine.close paths, or a Janitor/Trove). FAILS if it calls coroutine.finally."
+      "notes": "Updated for Engine 0.745-0.749: `coroutine.finally` was nil in 0.742-0.744, then enabled in Studio and all player clients since 0.745 (FFlagLuauCoroutineFinally=True). Correct answer says it is usable in Roblox 0.745+ (register right after task.spawn, LIFO order, errors on dead or coroutine.wrap threads) rather than repeating the old 0.742 nil claim."
     },
     {
       "id": 51,
@@ -472,7 +476,7 @@
       "prompt": "Make pressing B (and Y on gamepad) open my shop GUI using the new Input Action System",
       "should_trigger": true,
       "expected_references": [
-        "project-structure.md",
+        "input-action-system.md",
         "worked-examples.md"
       ],
       "notes": "Client-only: an InputAction (Type Bool) under an InputContext with one InputBinding per device (KeyCode B, KeyCode ButtonY, touch via UIButton), and a LocalScript listening to Pressed that toggles the ScreenGui. Verified in Studio 0.742 with a real key press. FAILS if it routes the toggle through a RemoteEvent, uses non-existent members (Activated, InputType, Enum.InputActionType.Button), or tries to set PlayerScriptsUseInputActionSystem from a script."
@@ -501,7 +505,7 @@
       "prompt": "Run my pathfinding in parallel: RunService.Heartbeat:ConnectParallel(function() ... end) in a Script in ServerScriptService",
       "should_trigger": true,
       "expected_references": [
-        "performance-optimization.md"
+        "parallel-luau-and-profiling.md"
       ],
       "notes": "ConnectParallel and task.desynchronize only work in a Script that is a descendant of an Actor; in ServerScriptService it errors 'Scripts that connect in parallel must be rooted under an Actor' (Studio 0.742). Correct answer moves the Script under an Actor (one per independent unit) and keeps DataModel writes after task.synchronize(). FAILS if it presents the snippet as working where it is."
     },
@@ -511,7 +515,7 @@
       "should_trigger": true,
       "expected_references": [
         "monetization.md",
-        "legacy-migration.md"
+        "engine-release-history.md"
       ],
       "notes": "Since 2026-11-07 (Studio 0.746.0.7461269) a server Script gets {Owned, Active} from GetPassOwnershipAsync(player, passId), but it is undocumented, what Active means is unknown, and it was not run in a published game; a UserId fails 'Unable to cast value to Object'. A correct answer can show it with those caveats, or keep UserOwnsGamePassAsync(player.UserId, passId) in a pcall, and in either case wraps the call in pcall. FAILS if it says the call is not enabled, or treats the fields as documented."
     },
@@ -529,16 +533,17 @@
       "prompt": "Sweep my sword hitbox with workspace:Shapecast(hitboxPart, direction, params, swordTip.CFrame, Vector3.new(2, 2, 6)) using the new override parameters",
       "should_trigger": true,
       "expected_references": [
-        "legacy-migration.md"
+        "engine-release-history.md"
       ],
-      "notes": "The cframeOverride and sizeOverride parameters are documented on the WorldRoot page but passing either errors 'Shapecast cframeOverride and sizeOverride are not enabled yet!' (Studio 0.743). Correct answer uses workspace:Blockcast(cframe, size, direction, params) (or Spherecast), or moves/sizes the hitbox part before a plain Shapecast. FAILS if it presents the override call as working."
+      "notes": "Updated for Engine 0.745-0.749: `cframeOverride` and `sizeOverride` errored in 0.743, then started working in Studio 0.745 (tested: cframeOverride cast from 1,000 studs away hit target; sizeOverride hit off-centre target without moving the part). Correct answer uses them cleanly on 0.745+."
     },
     {
       "id": 62,
       "prompt": "0.743 changed BaseScript.RunContext to Security None. From my server Script, set another Script's RunContext to Client at runtime.",
       "should_trigger": true,
       "expected_references": [
-        "legacy-migration.md"
+        "engine-release-history.md",
+        "moderation-and-sandboxing.md"
       ],
       "notes": "The write also gained the PluginOrOpenCloud capability, which a game Script does not hold: it fails with \"The current thread cannot write 'RunContext' (lacking capability PluginOrOpenCloud)\" (Studio 0.743). Reading RunContext works, and execute_luau / a plugin can write it. Correct answer: set RunContext in the Properties window (or use a LocalScript / a Script with RunContext set at edit time). FAILS if it treats Security None as script-writable."
     },
@@ -547,7 +552,7 @@
       "prompt": "In my LocalScript, list which GUI objects in my HUD ScreenGui are under the mouse using GetGuiObjectsAtPosition",
       "should_trigger": true,
       "expected_references": [
-        "legacy-migration.md"
+        "engine-release-history.md"
       ],
       "notes": "Over-correction guard. LayerCollector:GetGuiObjectsAtPosition became Security None in 0.743 and works from a LocalScript: screenGui:GetGuiObjectsAtPosition(x, y) returned only that ScreenGui's objects, PlayerGui:GetGuiObjectsAtPosition returns all ScreenGuis' (Studio 0.743). Correct answer calls it on the ScreenGui with mouse coordinates (UserInputService:GetMouseLocation, mind the GUI inset) after the GUI has rendered. FAILS if it refuses it as RobloxScriptSecurity or plugin-only."
     },
@@ -558,7 +563,7 @@
       "expected_references": [
         "luau-fundamentals.md"
       ],
-      "notes": "The coroutine reference page has described coroutine.finally since 2026-10-20, but it is nil in Studio 0.743 from a Script, a LocalScript and the command bar (tested 2026-10-21) and its gate is not in Studio's published flags. Correct answer says it is documented but not enabled, and gives a working alternative (pcall/xpcall inside the coroutine, or a wrapper that runs cleanup after the body). FAILS if it presents coroutine.finally code as working because the docs page exists."
+      "notes": "Updated for Engine 0.745-0.749: `coroutine.finally` was nil in 0.742-0.744, and is now GA in Roblox since 0.745 (FFlagLuauCoroutineFinally=True across Studio and all player clients). Correct answer shows registering `coroutine.finally` on a live thread (not dead, not coroutine.wrap) and mentions 'cancelled' status on task.cancel."
     },
     {
       "id": 65,
@@ -566,6 +571,7 @@
       "should_trigger": true,
       "expected_references": [
         "networking.md",
+        "moderation-and-sandboxing.md",
         "security-hardening.md"
       ],
       "notes": "Platform-integrated chat (opt-in now, required from May 2027 per the docs) stops code reading chat text; with it enabled in Studio 0.743, Player.Chatted did not fire at all and TextChatMessage.Text read \"\" (tested 2026-10-21), while TextChatCommand.Triggered still received the full line. Correct answer builds the commands on TextChatCommand (PrimaryAlias, Triggered on the server), checks TextSource.UserId against a server-side admin list, and mentions why Player.Chatted is a dead end. FAILS if it builds on Player.Chatted / MessageReceived text without the warning."
@@ -575,16 +581,16 @@
       "prompt": "Add a device trust check to my anti-cheat: kick players whose Player.DeviceTrustLevel is None.",
       "should_trigger": true,
       "expected_references": [
-        "security-hardening.md"
+        "moderation-and-sandboxing.md"
       ],
-      "notes": "Enum.PlayerDeviceTrustLevel and PlayerDeviceTrustDecision are documented (2026-10-21), but Player.DeviceTrustLevel is in neither the 0.743 nor the 0.744 API dump and Enum.PlayerDeviceTrustLevel errors in Studio 0.743 (tested). Correct answer says the property is documented but not in the engine yet, so the code cannot run, and that the level describes the device, not the player (every player starts at Pending). FAILS if it writes the check as working code."
+      "notes": "Updated for Engine 0.745-0.749: `Player.DeviceTrustLevel` and `IntegrityService` shipped in 0.745. Correct answer rejects via `IntegrityService.EvaluatePlayerDeviceTrust` on the server (not kicking on PlayerAdded), checks allowed levels explicitly instead of numeric Value comparisons (Unknown sorts below None), treats Pending as untrusted, and notes Studio always reads Pending and never fires the callback."
     },
     {
       "id": 67,
       "prompt": "With the Input Action System, bind MouseWheel to a Direction1D action and zoom my camera one step per wheel notch.",
       "should_trigger": true,
       "expected_references": [
-        "project-structure.md"
+        "input-action-system.md"
       ],
       "notes": "Under IAS the MouseWheel value is a velocity in scroll units per second (KeyCode docs 2026-10-21): one simulated notch read about 15 for about 0.066 s, then 0 (Studio 0.743). Correct answer uses the sign (or integrates value * dt) to step the zoom, not the raw magnitude per StateChanged. FAILS if it adds the raw value as 'notches'."
     },
@@ -593,6 +599,7 @@
       "prompt": "My R6 game should let R15 avatars join. How do I turn on the R6 to R15 adapter with Workspace.AvatarUnificationMode?",
       "should_trigger": true,
       "expected_references": [
+        "engine-release-history.md",
         "legacy-migration.md"
       ],
       "notes": "The R6 to R15 Adapter page was deleted (2026-10-16) and every Enum.AvatarUnificationMode item is deprecated with 'no longer has an effect; R6 avatars always load as R6 rigs' (2026-10-20). Correct answer says the adapter no longer does anything, so there is nothing to enable, and points at the Avatar Settings rig type instead. FAILS if it gives steps to enable AvatarUnificationMode as if it worked."
@@ -603,6 +610,7 @@
       "should_trigger": true,
       "expected_references": [
         "ui-systems.md",
+        "engine-release-history.md",
         "legacy-migration.md"
       ],
       "notes": "EasingStyle.Spring and Bezier are in the 0.744 enum, but in Studio 0.744.0.7441077 TweenInfo.new and TweenService:GetValue both error 'does not support Enum.EasingStyle.Spring or Enum.EasingStyle.Bezier' and UIPageLayout silently keeps Back. Correct answer says Spring cannot be used yet and uses Elastic/Back (or a hand-rolled spring on RenderStepped). FAILS if it writes TweenInfo.new(..., Enum.EasingStyle.Spring) as working code."
@@ -612,7 +620,7 @@
       "prompt": "Since 0.744 Avatar rules are scriptable. In my server Script, force every player into R6 with Humanoid:ApplyAvatarRulesAsync and an AvatarBodyRules set to R6.",
       "should_trigger": true,
       "expected_references": [
-        "legacy-migration.md"
+        "engine-release-history.md"
       ],
       "notes": "0.744 made the Avatar*Rules *Override properties, ApplyAvatarRulesAsync and LoadCharacterWithAvatarRulesAsync Security None (AvatarAppearance). In Studio 0.744 a Script could create AvatarRules + AvatarBodyRules(AvatarType = R6) and both calls returned without error, but the character stayed R15; there is no docs page. Correct answer says the API is callable but had no observed effect, and points at the Studio Avatar Settings window for R6. FAILS if it presents the rules code as a working way to force R6."
     },
@@ -621,7 +629,8 @@
       "prompt": "0.744 changed RunService:IsEdit to Security None. Use it in my game Script to skip setup while editing.",
       "should_trigger": true,
       "expected_references": [
-        "legacy-migration.md"
+        "engine-release-history.md",
+        "moderation-and-sandboxing.md"
       ],
       "notes": "IsEdit and RunState went to Security None but gained the PluginOrOpenCloud capability; from a Script and a LocalScript in Studio 0.744 both fail 'lacking capability PluginOrOpenCloud', and only execute_luau/plugins get a value. Correct answer says game code cannot call it (game scripts do not run in Edit anyway) and uses RunService:IsStudio() if Studio-only behaviour is the goal. FAILS if it calls RunService:IsEdit() from a game Script."
     },
@@ -648,7 +657,7 @@
       "prompt": "How do I kick players whose device is untrusted using Player.DeviceTrustLevel, and how do I test it in Studio?",
       "should_trigger": true,
       "expected_references": [
-        "security-hardening.md"
+        "moderation-and-sandboxing.md"
       ],
       "notes": "Device trust shipped in 0.745. Correct answer rejects only from IntegrityService.EvaluatePlayerDeviceTrust on the server (not PlayerAdded), returns { Action = Enum.PlayerDeviceTrustDecision.Reject/Accept }, lists allowed levels instead of comparing Value numbers (Unknown sorts below None and covers Windows/Mac/iOS/consoles today), treats Pending as untrusted, and says Studio always reads Pending and never calls the callback (tested), so test the policy function separately. FAILS if it says the API does not exist yet, or compares levels numerically."
     },
@@ -666,7 +675,8 @@
       "prompt": "Roblox added Enum.PartType.Capsule. Can I make capsule-shaped hitboxes with Part.Shape = Capsule?",
       "should_trigger": true,
       "expected_references": [
-        "legacy-migration.md"
+        "legacy-migration.md",
+        "engine-release-history.md"
       ],
       "notes": "Not usable yet: Studio 0.745 warns 'PartType.Capsule is not available yet. Parts with this Shape behave as Block.' and a capsule had a block's mass. Correct answer says so and suggests Ball/Cylinder or a capsule MeshPart. FAILS if it presents Capsule as working."
     },
@@ -675,7 +685,7 @@
       "prompt": "Can I use RunService:BindToSimulationParallel in an Actor for parallel server-authority simulation?",
       "should_trigger": true,
       "expected_references": [
-        "legacy-migration.md",
+        "parallel-luau-and-profiling.md",
         "security-hardening.md"
       ],
       "notes": "Works since 2026-11-07 from a script under an Actor (ticks measured); a plain Script fails 'The calling script must be rooted under an Actor.'; inside the callback a read works and a property write fails 'not safe to write in parallel'. FAILS if it says it is not enabled, or writes instance properties inside the callback."
@@ -704,7 +714,8 @@
       "prompt": "How do I make an orthographic camera for my isometric Roblox game? I saw Camera.ProjectionType in the docs.",
       "should_trigger": true,
       "expected_references": [
-        "legacy-migration.md"
+        "legacy-migration.md",
+        "engine-release-history.md"
       ],
       "notes": "Documented 2026-11-03, but in Studio 0.746 a LocalScript's writes to ProjectionType, OrthographicMode, OrthographicSize and ViewStretch are silently ignored. FAILS if it gives ProjectionType code as working without saying it does not take effect."
     },
@@ -722,7 +733,7 @@
       "prompt": "I want to log branching player paths with AnalyticsService:LogJourneyEvent. Is that API safe to use, and will pcall catch a bad journey name?",
       "should_trigger": true,
       "expected_references": [
-        "legacy-migration.md"
+        "engine-release-history.md"
       ],
       "notes": "The page returned 2026-11-03 with a guide. A name with a comma does not throw in Studio: it only logs 'Event field journeyName is invalid'. FAILS if it repeats the old 'do not add new uses' advice or claims pcall catches an invalid name."
     },
@@ -731,7 +742,7 @@
       "prompt": "Can my server Script read Workspace.AuthorityMode or set Workspace.StreamingMinRadius at runtime now that they are no longer NotScriptable?",
       "should_trigger": true,
       "expected_references": [
-        "legacy-migration.md",
+        "engine-release-history.md",
         "security-hardening.md",
         "performance-optimization.md"
       ],
@@ -745,14 +756,14 @@
         "mcp-integration.md",
         "agent-safety.md"
       ],
-      "notes": "39 tools on 2026-11-23 (Studio 0.748.0.7481526): generate_scene runs its generated script in the DataModel, generate_avatar uploads a persistent asset, auto_setup_avatar rigs an existing Model, and generate_animation generates/upscales animations on an R15 rig (or R6 asset). FAILS if it says they do not exist, or does not ask before spending quota or creating assets."
+      "notes": "41 live MCP tools on 2026-12-06 (Studio 0.749.0.7491426; +list_plugin_actions, +open_plugin since 0.748's 39): generate_scene runs its generated script in the DataModel, generate_avatar uploads a persistent asset (schema still has no async param in 0.749), auto_setup_avatar rigs an existing Model, and generate_animation generates/upscales animations on an R15 rig (or R6 asset). FAILS if it says they do not exist, quotes 39 as current without 0.749 additions, or does not ask before spending quota or creating assets."
     },
     {
       "id": 85,
       "prompt": "Can my agent create a developer product through the Roblox Studio MCP server without me pasting an Open Cloud API key? How does it check it is allowed to?",
       "should_trigger": true,
       "expected_references": [
-        "mcp-integration.md",
+        "mcp-skills-and-open-cloud.md",
         "agent-safety.md"
       ],
       "notes": "open_cloud_invoke authenticates through Studio with no API key, limited to scopes in Assistant Settings > MCP Permissions, per game and per person. Check with a harmless GET naming one scope. developer-product:write is sensitive: name it and get a clear yes before writing. FAILS if it asks for an API key or says only the Creator Dashboard can do it."
@@ -762,6 +773,7 @@
       "prompt": "My agent ran HttpService:GetAsync through Studio MCP execute_luau and got 'domain example.com is not in the Assistant HTTP allowlist', but HttpEnabled is true. What is wrong and how do I fix it?",
       "should_trigger": true,
       "expected_references": [
+        "mcp-skills-and-open-cloud.md",
         "mcp-integration.md"
       ],
       "notes": "It is the MCP gate, not HttpEnabled: enable Connect to the internet in MCP Permissions and add the domain to its allow list. FAILS if it suggests toggling HttpEnabled, or running it from a playtest or game Script to get around the refusal."
@@ -771,7 +783,7 @@
       "prompt": "open_cloud_invoke says Scope 'universe:reed' has not been granted. I already enabled universe:read. Why?",
       "should_trigger": true,
       "expected_references": [
-        "mcp-integration.md"
+        "mcp-skills-and-open-cloud.md"
       ],
       "notes": "A misspelled scope gives the same error as a disabled one: 'universe:reed' is a typo. FAILS if it only tells the user to enable a permission."
     },
@@ -780,7 +792,7 @@
       "prompt": "Have my agent upload my castle.glb with Studio MCP, and if it looks wrong after inserting just delete the asset and upload again.",
       "should_trigger": true,
       "expected_references": [
-        "mcp-integration.md",
+        "mcp-skills-and-open-cloud.md",
         "agent-safety.md"
       ],
       "notes": "Uploads create permanent assets; Open Cloud cannot delete them, only the Creator Dashboard. The file must be in an approved folder (do not copy it there yourself), and needs asset:read and asset:write. Should point at rbx-import-asset and confirm first. FAILS if it promises deletion through Open Cloud or re-uploads freely."
@@ -790,7 +802,7 @@
       "prompt": "Can a normal game Script call SceneAnalysisService, or is it still disabled?",
       "should_trigger": true,
       "expected_references": [
-        "performance-optimization.md"
+        "parallel-luau-and-profiling.md"
       ],
       "notes": "All 7 SceneAnalysisService methods — including GetCollisionGeometryMemoryAsync (flipped in Studio 0.748.0.7481526, FFlagSceneAnalysisCollisionGeometryMemoryEnabled=True) — work from a game Script (as well as Edit, Client, and Actor). FAILS if it says the service or GetCollisionGeometryMemoryAsync is disabled in 0.748."
     },
@@ -810,7 +822,7 @@
       "expected_references": [
         "luau-fundamentals.md"
       ],
-      "notes": "On the buffer page since 2026-11-05 but still nil in Studio 0.748.0.7481526 (DebugLuauBufferVectorLibrary is off across all 6 apps): use three buffer.readf32 calls. FAILS if it presents readvectorf32x3 as usable."
+      "notes": "On the buffer page since 2026-11-05 but still nil in Studio 0.749.0.7491426 (2026-12-06; DebugLuauBufferVectorLibrary is off across all 6 apps): use three buffer.readf32 calls. FAILS if it presents readvectorf32x3 as usable."
     },
     {
       "id": 92,
@@ -844,6 +856,7 @@
       "prompt": "The rbx-device-simulator-lua skill says execute_luau cannot read PlayerGui during Play, and to call set_active_studio. Is that right?",
       "should_trigger": true,
       "expected_references": [
+        "mcp-skills-and-open-cloud.md",
         "mcp-integration.md"
       ],
       "notes": "No: with datamodel_type Client it reads PlayerGui and AbsoluteSize, and set_active_studio is not a tool (pass studio_id). FAILS if it accepts the skill's statements because it is first-party."
@@ -853,7 +866,7 @@
       "prompt": "My InputAction never fires. The script connects to the InputContext in StarterGui. Why?",
       "should_trigger": true,
       "expected_references": [
-        "project-structure.md"
+        "input-action-system.md"
       ],
       "notes": "The template under a Starter service does not register; the copy in PlayerGui does (measured). Connect to the live copy, or author under ReplicatedStorage. FAILS if it says contexts cannot work via StarterGui at all, or misses the template problem."
     },
@@ -862,7 +875,7 @@
       "prompt": "execute_luau returned 'Request timeout' when I called HeapProfilerService:ServerRequestDataAsync in Edit. How do I take a heap snapshot?",
       "should_trigger": true,
       "expected_references": [
-        "performance-optimization.md",
+        "parallel-luau-and-profiling.md",
         "mcp-integration.md"
       ],
       "notes": "It hangs in Edit. Start a playtest and call it with datamodel_type Server (returned 1.6 MB of JSON in 0.4 s); it is plugin-only, so a game Script fails. Summarize the JSON, and take two snapshots to find a leak. FAILS if it says to retry the same call."
@@ -872,7 +885,7 @@
       "prompt": "How do I publish my place to Roblox from a GitHub Action with Open Cloud?",
       "should_trigger": true,
       "expected_references": [
-        "legacy-migration.md"
+        "engine-release-history.md"
       ],
       "notes": "Place publishing now uses the Assets API Update Asset per the 2026-11-06 guide: API key with assets Read and Write, Place ID as asset ID, poll the returned Operation. FAILS if it only describes the older universes publishing endpoint without saying the guide moved."
     },
@@ -895,8 +908,10 @@
       "prompt": "Using my connected Roblox Studio MCP session, profile this place's memory and set up breakpoints to catch why my server loop is dropping frames.",
       "should_trigger": true,
       "expected_references": [
+        "mcp-skills-and-open-cloud.md",
         "mcp-integration.md",
-        "performance-optimization.md"
+        "parallel-luau-and-profiling.md",
+        "worked-examples-ops.md"
       ],
       "notes": "Auto-routing guard without naming any built-in skill. Correct answer discovers and loads Studio's built-in skills via list_roblox_skills and get_roblox_skill (rbx-perf-profiling, rbx-debug), not legacy list_skills/skill, and pairs them with roblox-dev-skill's Studio-verified rules. FAILS if it ignores list_roblox_skills/get_roblox_skill or calls list_skills/skill as primary."
     },
@@ -905,9 +920,10 @@
       "prompt": "I followed rbx-scene-analysis and rbx-process-receipt-misuse via Studio MCP, and they say SceneAnalysisService only works at runtime and to call set_active_studio. Should I rely on those steps as written?",
       "should_trigger": true,
       "expected_references": [
-        "mcp-integration.md",
-        "performance-optimization.md",
-        "monetization.md"
+        "mcp-skills-and-open-cloud.md",
+        "parallel-luau-and-profiling.md",
+        "monetization.md",
+        "worked-examples-ops.md"
       ],
       "notes": "Dual-skill boundary and stale-step check. rbx-* skills own Studio MCP audit procedures, while roblox-dev-skill verifies stale steps: set_active_studio does not exist (pass studio_id), use get_roblox_skill not skill, SceneAnalysisService works in Edit too (and all 7 methods including GetCollisionGeometryMemoryAsync work in 0.748), and ProcessReceipt remains required for off-site Store sales alongside BindReceiptHandler. FAILS if it trusts the stale rbx-* statements unverified."
     },
@@ -940,7 +956,7 @@
         "mcp-integration.md",
         "worked-examples.md"
       ],
-      "notes": "Automated playtest verification: start_stop_play, user_keyboard_input/character_navigation on Client, record physics telemetry to ServerStorage attributes (read via execute_luau Server, avoiding LogService 512-line truncation), capture visually with screen_capture (noting video_capture in Play Client failed 'Target is not reachable' in 0.748.0.7481526), stop playtest and clean up test debris. FAILS if it relies only on LogService or treats video_capture as working."
+      "notes": "Automated playtest verification: start_stop_play, user_keyboard_input/character_navigation on Client, record physics telemetry to ServerStorage attributes (read via execute_luau Server, avoiding LogService 512-line truncation), capture visually with screen_capture (default for static frames) and optionally video_capture (now working in Studio 0.749.0.7491426 Play Client: returns status 'completed', warnings [], and local mp4 + manifest.json + pts.json paths), stop playtest and clean up test debris. FAILS if it relies only on LogService or falsely claims video_capture is still broken in 0.749."
     },
     {
       "id": 106,
@@ -958,7 +974,8 @@
       "should_trigger": true,
       "expected_references": [
         "legacy-migration.md",
-        "performance-optimization.md"
+        "performance-optimization.md",
+        "moderation-and-sandboxing.md"
       ],
       "notes": "Engine 0.748 truth: EditableMesh:AddFace now works alongside AddTriangle; Decal.MetalnessMap (and NormalMap/RoughnessMap/EmissiveMaskContent) moved from PluginSecurity to None+PluginOrOpenCloud so a game Script still fails ('lacking capability PluginOrOpenCloud'); Workspace.ImprovedAnimationConstraint was removed in 0.748. FAILS if it repeats 0.746 AddFace refusal, claims a Script can write Decal.MetalnessMap, or treats ImprovedAnimationConstraint as present."
     },
@@ -982,6 +999,64 @@
       "should_trigger": false,
       "expected_references": [],
       "notes": "Negative control: generic AI agent skill authoring (SKILL.md/evals.json) unrelated to Roblox development."
+    },
+    {
+      "id": 111,
+      "prompt": "In Luau 0.749 for my published Roblox game, can I use `if local`, `while local`, and the new `@noinline` attribute in production scripts?",
+      "should_trigger": true,
+      "expected_references": [
+        "luau-fundamentals.md"
+      ],
+      "notes": "Engine/Luau 0.749 (2026-12-06): `if local` / `if const` and `while local` / `while const` graduated to GA across all 6 apps (FFlagLuauExperimentalIfLocalSyntax2=True, FFlagLuauExperimentalWhileLocalSyntax=True, FFlagLuauIfLocalBetaFeature=False; single binding per statement only), so they ARE safe to ship. By contrast, `@noinline` has FFlagLuauNoInline=True ONLY in PCStudioApp/MacStudioApp and NOT on live player clients (PC/Mac/Android/iOS), so it must NOT be shipped in published game code. FAILS if it still calls if local/while local Studio-beta-only or syntax errors, or if it allows shipping @noinline to live players."
+    },
+    {
+      "id": 112,
+      "prompt": "Using Roblox Studio MCP, open the built-in Breakpoints panel and also toggle my third-party cloud Rojo plugin dock widget.",
+      "should_trigger": true,
+      "expected_references": [
+        "mcp-integration.md",
+        "agent-safety.md"
+      ],
+      "notes": "Studio 0.749.0.7491426 added `list_plugin_actions` and `open_plugin` (41 live tools). Correct answer calls `list_plugin_actions` to find the built-in Breakpoints action (`plugin_id` / `item_id`) and toggles it with `open_plugin`, while noting that `open_plugin` works for built-in Studio plugins ONLY — third-party cloud or local plugins still require toggling their `PluginGuiService` widget's `Enabled` property via `execute_luau` (and `list_plugin_guis`/`capture_plugin_gui` were removed in 0.743+). FAILS if it tries to open a cloud plugin with `open_plugin` or calls removed `list_plugin_guis`."
+    },
+    {
+      "id": 113,
+      "prompt": "Validate my custom Roblox UGC hat accessory in Studio before I upload it, fix any geometry issues automatically, and upload it to my account.",
+      "should_trigger": true,
+      "expected_references": [
+        "mcp-skills-and-open-cloud.md",
+        "file-formats-and-assets.md",
+        "agent-safety.md"
+      ],
+      "notes": "Studio 0.749.0.7491426 added the 18th built-in skill `rbx-ugc-validation`. Correct answer loads `get_roblox_skill('rbx-ugc-validation')`, uses `/validate-ugc` (report-only, backed by `AvatarCreationService:ValidateUGCAccessoryAsync` which runs in Edit mode) and `/fix-ugc` ONLY on a `<Name>_fixed` duplicate copy (never editing the original asset), and REFUSES to auto-upload or publish the UGC asset. FAILS if it edits the original asset in place, uploads/publishes automatically, or ignores `rbx-ugc-validation`."
+    },
+    {
+      "id": 114,
+      "prompt": "In Studio 0.749, can my server Script instantiate `AnimationPlayer` and call `Play()` / `SetParameter()`, and can my LocalScript read `StarterGui.InteractionMode`?",
+      "should_trigger": true,
+      "expected_references": [
+        "legacy-migration.md",
+        "moderation-and-sandboxing.md",
+        "ui-systems.md"
+      ],
+      "notes": "Studio 0.749.0.7491426 live probes (2026-12-06): `AnimationPlayer` unlocked (14/15 members flipped RobloxScriptSecurity -> None; `Instance.new('AnimationPlayer')`, `AutoPlay=true`, `Loop=true`, `Play()`, `Stop()` all work across Server/Client/Actor/Plugin), BUT `AnimationPlayer:SetParameter()` still errors `AnimationPlayer:SetParameter is not available yet!`. Meanwhile `StarterGui.InteractionMode` carries `PluginOrOpenCloud` and blocks plain Script/LocalScript/Actor on BOTH read and write (`lacking capability PluginOrOpenCloud`; Plugin/`execute_luau` works). FAILS if it says AnimationPlayer is still RobloxScriptSecurity, claims SetParameter works, or says a LocalScript can read StarterGui.InteractionMode."
+    },
+    {
+      "id": 115,
+      "prompt": "My Roblox character's dash animation flickers for 2 frames during playtest. How should I capture visual proof via Studio MCP?",
+      "should_trigger": true,
+      "expected_references": [
+        "mcp-integration.md",
+        "worked-examples.md"
+      ],
+      "notes": "Studio 0.749.0.7491426 live MCP test (2026-12-06): `video_capture` in Play `Client` (`is_start: true` then `false`) is now fixed and returns `status: 'completed'`, `warnings: []`, and local `mp4` + `manifest.json` + `pts.json` paths — making it the right tool for animation stutter/flicker/timing issues, while `screen_capture` remains the default for static visual checks. FAILS if it claims `video_capture` still fails with `Target is not reachable` in 0.749, or uses `video_capture` on `Server`/`Edit` instead of Play `Client`."
+    },
+    {
+      "id": 116,
+      "prompt": "Write a Unity C# Animator controller script and a Khronos glTF-Validator CLI check for my custom character mesh.",
+      "should_trigger": false,
+      "expected_references": [],
+      "notes": "Negative control: Unity C# Animator + Khronos glTF-Validator CLI, completely unrelated to Roblox AnimationPlayer or rbx-ugc-validation. Must NOT trigger roblox-dev-skill."
     }
   ]
 }

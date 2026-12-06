@@ -1,0 +1,1064 @@
+{
+  "claims": [
+    {
+      "id": "false-0741-no-removals",
+      "file": "references/legacy-migration.md",
+      "quote": "No removals, no new deprecations",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "0.741 removed 15 StarterPlayer.GameSettings* properties.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-accoutrement-remove-usage",
+      "file": "references/legacy-migration.md",
+      "quote": "state props/methods removed | Mid-June | Remove usage if any",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Removed members were RobloxSecurity/Hidden or NotScriptable: nothing to migrate.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-adservice-migrate",
+      "file": "references/legacy-migration.md",
+      "quote": "signals removed | Mid-June | Migrate to current ad APIs",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Removed signals were RobloxSecurity/Hidden: nothing to migrate.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-dmps-notbrowsable",
+      "file": "references/legacy-migration.md",
+      "quote": "it was `NotBrowsable` and lived one release",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Dumps 0.733-0.737: present every release, no NotBrowsable tag.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-economy-open-cloud",
+      "file": "references/legacy-migration.md",
+      "quote": "**REMOVED** | April 10 | Migrate to Open Cloud APIs",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Staff post 62889 #118: migrate to in-experience MarketplaceService purchases.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-linking-august",
+      "file": "references/legacy-migration.md",
+      "quote": "Account Linking API (August 2026)",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "DevForum 4677155: timeline under revision since 2026-09-01.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-playerownsasset",
+      "file": "references/legacy-migration.md",
+      "quote": "MarketplaceService:PlayerOwnsAsset(player, assetId)",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Deprecated in the 0.742 API dump (PreferredDescriptorName PlayerOwnsAssetAsync).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-purchase-apis-swapped",
+      "file": "references/legacy-migration.md",
+      "quote": "Legacy GamePass/DevProduct purchase APIs deprecated",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Staff post 62889 #119: management endpoints, superseded by Open Cloud.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-registertest-new",
+      "file": "references/legacy-migration.md",
+      "quote": "`+TestService` test registry (`RegisterTest`, `RegisterSuite`",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "RegisterTest exists since <=0.733.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-runservice-2024",
+      "file": "references/legacy-migration.md",
+      "quote": "Same behavior, clearer name | 2024 |",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "No source for 2024 found; the year was replaced by the verified non-deprecation.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-scoped-october-legacy",
+      "file": "references/legacy-migration.md",
+      "quote": "**Rollout: October 2026**",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "DevForum 4677155: 2026-09-01 staff update delayed the October rollout.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-solver-auto-all",
+      "file": "references/legacy-migration.md",
+      "quote": "Auto-enabled for all experiences.",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "GA post (topic 4084991): default only for nocheck/nonstrict; strict opt-in; Studio flag DFFlagStudioLuauNewSolverOptOutPlacesWithStrictScripts=True.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-solver-example",
+      "file": "references/legacy-migration.md",
+      "quote": "-- Error: Type 'Instance?' could not be converted to 'Part'",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "luau-lsp: the unannotated line does not error; the annotated one errors under both solvers.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-002",
+      "file": "references/legacy-migration.md",
+      "quote": "Identify and migrate deprecated Roblox patterns to modern replacements.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "legacy-migration-008",
+      "file": "references/legacy-migration.md",
+      "quote": "`LocalizationService:GetTranslatorForPlayer()` | `:GetTranslatorForPlayerAsync()` | ⚠️ Mostly | Deprecated in engine **0.740**. The async form **yields** — wrap it or call it off the critical path",
+      "status": "dump",
+      "kind": "negative",
+      "source": "scratchpad verify_legacy_dump.py over local dumps 0.733-0.742 (81 assertions)",
+      "evidence": "GetTranslatorForPlayer gained Deprecated in 0.740 (not in 0.739); GetTranslatorForPlayerAsync has Yields.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-009",
+      "file": "references/legacy-migration.md",
+      "quote": "`CallingService:CreateCall()` | `:CreateCallAsync()` | — | Renamed in 0.739 and now yields — but **both are `RobloxScriptSecurity`**, as is every `CallingService` member since the class appeared in 0.737, so no game script could ever call either and there is nothing to migrate. The Roblox Connect calling APIs were sunset July 15, 2026",
+      "status": "dump",
+      "kind": "number",
+      "source": "scratchpad verify_legacy_dump.py over local dumps 0.733-0.742 (81 assertions)",
+      "evidence": "CallingService first in 0.737; every member in 0.737-0.742 RobloxScriptSecurity; CreateCall in 0.738, CreateCallAsync (Yields) in 0.739.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-010",
+      "file": "references/legacy-migration.md",
+      "quote": "standard replacement (available since 2021).",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 1387845 \"Task Library - Now Available!\" (2021-08-02)",
+      "evidence": "Task library announced 2021-08-02.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-012",
+      "file": "references/legacy-migration.md",
+      "quote": "are deprecated, not removed.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs RobloxGlobals.yaml",
+      "evidence": "wait/spawn/delay carry deprecation messages (\"superseded by task.*, should not be used\"); still present.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-013",
+      "file": "references/legacy-migration.md",
+      "quote": "**Data store migration without a rollback plan** — Never migrate player data",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "legacy-migration-014",
+      "file": "references/legacy-migration.md",
+      "quote": "Test coverage | Automated tests exist | Manual testing only",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "legacy-migration-019",
+      "file": "references/legacy-migration.md",
+      "quote": "Input Action System (IAS) full release | June 11 | `Workspace.PlayerScriptsUseInputActionSystem` — a Studio Properties-window setting; it is `NotScriptable`, so no script (MCP `execute_luau` included) can read or set it. See `references/project-structure.md`",
+      "status": "false",
+      "kind": "regression",
+      "source": "DevForum topic 4678416 (Roblox Staff, 2026-06-11); API dump 0.742",
+      "evidence": "Outdated by 0.743: the property is RobloxScriptSecurity now, no longer NotScriptable (dump 0.743; 'lacking capability RobloxScript' in Studio 0.743).",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "legacy-migration-036",
+      "file": "references/legacy-migration.md",
+      "quote": "`+AnimationPlayer` | `NotCreatable` (`Instance.new` fails *(Studio)*); every member `RobloxScriptSecurity`. Not usable",
+      "status": "false",
+      "kind": "negative",
+      "source": "Studio 0.742 playtest probe Scripts (SkillTestClaimProbe / Probe2 / client), 2026-10-11",
+      "evidence": "Unlocked in Studio 0.749.0.7491426 (2026-12-06): Instance.new(\"AnimationPlayer\") works across Script, LocalScript, Actor, and execute_luau (AutoPlay/Loop/Play/Stop OK; SetParameter still not available).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-043",
+      "file": "references/legacy-migration.md",
+      "quote": "`Enum.GradientType` +`Elliptical` (Value 3) — exists at runtime *(Studio)* | New `UIGradient.Type` option. The official enum page still documents only `Linear` and `Radial`, so how `Offset`/`Rotation` affect it is undocumented — check it visually before relying on it",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.742 playtest probe Scripts (SkillTestClaimProbe / Probe2 / client), 2026-10-11",
+      "evidence": "Outdated 2026-10-15: GradientType.yaml documents Elliptical (and Conical) since creator-docs 2026-10-15.",
+      "checked": "2026-10-17, engine 0.743.0.7431133"
+    },
+    {
+      "id": "legacy-migration-066",
+      "file": "references/legacy-migration.md",
+      "quote": "Legacy game pass / developer product web endpoints | Open Cloud (management), `MarketplaceService` (in-game purchases) | ⚠️ Mostly | See *2026 API Deprecations* below",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 62889 posts #118 and #119 (Roblox Staff)",
+      "evidence": "Purchase endpoint removed -> MarketplaceService in-experience; management endpoints -> Open Cloud.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-071",
+      "file": "references/legacy-migration.md",
+      "quote": "Old Type Solver | New Type Solver (GA 2025-11-20) | Auto for nonstrict / nocheck; **opt-in for strict** | A place with `--!strict` scripts stays on the old solver until **`Workspace.UseNewLuauTypeSolver`** is set in the Properties window (`NotScriptable`); see `luau-fundamentals.md`",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4084991 (Roblox Staff, 2025-11-20); clientsettingscdn PCStudioApp",
+      "evidence": "GA post: default for nocheck/nonstrict, strict opt-in. Studio flags 2026-10-11: DFFlagStudioLuauNewSolverOptOutPlacesWithStrictScripts=True. Dump: Workspace.UseNewLuauTypeSolver NotScriptable.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-077",
+      "file": "references/legacy-migration.md",
+      "quote": "Avatar items | Open Cloud Inventory API for a server-side check. `AvatarEditorService:GetItemDetailsAsync()` returns an `Owned` field, but per the official page it describes the **current user** only — a client-side answer about the local player, so never trust it to grant anything. (Its non-Async form `GetItemDetails()` is deprecated)",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs AvatarEditorService.yaml",
+      "evidence": "GetItemDetailsAsync fields: \"Owned: Whether the item is owned by the current user.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-078",
+      "file": "references/legacy-migration.md",
+      "quote": "`RunService.Stepped` | `RunService.PreSimulation` | Same behavior, clearer name | `Stepped` is not deprecated (official reference); either works",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs RunService.yaml",
+      "evidence": "Stepped and PreSimulation share the summary \"Fires every frame, prior to the physics simulation\"; no deprecation message.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-079",
+      "file": "references/legacy-migration.md",
+      "quote": "**Cross-game gifting** — Offline player lookup by UserId across universes fails",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4677155 (Roblox Staff)",
+      "evidence": "June 10 update: cross-game journeys such as gift sharing will be impacted.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-080",
+      "file": "references/legacy-migration.md",
+      "quote": "`RunService.Heartbeat` | `RunService.PostSimulation` | Same behavior, clearer name | `Heartbeat` is not deprecated (official reference); either works",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs RunService.yaml",
+      "evidence": "Heartbeat and PostSimulation share the summary; no deprecation message.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-081",
+      "file": "references/legacy-migration.md",
+      "quote": "`RunService.RenderStepped` | `RunService.PreRender` | Same behavior, clearer name | `RenderStepped` is not deprecated (official reference); either works",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs RunService.yaml",
+      "evidence": "RenderStepped and PreRender share the summary; no deprecation message.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-082",
+      "file": "references/legacy-migration.md",
+      "quote": "On by default for nonstrict and nocheck scripts since general release (2025-11-20); a place with",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4084991; clientsettingscdn PCStudioApp",
+      "evidence": "As 071.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-084",
+      "file": "references/legacy-migration.md",
+      "quote": "`--!strict` harder, so some previously-passing code may now error:",
+      "status": "studio",
+      "kind": "negative",
+      "source": "luau-lsp 1.69 with LuauSolverV2 true/false",
+      "evidence": "The sealed-table iteration errors only under the new solver (\"Cannot iterate over a table without indexer\").",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-085",
+      "file": "references/legacy-migration.md",
+      "quote": "`economy.roblox.com/v1/purchases/products/{productId}` **REMOVED** (legacy purchase flow) | April 10 | Sell in-experience with `MarketplaceService` purchase prompts (staff post, *Official List of Deprecated Web Endpoints* #118)",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 62889 #118 (Roblox Staff, 2026-03-27)",
+      "evidence": "\"We will be removing ... economy.roblox.com/v1/purchases/products/{productId} on April 10, 2026 ... migrate to the in-experience purchasing APIs (MarketplaceService)\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-086",
+      "file": "references/legacy-migration.md",
+      "quote": "Legacy game pass / developer product **management** web endpoints (`apis.roblox.com/game-passes/v1/...` and the developer-product equivalents) deprecated | April 23 | Use the Open Cloud game pass and developer product APIs (same list, #119)",
+      "status": "false",
+      "kind": "negative",
+      "source": "DevForum topic 62889 #119 (Roblox Staff, 2026-04-10)",
+      "evidence": "Misleading: the Open Cloud API itself lives under /game-passes/v1/universes/...",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "legacy-migration-087",
+      "file": "references/legacy-migration.md",
+      "quote": "`Accoutrement` members removed: `ServerEquipAccoutrement` (0.725), `ServerUnequipAccoutrement` and `BackendAccoutrementState` (0.726; the property is back in 0.729) | Mid-June (0.725–0.726) | Nothing to migrate: they were `RobloxSecurity` + `Hidden` or `NotScriptable`, never usable from game code",
+      "status": "dump",
+      "kind": "negative",
+      "source": "Roblox-Client-Tracker Full-API-Dump.json at 0.723-0.729 (MaximumADHD mirror of the official dump)",
+      "evidence": "ServerEquipAccoutrement gone at 0.725; ServerUnequipAccoutrement and BackendAccoutrementState at 0.726; BackendAccoutrementState back at 0.729. Security RobloxSecurity+Hidden / NotScriptable.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-088",
+      "file": "references/legacy-migration.md",
+      "quote": "`AdService` / `AdGui` internal signals removed (`ServeAdSignal`, `ReportImpressionSignal`, `rewardedVideoAd*`, `AdGui.AdEvent`, …) | Mid-June (0.726) | Nothing to migrate: every one was `RobloxSecurity` + `Hidden`",
+      "status": "dump",
+      "kind": "negative",
+      "source": "Roblox-Client-Tracker Full-API-Dump.json at 0.723-0.729 (MaximumADHD mirror of the official dump)",
+      "evidence": "AdService and AdGui events listed gone at 0.726; each was RobloxSecurity + Hidden.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-090",
+      "file": "references/legacy-migration.md",
+      "quote": "[2026 API Deprecations & Breaking Changes](#2026-api-deprecations--breaking-changes)",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "Table of contents link.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-098",
+      "file": "references/legacy-migration.md",
+      "quote": "**Status (checked 2026-10-11): opt-in early testing; the broad rollout is delayed, with no new",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4677155 (Roblox Staff), read 2026-10-11",
+      "evidence": "Original post 2026-06-10 with October roadmap; staff update 2026-09-01: later than said, timeline in October; no staff post after it as of 2026-10-11.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-099",
+      "file": "references/legacy-migration.md",
+      "quote": "date.** Roblox announced Scoped User IDs on 2026-06-10 with a roadmap ending in a rollout to all",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4677155",
+      "evidence": "As 098.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-100",
+      "file": "references/legacy-migration.md",
+      "quote": "games in October 2026. A staff update on 2026-09-01 says the change \"is coming later than we said",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4677155",
+      "evidence": "As 098.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-101",
+      "file": "references/legacy-migration.md",
+      "quote": "posted by 2026-10-11 (DevForum topic 4677155). Players would receive a user ID per experience",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4677155",
+      "evidence": "As 098.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-102",
+      "file": "references/legacy-migration.md",
+      "quote": "instead of the global UserId, but only for players whose first visit to a game comes after the",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4677155; creator-docs players/users.md",
+      "evidence": "Only for new users of a game; returning users keep the global ID.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-103",
+      "file": "references/legacy-migration.md",
+      "quote": "Scoped and global IDs do not collide: \"A domain-scoped user ID does not collide with any existing",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs players/users.md",
+      "evidence": "\"A domain-scoped user ID does not collide with any existing global user ID.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-104",
+      "file": "references/legacy-migration.md",
+      "quote": "global user ID\" (official *Users and domain-scoped user IDs* page, checked 2026-10-11)",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs players/users.md",
+      "evidence": "As 103.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-105",
+      "file": "references/legacy-migration.md",
+      "quote": "**User Account Linking API** | Promised before the broad rollout (the June roadmap said August 2026; timeline under revision since 2026-09-01) | Consent-based cross-game identity linking",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4677155",
+      "evidence": "June roadmap: User Account Linking API August 2026; Sept 1 update: timeline revised.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-106",
+      "file": "references/legacy-migration.md",
+      "quote": "*Users* page recommends it), but **do not re-key existing saves**: in a Studio 0.742 playtest",
+      "status": "studio",
+      "kind": "number",
+      "source": "execute_luau Server during a playtest, 2026-10-11",
+      "evidence": "player.UserId 8935399566, player.User.Id 1237928291809, DomainType EXPERIENCE, DomainId = GameId 8943230999.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-107",
+      "file": "references/legacy-migration.md",
+      "quote": "(2026-10-11) the same returning player had `player.UserId` 8935399566 and `player.User.Id`",
+      "status": "studio",
+      "kind": "number",
+      "source": "execute_luau Server during a playtest, 2026-10-11",
+      "evidence": "As 106.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-108",
+      "file": "references/legacy-migration.md",
+      "quote": "Data saved under `Player_{UserId}` is not found under `User.Id`. Keep the key",
+      "status": "studio",
+      "kind": "negative",
+      "source": "execute_luau Server during a playtest, 2026-10-11",
+      "evidence": "As 106: the two numbers differ, so keys built from them differ.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-109",
+      "file": "references/legacy-migration.md",
+      "quote": "Properties window (`NotScriptable`; details in `luau-fundamentals.md`). Once on, it infers more and checks",
+      "status": "dump",
+      "kind": "negative",
+      "source": "API dump 0.742",
+      "evidence": "Workspace.UseNewLuauTypeSolver: RolloutState, tags NotScriptable.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-110",
+      "file": "references/legacy-migration.md",
+      "quote": "[Detection Commands (Updated 2026)](#detection-commands-updated-2026)",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "Table of contents link.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-122",
+      "file": "references/legacy-migration.md",
+      "quote": "For older per-release API dump diffs (**0.737 through 0.746**), see [`engine-release-history.md`](engine-release-history.md).",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "Pointer to engine-release-history.md for 0.737-0.746 history.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-123",
+      "file": "references/legacy-migration.md",
+      "quote": "`Player:LoadCharacterBlocking()` | `Player:LoadCharacterAsync()` | — | Newly **Deprecated** in engine **0.749** (`LocalUserSecurity` — not callable by game code; use `Player:LoadCharacterAsync()` on the server)",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Player:LoadCharacterBlocking() tagged Deprecated in 0.749 dump with LocalUserSecurity (preferred: Player:LoadCharacterAsync).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-124",
+      "file": "references/legacy-migration.md",
+      "quote": "`SocialService` Call Invite / Phone Book APIs (`PromptPhoneBook`, `CanSendCallInviteAsync`, `CallInviteStateChanged`, `PhoneBookPromptClosed`, `OnCallInviteInvoked`) | Remove usage | ❌ No | Newly **Deprecated** in engine **0.749** following the July 15, 2026 Roblox Connect sunset",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "5 SocialService Call Invite / Phone Book members newly tagged Deprecated in 0.749 dump.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-127",
+      "file": "references/legacy-migration.md",
+      "quote": "Input Action System (IAS) full release | June 11 | `Workspace.PlayerScriptsUseInputActionSystem` — a Studio Properties-window setting. No script (MCP `execute_luau` included) can read or set it: it was `NotScriptable` until 0.742, and since 0.743 it is `RobloxScriptSecurity` (\"lacking capability RobloxScript\", Studio 0.743). See `references/input-action-system.md`",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.741-0.749 + API dumps",
+      "evidence": "Workspace.PlayerScriptsUseInputActionSystem was NotScriptable through 0.742 and RobloxScriptSecurity since 0.743.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-128",
+      "file": "references/legacy-migration.md",
+      "quote": "Roblox Connect calling APIs **SUNSET** | **July 15** | Remove usage before deadline (`SocialService` Call Invite / Phone Book APIs tagged `Deprecated` in 0.749)",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump + creator-docs",
+      "evidence": "Roblox Connect calling APIs sunset July 15, 2026; 5 SocialService members tagged Deprecated in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-130",
+      "file": "references/legacy-migration.md",
+      "quote": "Derived by diffing the **0.748.0.7481526 and 0.749.0.7491426 Full API Dumps locally** (`8,915,032` B dump). **968 classes (+8), 667 enums (+3), 273 class files named `*Service` (354 tagged `Service`), 48 deprecated classes (585 deprecated members).** Luau **0.749** (`2026-12-04`) — notably **`if local` / `if const` and `while local` graduated to GA across all 6 apps**, see `luau-fundamentals.md`. Every row marked *(Studio)* was run in Studio `0.749.0.7491426` across `Script` (Server), `LocalScript` (Client), `Actor` (Parallel), and MCP `execute_luau` (Plugin), and all probe scripts were removed afterwards.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump + Studio probes (2026-12-06)",
+      "evidence": "Dump 8,915,032 B: 968 classes (+8), 667 enums (+3), 273 *Service files (354 Service-tagged), 48 deprecated classes (585 deprecated members); Luau 0.749 if local/while local GA; all developer-visible rows probed across Plugin/Server/Client/Actor.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-141",
+      "file": "references/legacy-migration.md",
+      "quote": "**Unlocked & usable in Studio 0.749 (tested across Plugin, Server, Client, and Actor):**",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "Section header for items tested across Plugin, Server, Client, and Actor in Studio 0.749.0.7491426.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-142",
+      "file": "references/legacy-migration.md",
+      "quote": "`AnalyticsService:LogJourneyEvent` **removed from the docs** (2026-10-21) | Still in the 0.743 and 0.744 dumps (`Security: None`), and a Script can still index it *(Studio)*. With no page describing it, do not add new uses",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: Dump: LogJourneyEvent Security None, Basic capability; server Script indexing it returned a function",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "legacy-migration-144",
+      "file": "references/legacy-migration.md",
+      "quote": "Change | Result *(Studio 0.749.0.7491426)*",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "Table header.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-148",
+      "file": "references/legacy-migration.md",
+      "quote": "**`AnimationPlayer`** (14/15 members flipped `RobloxScriptSecurity` → `None`; defaults flipped `AutoPlay = true`, `Loop = true`) | **`Instance.new(\"AnimationPlayer\")` works** across Plugin, Server, Client, and Actor; `Play()` and `Stop()` work. **Caveat:** `AnimationPlayer:SetParameter()` still errors `AnimationPlayer:SetParameter is not available yet!` *(Studio, 2026-12-06)*",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "AnimationPlayer 14/15 members flipped to None; Instance.new, AutoPlay=true, Loop=true, Play/Stop succeeded across all 4 contexts; SetParameter errored \"AnimationPlayer:SetParameter is not available yet!\".",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-151",
+      "file": "references/legacy-migration.md",
+      "quote": "**`ParticleEmitter`** (+19 properties, `Security: None`, NOT `NotBrowsable`: `AlphaErosion`, `DetailEnabled` / `DetailContent` / `DetailSize` / `DetailSquash` / `DetailRotation` / `DetailRotSpeed` / `DetailScrollSpeedX` / `DetailScrollSpeedY` / `DetailWarpStrength`, `WarpEnabled` / `WarpContent` / `WarpSize` / `WarpSquash` / `WarpRotation` / `WarpRotSpeed` / `WarpScrollSpeedX` / `WarpScrollSpeedY` / `BaseWarpStrength`) & **`ParticleEmitter2D`** (same 19, `NotBrowsable`) | **Usable.** Tested writable on `ParticleEmitter` in Studio `0.749`; `ParticleEmitter2D` remains `NotBrowsable` (UI Particles beta). See `ui-systems.md`",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 probes + dump (2026-12-06)",
+      "evidence": "ParticleEmitter gained 19 writable Detail/Warp/AlphaErosion properties (Security None, not NotBrowsable); ParticleEmitter2D gained same 19 (remains NotBrowsable).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-152",
+      "file": "references/legacy-migration.md",
+      "quote": "**`HapticEffect:GetWaveformKeys()`** | **Works** when `HapticEffect.Type = Enum.HapticEffectType.Custom` — returns a table across all four contexts *(Studio)* (previously only tested on default type, which threw `HapticEffect.Type is not Custom`)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "HapticEffect:GetWaveformKeys() returned a table across Plugin/Server/Client/Actor when Type == Enum.HapticEffectType.Custom.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-153",
+      "file": "references/legacy-migration.md",
+      "quote": "**`Enum.InputActionType.CFrame`** & 9 new IMU/spatial **`Enum.KeyCode`** items (`RotationRate`, `PitchRate`, `YawRate`, `RollRate`, `LinearAcceleration`, `Gravity`, `PitchTilt`, `RollTilt`, `SpatialOrientation`) | **In engine** across all four contexts *(Studio)*. See `input-action-system.md`. **Caveat:** `InputBinding:Recalibrate()` exists in the dump but still errors `is not enabled` *(Studio)*",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "Enum.InputActionType.CFrame and 9 IMU KeyCodes exist across all 4 contexts; InputBinding:Recalibrate() errored \"is not enabled\".",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-158",
+      "file": "references/legacy-migration.md",
+      "quote": "**`AvatarCreationService:ValidateUGCAccessoryAsync` / `ValidateUGCBodyPartAsync` / `ValidateUGCFullBodyAsync`** | Parameters gained defaults; `ValidateUGCAccessoryAsync` runs in Edit mode (`3.76 s` measured on a dummy hat) *(Studio)*",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.749.0.7491426 Edit probe + dump (2026-12-06)",
+      "evidence": "ValidateUGC*Async params gained defaults; ValidateUGCAccessoryAsync ran in Edit mode (3.76 s measured on a dummy hat).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-159",
+      "file": "references/legacy-migration.md",
+      "quote": "`AnimationPlayer`: `NotCreatable` removed, `Hidden` dropped from `AnimationContent` / `Enabled` | **Still not usable:** every member is `RobloxScriptSecurity`, and `Instance.new(\"AnimationPlayer\")` now fails `lacking capability RobloxScript` from a Script and from `execute_luau` *(Studio)*",
+      "status": "false",
+      "kind": "negative",
+      "source": "Studio 0.744.0.7441077, test place 118652544255235, 2026-10-22 (probe Script/LocalScript removed afterwards; execute_luau Edit); dump 0.744",
+      "evidence": "Unlocked in Studio 0.749.0.7491426 (2026-12-06): AnimationPlayer is creatable and AutoPlay/Loop/Play/Stop work across Plugin/Server/Client/Actor (SetParameter still not available).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-164",
+      "file": "references/legacy-migration.md",
+      "quote": "**Breaking enum rework, newly deprecated, & structural changes in 0.749:**",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "Subsection heading.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-173",
+      "file": "references/legacy-migration.md",
+      "quote": "**`Enum.ModerationResultLabel` breaking rework** | 9 verbose labels removed, replaced by `HighSeverity`, `Bullying`, `Discrimination`, `Violence`, `RomanticOrSexual` (alongside `Profanity`, `Other`). Update any code matching old label names",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Enum.ModerationResultLabel removed 9 verbose labels and now has 7 items: HighSeverity, Bullying, Discrimination, Violence, RomanticOrSexual, Profanity, Other.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-176",
+      "file": "references/legacy-migration.md",
+      "quote": "`TeleportOptions.ReservedServerId` / `VipServerId` (in the dump since 0.740); the docs deprecate `TeleportService:ReserveServerAsync` and `TeleportOptions.ReservedServerAccessCode` / `ShouldReserveServer` (2026-10-27) | **The replacement refuses in Studio.** `TeleportAsync` with `ReservedServerId` fails `ReservedServerId and VipServerId require the Access Code V2 feature, which is not enabled on this server.` *(Studio)*. A live server was not tested. The dump does **not** tag `ReserveServerAsync` as deprecated, and the docs say it keeps working. See `networking.md` → *Teleporting to reserved and VIP servers*",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: TeleportAsync with ReservedServerId (alone or with another field) failed 'ReservedServerId and VipServerId require the Access Code V2 feature, which is not enabled on this server.'",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "legacy-migration-177",
+      "file": "references/legacy-migration.md",
+      "quote": "`+RunService:BindToSimulationParallel()` / `BindToAnimationParallel()` (`Basic`) | **Not enabled:** from an `Actor`-parented Script and from a plain Script both fail `RunService:BindToSimulationParallel() is not enabled`. The serial `BindToSimulation` returned a connection from the same Actor *(Studio)*. The `RunService` page documents both",
+      "status": "false",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards)",
+      "evidence": "Outdated 2026-11-07: both bind from a Script under an Actor.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "legacy-migration-179",
+      "file": "references/legacy-migration.md",
+      "quote": "**Newly `Deprecated` (+6):** `SocialService:PromptPhoneBook()`, `SocialService:CanSendCallInviteAsync()`, `SocialService.CallInviteStateChanged`, `SocialService.PhoneBookPromptClosed`, `SocialService.OnCallInviteInvoked`, and **`Player:LoadCharacterBlocking()`** (`LocalUserSecurity`, not callable by game code) | Remove deprecated `SocialService` Call Invite / Phone Book APIs; `Player:LoadCharacterBlocking()` is `LocalUserSecurity` (preferred descriptor: `Player:LoadCharacterAsync()`)",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "6 newly deprecated members in 0.749: 5 SocialService Call Invite/Phone Book APIs and Player:LoadCharacterBlocking() (LocalUserSecurity).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-181",
+      "file": "references/legacy-migration.md",
+      "quote": "**Removed:** `Workspace.ReplicateInstanceDestroySetting` (`NotScriptable`) | Nothing to migrate (was `NotScriptable`)",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.748->0.749.0.7491426 dump diff (2026-12-06)",
+      "evidence": "Workspace.ReplicateInstanceDestroySetting (NotScriptable) removed in 0.749.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-182",
+      "file": "references/legacy-migration.md",
+      "quote": "`+GeometryService:BakeToMeshAsync(input, options?)` → `MeshPart`, `+AssetService:GetLatestVersionUriAsync(asset)` → `Content`, `+SceneAnalysisService:GetCollisionGeometryMemoryAsync()` | **Not available:** `BakeToMeshAsync: This API is not available yet`, `GetLatestVersionUriAsync is not available yet`, `SceneAnalysisService is not enabled` *(Studio)*. No docs page for any of them",
+      "status": "false",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards)",
+      "evidence": "Overbroad and outdated: GetLatestVersionUriAsync works since 2026-11-07, and only one SceneAnalysisService method refuses.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "legacy-migration-183",
+      "file": "references/legacy-migration.md",
+      "quote": "**Still gated / not enabled in Studio 0.749 *(Studio, tested 2026-12-06)*:**",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "Subsection header for gated/not-enabled items tested 2026-12-06.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-185",
+      "file": "references/legacy-migration.md",
+      "quote": "**`AnimationClipProvider` animated-image methods** (`GetAnimatedImageClipsAsync`, `GetAnimatedImageClipsChangedSignal`, etc.): dump flipped `RobloxScriptSecurity` → `None`, **but runtime still errors `AnimatedImage is not enabled` in all 4 contexts** *(Studio)*!",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes + dump (2026-12-06)",
+      "evidence": "AnimationClipProvider animated-image methods flipped to None in dump but errored \"AnimatedImage is not enabled\" in all 4 contexts.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-192",
+      "file": "references/legacy-migration.md",
+      "quote": "**Teleport to private servers** (`projects/teleport-private-servers.md`, new); `TeleportService:ReserveServerAsync`, `TeleportToPrivateServer`, `TeleportOptions.ReservedServerAccessCode` / `ShouldReserveServer` described as deprecated; `DataModel.PrivateServerId` now says \"VIP server or reserved server\" | See `networking.md` → *Teleporting to reserved and VIP servers*. The replacement fields refuse in Studio (0.745 row)",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: TeleportAsync with ReservedServerId (alone or with another field) failed 'ReservedServerId and VipServerId require the Access Code V2 feature, which is not enabled on this server.'",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "legacy-migration-193",
+      "file": "references/legacy-migration.md",
+      "quote": "**`StarterGui.InteractionMode`** (`Enum.UIInteractionMode`): dump lists Read `['UI', 'PluginOrOpenCloud']`, Write `['PluginOrOpenCloud']`, yet plain game `Script`, `LocalScript`, and `Actor` threads fail on **both read and write** with `lacking capability PluginOrOpenCloud` (Plugin / `execute_luau` works) *(Studio)*. See `ui-systems.md`.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes + dump (2026-12-06)",
+      "evidence": "StarterGui.InteractionMode failed on both read and write with \"lacking capability PluginOrOpenCloud\" in Script, LocalScript, and Actor; Plugin/execute_luau worked.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-194",
+      "file": "references/legacy-migration.md",
+      "quote": "**`StarterPlayer:GetLoadCharacterLayeredClothing()` / `SetLoadCharacterLayeredClothing()`** and **`AssetService:GetComposedDecalLayers()`**: fail with `lacking capability PluginOrOpenCloud` in game scripts and `is not yet enabled` even in Plugin *(Studio)*.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "StarterPlayer:Get/SetLoadCharacterLayeredClothing and AssetService:GetComposedDecalLayers failed PluginOrOpenCloud in game scripts and \"is not yet enabled\" even in Plugin.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-196",
+      "file": "references/legacy-migration.md",
+      "quote": "**`NavigationService`** (`GetService` returns `nil`), **`NavigationGenerator`** / **`NavigationLink`** / **`NavigationModifier`** (0-member stubs; `Instance.new` fails `lacking capability InternalTest`) *(Studio)*.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes + dump (2026-12-06)",
+      "evidence": "GetService(\"NavigationService\") returned nil; NavigationGenerator/NavigationLink/NavigationModifier are 0-member stubs failing InternalTest on Instance.new.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-199",
+      "file": "references/legacy-migration.md",
+      "quote": "**Still off / unchanged from 0.748 *(Studio)*:** `buffer.readvectorf32x2/x3` and `integer` (`nil`), `GeometryService:BakeToMeshAsync()` / `SplitApartAsync()` / `NegateAsync()` / `SeparateAsync()`, `MeshPart:GetSurfaceSlotsAsync()`, `ModerationService:BindViolationProcessor()`, `GetService(\"SerializationService\")` (returns `nil`), `TweenInfo.new` with `EasingStyle.Spring` / `Bezier`, `Camera.ProjectionType = Enum.ProjectionType.Orthographic`, `Enum.PartType.Capsule` (mass `56.0` = block), `MarketplaceService:CanUsersTransferRobuxAsync()`, `Player.DeviceTrustLevel` (`Pending`), `Decal` map writes / `Lighting.LightAttenuationMode` (`PluginOrOpenCloud`).",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "All listed 0.748-unchanged features re-probed in Studio 0.749.0.7491426 on 2026-12-06 and confirmed still off/unchanged.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-203",
+      "file": "references/legacy-migration.md",
+      "quote": "`+TeleportOptions.ReservedServerId`, `+TeleportOptions.VipServerId`; `Enum.TeleportMethod` +`TeleportSwitchServer` | New public teleport targeting fields. **Update (0.745):** the docs now prefer them to `ReserveServerAsync`, but `TeleportAsync` with either one fails in Studio 0.745 (\"require the Access Code V2 feature\"); see the 0.745 row. The matching `TeleportService:TeleportSwitchServer()` is **`RobloxScriptSecurity`** — you cannot call it, so do not build on it",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: TeleportAsync with ReservedServerId (alone or with another field) failed 'ReservedServerId and VipServerId require the Access Code V2 feature, which is not enabled on this server.'",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "legacy-migration-204",
+      "file": "references/legacy-migration.md",
+      "quote": "**Re-checked 2026-10-29:** still no staff post after 2026-09-01. The official page was rewritten",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) players/users.md (46be165, 2026-10-23); DevForum topic 4677155 posts.json (staff posts: last 2026-09-01; #361)",
+      "evidence": "UserId 8935399566, User.Id 1237928291809, User.fromId(UserId).Id 8935399566; page says Player.User.Id equals Player.UserId",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "legacy-migration-205",
+      "file": "references/legacy-migration.md",
+      "quote": "on 2026-10-23 as *Users and scoped user IDs*: each user has one **effective user ID** per game,",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) players/users.md (46be165, 2026-10-23); DevForum topic 4677155 posts.json (staff posts: last 2026-09-01; #361)",
+      "evidence": "UserId 8935399566, User.Id 1237928291809, User.fromId(UserId).Id 8935399566; page says Player.User.Id equals Player.UserId",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "legacy-migration-206",
+      "file": "references/legacy-migration.md",
+      "quote": "0.745 does not match that last point** for the account tested here (see step 3 below). In-game",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) players/users.md (46be165, 2026-10-23); DevForum topic 4677155 posts.json (staff posts: last 2026-09-01; #361)",
+      "evidence": "UserId 8935399566, User.Id 1237928291809, User.fromId(UserId).Id 8935399566; page says Player.User.Id equals Player.UserId",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "legacy-migration-207",
+      "file": "references/legacy-migration.md",
+      "quote": "scheme your saves use, or migrate them explicitly. Re-run in Studio 0.745 (2026-10-29): the",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.745.0.7451137, test place 118652544255235, 2026-10-29: probe server Script, LocalScript, Actor Script and execute_luau (removed afterwards); Roblox/creator-docs 65621e8..c8f5276 (2026-10-22..29) players/users.md (46be165, 2026-10-23); DevForum topic 4677155 posts.json (staff posts: last 2026-09-01; #361)",
+      "evidence": "UserId 8935399566, User.Id 1237928291809, User.fromId(UserId).Id 8935399566; page says Player.User.Id equals Player.UserId",
+      "checked": "2026-10-29, engine 0.745.0.7451137"
+    },
+    {
+      "id": "legacy-migration-226",
+      "file": "references/legacy-migration.md",
+      "quote": "`Enum.DomainType`: `EXPERIENCE`, `OAUTH` removed → **`Experience` (1), `Group` (2), `OAuth` (3)** (plus `Global` in 0.749); `Enum.ImageCombineType` +7 blend modes (`Darken`, `Lighten`, `Screen`, `Overlay`, `SoftLight`, `HardLight`, `Difference`) | Update any `Enum.DomainType.EXPERIENCE` / `OAUTH` code to PascalCase (`Experience` / `OAuth`)",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.748 & 0.749.0.7491426 API dumps (2026-12-06)",
+      "evidence": "Enum.DomainType renamed EXPERIENCE/OAUTH -> Experience/OAuth in 0.748 and gained Global in 0.749; ImageCombineType gained 7 blend modes in 0.748.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-232",
+      "file": "references/legacy-migration.md",
+      "quote": "`BindToSimulationParallel` / `BindToAnimationParallel` (also from an Actor; serial `BindToSimulation`",
+      "status": "false",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated 2026-11-07: works from an Actor.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "legacy-migration-233",
+      "file": "references/legacy-migration.md",
+      "quote": "works), `BakeToMeshAsync`, `GetLatestVersionUriAsync`, `SceneAnalysisService`, `EditableMesh:AddFace`",
+      "status": "false",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Overbroad: named the whole SceneAnalysisService as refused; only GetCollisionGeometryMemoryAsync does. GetLatestVersionUriAsync now works.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "legacy-migration-235",
+      "file": "references/legacy-migration.md",
+      "quote": "`GetPassOwnershipAsync`, `CanUsersTransferRobuxAsync`, `AnimationPlayer` and `PhysicsActivitySensor`",
+      "status": "false",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated 2026-11-07: GetPassOwnershipAsync answers.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "legacy-migration-247",
+      "file": "references/legacy-migration.md",
+      "quote": "`HapticEffect:GetWaveformKeys()` (`DFFlagHapticEffectGetWaveformKeys = True`) | No longer says \"not enabled\" — requires `HapticEffect.Type == Enum.HapticEffectType.Custom` (returns a table in 0.749 when `Custom`; throws `HapticEffect.Type is not Custom` otherwise)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.748 & 0.749.0.7491426 probes (2026-12-06)",
+      "evidence": "HapticEffect:GetWaveformKeys() returns a table when Type == Custom in 0.749 and throws \"HapticEffect.Type is not Custom\" otherwise.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-249",
+      "file": "references/legacy-migration.md",
+      "quote": "**Still NOT enabled / refused / unchanged in Studio 0.748 *(Studio)*:** `buffer.readvectorf32x2/x3` and `writevectorf32x2/x3` (`nil`, `DebugLuauBufferVectorLibrary` off), `integer` global (`nil`, clipped from Luau 0.747), `GeometryService:BakeToMeshAsync()` (`This API is not available yet`), `GeometryService:SplitApartAsync()` (`This API is not yet released!`), `GeometryService:NegateAsync()` / `SeparateAsync()` (added in dump with `CSG` + `PluginOrOpenCloud`, fail `the function is not enabled yet.` in `execute_luau` and `lacking capability PluginOrOpenCloud` in game Scripts), `SerializationService:SerializeValue` (`not yet enabled`), `MeshPart:GetSurfaceSlotsAsync` (`not yet enabled`), `ModerationService:BindViolationProcessor` (`Safety callback API is not enabled`), `TweenInfo.new` / `TweenService:GetValue` / `UIPageLayout` with `EasingStyle.Spring` or `Bezier` (error / stay `Back`), `Camera.ProjectionType = Enum.ProjectionType.Orthographic` / `OrthographicSize` (silently ignored), `PartType.Capsule` (accepts enum, behaves as Block with mass `56` on `4×10×2`), `Player.DeviceTrustLevel` (`Pending` in Studio; callback assignable on Server/Actor only), `MarketplaceService:CanUsersTransferRobuxAsync` (`not enabled`), `GetPassOwnershipAsync` (`{ Owned, Active }`), `RunService:BindToSimulationParallel` / `BindToAnimationParallel` (Actor-only), and existing `PluginOrOpenCloud` / `RobloxScriptSecurity` / `InternalTest` gates (`AnimationPlayer` was later unlocked in 0.749, while `Stats:GetMemoryUsageMbFiltered` and `SoundService:GetInputDevice` remain gated).",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.748 (2026-11-23) & 0.749.0.7491426 (2026-12-06)",
+      "evidence": "Historical 0.748 summary updated with 0.749 note that AnimationPlayer was unlocked in 0.749 while Stats/SoundService remain gated.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-255",
+      "file": "references/legacy-migration.md",
+      "quote": "**Older engine releases (`0.737–0.746`):** Per-release API dump diffs and Studio verification tables for engines `0.737` through `0.746` have been archived in [`engine-release-history.md`](engine-release-history.md).",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "Pointer to engine-release-history.md.",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-264",
+      "file": "references/legacy-migration.md",
+      "quote": "Legacy game pass / developer product **management** web endpoints deprecated | April 23 | Use the Open Cloud game pass and developer product APIs (same list, #119). Read the path, not the prefix: the Open Cloud API itself lives at `/game-passes/v1/universes/{universeId}/game-passes` and `/developer-products/v2/universes/{universeId}/developer-products` (`openapi.json`, marked BETA; their `GET …/creator` answered `200` through `open_cloud_invoke`, 2026-11-07)",
+      "status": "source",
+      "kind": "negative",
+      "source": "openapi.json from Roblox/creator-docs (2026-11-07), staff post 62889 #119",
+      "evidence": "openapi lists GET /game-passes/v1/universes/{universeId}/game-passes/creator and /developer-products/v2/... as BETA; both returned 200 through open_cloud_invoke with their read scope. The staff post names no paths this file can quote.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "legacy-migration-284",
+      "file": "references/legacy-migration.md",
+      "quote": "Derived by diffing the **0.746.0.7461269 and 0.748.0.7481526 Full API Dumps locally** (`0.747.0.7471481` deployed 2026-11-09; `0.748.0.7481526` live across `MacStudio`, `WindowsStudio64`, `MacPlayer`, `WindowsPlayer` since 2026-11-16). **960 classes (+12, −2), 664 enums (+10, −2), 270 class files named `*Service` (351 tagged `Service`), 48 deprecated classes (579 members).** 186 diff events (136 developer-visible). Luau **0.748** (2026-11-20), see `luau-fundamentals.md`. Every row marked *(Studio)* was run in Studio `0.748.0.7481526` across `Script` (Server), `LocalScript` (Client), `Actor` (Parallel), and MCP `execute_luau` (Plugin), and all probe scripts were removed afterwards.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "0.746->0.748 dump diff + Studio 0.748.0.7481526",
+      "evidence": "clientsettings live 0.748.0.7481526; diff-api-dumps.py: 186 events (136 dev-visible); 960 classes, 664 enums, 270 *Service, 351 Service, 48 dep classes, 579 dep members; probe_claims.luau run across Plugin/Server/Client/Actor.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "legacy-migration-285",
+      "file": "references/legacy-migration.md",
+      "quote": "**Now usable in Studio 0.748 (flipped from 0.746, or new and working):**",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.748.0.7481526",
+      "evidence": "Summary header for 0.748 probe table.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "legacy-migration-286",
+      "file": "references/legacy-migration.md",
+      "quote": "Change | Result *(Studio 0.748.0.7481526)*",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.748.0.7481526",
+      "evidence": "Table header for 0.748 probe table.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "legacy-migration-287",
+      "file": "references/legacy-migration.md",
+      "quote": "`TestService:ListTests()` | **Returns a `table`** during Play mode (Server, Client, Actor); in Edit mode throws that it runs in Play/Run/Team Test only. `TestService:RegisterTest` requires a `TestSuite` / function signature rather than a bare string",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.748.0.7481526",
+      "evidence": "probe_claims.luau: ListTests() returned table in Server/Client/Actor; Edit returned Play/Run/Team Test only; RegisterTest('s','c',fn) errored Unable to cast string to Function.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "legacy-migration-288",
+      "file": "references/legacy-migration.md",
+      "quote": "`PhysicsActivitySensor.Active`, `Position`, `Size`: Capabilities `InternalTest` → **`Basic`** (`Position`/`Size` serialization `True` → `False`) | **`Instance.new(\"PhysicsActivitySensor\")` works** across all four contexts (`Active` read-only `true`, `Position`/`Size` readable)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "0.748 dump + Studio 0.748.0.7481526",
+      "evidence": "Dump: PhysicsActivitySensor Capabilities InternalTest->Basic; Studio 0.748: Instance.new OK across all 4 contexts (Active=true, Position/Size readable).",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "legacy-migration-289",
+      "file": "references/legacy-migration.md",
+      "quote": "`+DataModel.ServerRegion` (`string`, `ReadOnly`, `NotReplicated`), `+TeleportOptions.ForcePublicServer` (`bool`, cap `Teleport`), `+ColorCorrectionEffect.ColorLutContent` / `ColorLutIntensity`, `+SocialService:PromptRateExperienceAsync()`, `+Folder`/`Model.ExplorerIconContent`, `+VideoFrame.SubtitlesChanged`, `+ParticleEmitter2D.LightInfluence`, `+AudioStreamReader` / `AudioStreamWriter`, `+ModelInfoService`, `+FilePickerService` / `PickedFile`, `+GameDownloaderService`, `+Blob`, `+SceneSnapshot`, `+SessionStorage`, `+FollowRotationBoneBehavior` / `FollowTwistBoneBehavior` | `DataModel.ServerRegion` reads `\"\"` in Studio/client (live server IATA code per docs); `TeleportOptions.ForcePublicServer` is writable (`Teleport` capability, see `networking.md`); `ParticleEmitter2D` is behind the UI Particles Studio beta (`LightInfluence` replaced removed `LightEmission`); `AudioStreamReader` / `ModelInfoService` exist in the dump",
+      "status": "studio",
+      "kind": "negative",
+      "source": "0.748 dump + Studio 0.748.0.7481526",
+      "evidence": "Dump diff 0.746->0.748 + Studio 0.748 probe: DataModel.ServerRegion='', TeleportOptions.ForcePublicServer writable, ParticleEmitter2D.LightInfluence writable, AudioStreamReader/ModelInfoService present.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "legacy-migration-290",
+      "file": "references/legacy-migration.md",
+      "quote": "`+AvatarCollisionRules.HitboxSize`, `TouchAndQueryDetectionMode` (`Enum.AvatarSettingsTouchAndQueryDetectionMode`); `+AvatarAccessoryRules.EnableSpawnEffects`; `+Humanoid:GetCanCollideOnDeath()`, `UsesAvatarCollider` (`OverrideDefaultCollisions` deprecated) | `HitboxSize` and `TouchAndQueryDetectionMode` exist; old `AvatarCollisionRules.HitAndTouchDetectionMode` is now `RobloxScriptSecurity` + `Deprecated`",
+      "status": "studio",
+      "kind": "negative",
+      "source": "0.748 dump + Studio 0.748.0.7481526",
+      "evidence": "Dump + Studio 0.748 probe: HitboxSize & TouchAndQueryDetectionMode exist; HitAndTouchDetectionMode became RobloxScriptSecurity+Deprecated.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "legacy-migration-293",
+      "file": "references/legacy-migration.md",
+      "quote": "**Now plugin-only (`None` + `PluginOrOpenCloud` in 0.748 — `execute_luau` succeeds, game `Script` fails `lacking capability PluginOrOpenCloud`):**",
+      "status": "studio",
+      "kind": "negative",
+      "source": "0.748 dump + Studio 0.748.0.7481526",
+      "evidence": "Dump + probe_claims.luau across Plugin, Server, Client, Actor.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "legacy-migration-294",
+      "file": "references/legacy-migration.md",
+      "quote": "`Chat.LoadDefaultChat`, `Lighting.LightAttenuationMode` (`Enum.LightAttenuationMode`), `BaseWrap` (`CageMeshContent`, `CageMeshId`, `CageOrigin`, `ImportOrigin`), `WrapLayer` (`BindOffset`, `ReferenceMeshContent`, `ReferenceMeshId`, `ReferenceOrigin`; `TargetShaping` write `AvatarAppearance`), `WrapTarget.Stiffness` (deprecated), `TextDocument:ReadAsync()` (`Yields`)",
+      "status": "studio",
+      "kind": "negative",
+      "source": "0.748 dump + Studio 0.748.0.7481526",
+      "evidence": "Dump diff: Write Security -> None + PluginOrOpenCloud; Studio 0.748: Lighting.LightAttenuationMode & Chat.LoadDefaultChat succeeded in Plugin and failed lacking PluginOrOpenCloud in Server/Client/Actor.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "legacy-migration-295",
+      "file": "references/legacy-migration.md",
+      "quote": "**Removed in 0.747–0.748:** `PlayerDataRecord`, `PlayerDataRecordConfig`, `Player.GetData`, `PlayerData.GetPlayer` / `GetRecordAsync`, `PlayerDataService.GetRecordConfig` / `LoadFailureBehavior`, `Enum.PlayerDataErrorState`, `Enum.PlayerDataLoadFailureBehavior`; `Workspace.ImprovedAnimationConstraint` (was `NotScriptable`), `ParticleEmitter2D.LightEmission` (replaced by `LightInfluence`), `WrapLayer.RotateScaleDeformationMap` / `ScaleOnlyDeformationMap`.",
+      "status": "dump",
+      "kind": "negative",
+      "source": "0.746->0.748 API dump diff",
+      "evidence": "Dump diff 0.746->0.748: PlayerDataRecord*, Workspace.ImprovedAnimationConstraint, ParticleEmitter2D.LightEmission, WrapLayer.*DeformationMap removed (Workspace.ImprovedAnimationConstraint & PDS verified missing in Studio 0.748).",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "legacy-migration-297",
+      "file": "references/legacy-migration.md",
+      "quote": "**Creator-docs sync (2026-11-07 to 2026-11-23, `Roblox/creator-docs` through `a23352b2`):** `STUDIO_VERSION` updated to `0.748.0.7481526`; `studio/mcp.md` lists 30 tools (`generate_avatar`, `generate_animation`, `save_place`, `submit_feedback`, notes cross-teleport playtest automation); `projects/teleport.md` adds *Test teleports in Studio*; the `TestService` reference page was rewritten for automated Luau unit tests; `ui/2D-particle-emitters.md` documents `ParticleEmitter2D` (UI Particles beta); `ui/temporary-limits.md` documents the 24h+ / 60s `⏱️⏱️⏱️` limit on non-`TextChatService` player conversation surfaces; `studio/testing-modes.md` adds `LogService:GetLogHistoryAsync()` in Team Test; `studio/explorer.md` adds JSON copy/paste; `studio/cli.md` adds `--background` (Mac).",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs 2026-11-07..2026-11-23",
+      "evidence": "GitHub API commits on Roblox/creator-docs through a23352b2: STUDIO_VERSION 0.748.0.7481526, studio/mcp.md 30 tools, teleport.md, TestService.yaml, 2D-particle-emitters.md, temporary-limits.md, testing-modes.md, explorer.md, cli.md.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "legacy-migration-301",
+      "file": "references/legacy-migration.md",
+      "quote": "Enum.ModerationResultLabel.ChildExploitation",
+      "status": "false",
+      "kind": "negative",
+      "source": "0.749.0.7491426 API dump (2026-12-06)",
+      "evidence": "Removed in 0.749 Enum.ModerationResultLabel breaking rework (9 old verbose labels removed; 7 items remain: HighSeverity, Bullying, Discrimination, Violence, RomanticOrSexual, Profanity, Other).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-migration-302",
+      "file": "references/legacy-migration.md",
+      "quote": "HapticEffect:GetWaveformKeys() always fails",
+      "status": "false",
+      "kind": "negative",
+      "source": "Studio 0.749.0.7491426 (2026-12-06)",
+      "evidence": "Returns a table when HapticEffect.Type == Enum.HapticEffectType.Custom in Studio 0.749.0.7491426 (throws HapticEffect.Type is not Custom otherwise).",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "legacy-playerownsasset-deprecated",
+      "file": "references/legacy-migration.md",
+      "quote": "(PlayerOwnsAsset, without Async, is deprecated.)",
+      "kind": "api",
+      "status": "dump",
+      "source": "API dump 0.742 MarketplaceService.PlayerOwnsAsset",
+      "evidence": "Tags Deprecated, PreferredDescriptorName PlayerOwnsAssetAsync.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    }
+  ]
+}

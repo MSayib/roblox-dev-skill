@@ -1,0 +1,32 @@
+{
+  "about": "Claims register for roblox-dev-skill; see tools/skill-test/check_claims.py and docs/claims.md.",
+  "api_not_members": {
+    "Instance.new": "a constructor, not a member in the dump",
+    "CallingService:CreateCall": "the row documents its rename to CreateCallAsync in 0.739",
+    "CallingService.CreateCall": "the 0.739 row documents its rename to CreateCallAsync",
+    "GeometryService:CreateSolidPrimitive": "the row documents its removal",
+    "Player.PlayerScripts": "a path to a child the engine creates, not a member",
+    "Player.PlayerGui": "a path to a child the engine creates, not a member",
+    "Player.DeviceTrustLevel": "documented 2026-10-21 but in neither the 0.743 nor the 0.744 dump; the text says it does not exist yet",
+    "Part.shap": "the 0.745 row documents its removal",
+    "Player.StepIdOffset": "the 0.745 row documents its removal",
+    "Workspace.UseInputSink": "the rows document its addition in 0.741 and its removal in 0.746",
+    "Workspace.PrimalPhysicsSolver": "the row documents its removal in 0.746",
+    "Enum.PrimalPhysicsSolver": "the row documents its removal in 0.746",
+    "BasePart.siz": "the row documents its removal in 0.746",
+    "TestFailure.GetContext": "the row documents its removal in 0.746",
+    "AnimationRigData.LoadFromHumanoid": "the row documents its removal in 0.746",
+    "ScriptEditorService.OpenTextDocumentDocumentAsync": "the row documents its removal in 0.746",
+    "AnimatedImageService.UserCreatedTracks": "the row documents its removal in 0.746",
+    "Player.GetData": "the 0.747-0.748 row documents its removal",
+    "PlayerData.GetPlayer": "the 0.747-0.748 row documents its removal",
+    "PlayerData.GetRecordAsync": "the 0.747-0.748 row documents its removal",
+    "PlayerDataService.GetRecordConfig": "the 0.747-0.748 row documents its removal",
+    "PlayerDataService.LoadFailureBehavior": "the 0.747-0.748 row documents its removal",
+    "Workspace.ImprovedAnimationConstraint": "the 0.747-0.748 row documents its removal",
+    "ParticleEmitter2D.LightEmission": "the 0.748 rows document its removal and replacement by LightInfluence",
+    "WrapLayer.RotateScaleDeformationMap": "the 0.747-0.748 row documents its removal",
+    "WrapLayer.ScaleOnlyDeformationMap": "the 0.747-0.748 row documents its removal",
+    "Workspace.ReplicateInstanceDestroySetting": "the 0.749 row documents its removal"
+  }
+}

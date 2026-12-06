@@ -1,0 +1,304 @@
+{
+  "claims": [
+    {
+      "id": "plugins-tbr-nil",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "This is real: inside MCP execute_luau it returns nil, because the call already runs",
+      "kind": "behavior",
+      "status": "studio",
+      "source": "run_plugin_cases.luau (studio-plugins TryBeginRecording case)",
+      "evidence": "Run through execute_luau in Edit: the block took the nil branch and warned \"another change is being recorded\" (2.16.0 and again 2026-10-11).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-002",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "plus direct empirical measurement in Roblox Studio (2026-08-06)",
+      "status": "studio",
+      "kind": "number",
+      "source": "Plugin measurements recorded 2026-08-06 (skill 2.x), as the text says",
+      "evidence": "Measurements of 2026-08-06; the source limit and UpdateSourceAsync re-run 2026-10-11.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-003",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "**Measured 2026-08-06.** These differ by an enormous margin, and confusing them",
+      "status": "studio",
+      "kind": "number",
+      "source": "execute_luau Edit re-measurement 2026-10-11",
+      "evidence": "199,999 OK / 200,000 rejected; UpdateSourceAsync 16 MiB intact.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-004",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "`Script.Source = x` (direct assignment) | **199,999 bytes.** 200,000 is rejected",
+      "status": "studio",
+      "kind": "negative",
+      "source": "execute_luau Edit re-measurement 2026-10-11",
+      "evidence": "\"Provided string length (200000) is greater than or equal to max length (200000)\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-005",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "`ScriptEditorService:UpdateSourceAsync` | **No limit found up to 64 MiB**",
+      "status": "studio",
+      "kind": "number",
+      "source": "Plugin measurements recorded 2026-08-06 (skill 2.x), as the text says; execute_luau Edit re-measurement 2026-10-11",
+      "evidence": "64 MiB in 2026-08; 16 MiB re-run 2026-10-11 intact.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-006",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "`UpdateSourceAsync` stored 8 / 16 / 32 / 64 MiB intact (verified by checking",
+      "status": "studio",
+      "kind": "number",
+      "source": "Plugin measurements recorded 2026-08-06 (skill 2.x), as the text says; execute_luau Edit re-measurement 2026-10-11",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-007",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "first and last characters); 64 MiB completed in 0.48 s.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Plugin measurements recorded 2026-08-06 (skill 2.x), as the text says",
+      "evidence": "Timing from 2026-08-06; not re-run.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-008",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "**Unverified:** whether source above 199,999 bytes survives place",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "studio-plugins-and-limits-009",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "*serialization* (save → reload). The measurement above covers only the",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "studio-plugins-and-limits-010",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "**Measured 2026-08-06.** A plugin made successful `HttpService:GetAsync` calls",
+      "status": "studio",
+      "kind": "number",
+      "source": "Plugin measurements recorded 2026-08-06 (skill 2.x), as the text says",
+      "evidence": "Plugin HTTP calls without HttpEnabled (2026-08-06). Docs: GetAsync/RequestAsync usable by plugins.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-011",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "so a plugin that needed the setting would be unusable on local files. It doesn't.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Plugin measurements recorded 2026-08-06 (skill 2.x), as the text says",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-012",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "Documented: **500 requests/minute** for external HTTP, and a separate",
+      "status": "docs",
+      "kind": "number",
+      "source": "creator-docs cloud-services/http-service.md",
+      "evidence": "\"overall limit of 500 HTTP requests per minute\"; \"2500 Open Cloud requests per minute\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-013",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "A plugin polling every 2 s | 30",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "studio-plugins-and-limits-014",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "A plugin long-polling at ~20 s | **3**",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "studio-plugins-and-limits-015",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "**Long-poll instead of fixed-interval polling.** A ~20 s held request cuts",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "studio-plugins-and-limits-016",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "**Retry with exponential backoff — never disconnect on the first failure.**",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "studio-plugins-and-limits-017",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "**Measured 2026-08-06, from plugin context:**",
+      "status": "studio",
+      "kind": "number",
+      "source": "Plugin measurements recorded 2026-08-06 (skill 2.x), as the text says",
+      "evidence": "Response sizes 1-32 MB and gzip measured 2026-08-06.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-018",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "1 / 4 / 16 MB raw JSON | received intact (16 MB in 0.09 s)",
+      "status": "studio",
+      "kind": "number",
+      "source": "Plugin measurements recorded 2026-08-06 (skill 2.x), as the text says",
+      "evidence": "As recorded.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-019",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "32 MB raw JSON | **33,554,423 bytes intact**, 0.16 s — no truncation",
+      "status": "studio",
+      "kind": "number",
+      "source": "Plugin measurements recorded 2026-08-06 (skill 2.x), as the text says",
+      "evidence": "As recorded.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-020",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "16 MB sent with `Content-Encoding: gzip` | **16,777,207 bytes returned already decompressed**",
+      "status": "studio",
+      "kind": "number",
+      "source": "Plugin measurements recorded 2026-08-06 (skill 2.x), as the text says",
+      "evidence": "As recorded.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-021",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "**No practical response size ceiling** up to at least 32 MB.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Plugin measurements recorded 2026-08-06 (skill 2.x), as the text says",
+      "evidence": "As recorded.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-022",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "**Cancel, don't commit, on error** — a half-applied change is worse than none.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "studio-plugins-and-limits-023",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "**Swap MeshParts properly.** `MeshId` is not assignable at runtime; build a",
+      "status": "dump",
+      "kind": "negative",
+      "source": "API dump 0.742",
+      "evidence": "MeshPart.MeshId / MeshContent Write NotAccessibleSecurity.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-024",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "`robloxapi/rbxfile` (Go) | Works, but unmaintained since 2023 — see fidelity note below",
+      "status": "source",
+      "kind": "number",
+      "source": "GitHub API repos/robloxapi/rbxfile",
+      "evidence": "Last commit 2023-02-14.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-025",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "that cannot be (de)serialized at all. The fix is always to update the crate.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "studio-plugins-and-limits-026",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "frozen years ago structurally cannot know property types Roblox added since.",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "studio-plugins-and-limits-027",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "bytes assigned, 200,000 rejected with \"Provided string length (200000) is greater than or equal to",
+      "status": "studio",
+      "kind": "negative",
+      "source": "execute_luau Edit re-measurement 2026-10-11",
+      "evidence": "As stated.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-028",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "max length (200000)\"; `UpdateSourceAsync` stored 1 and 16 MiB intact (64 MiB not re-run).",
+      "status": "studio",
+      "kind": "number",
+      "source": "execute_luau Edit re-measurement 2026-10-11",
+      "evidence": "As stated.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "studio-plugins-and-limits-029",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "**MCP `execute_luau` is not a plugin in this respect.** With `HttpEnabled` `true`, it was refused",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "GetAsync and RequestAsync to https://example.com returned this text.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "studio-plugins-and-limits-030",
+      "file": "references/studio-plugins-and-limits.md",
+      "quote": "on 2026-11-07: `HttpService request denied: domain example.com is not in the Assistant HTTP",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "GetAsync and RequestAsync to https://example.com returned this text.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    }
+  ]
+}

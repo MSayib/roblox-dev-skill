@@ -1,6 +1,6 @@
 # Luau Language Fundamentals
 
-> Reference for AI coding skill — verified against official Roblox documentation and Luau language release specs (**v0.748**, released 2026-11-20; engine `0.748.0.7481526`, re-tested 2026-11-23).
+> Reference for AI coding skill — verified against official Roblox documentation and Luau language release specs (**v0.749**, released 2026-12-04; engine `0.749.0.7491426`, re-tested 2026-12-06).
 > Sources: https://create.roblox.com/docs/luau, https://luau.org, https://roblox.github.io/lua-style-guide/
 
 ## Table of Contents
@@ -35,10 +35,9 @@ typed language **derived from Lua 5.1**. Key additions over Lua 5.1:
 - Native code generation (`--!native`) and fast `pcall`/`xpcall` VM execution (`LOP_FASTPCALL`)
 - No `goto` statement
 
-### What landed in 0.736 through 0.748 (source: luau-lang/luau release notes)
+### What landed in 0.736 through 0.749 (source: luau-lang/luau release notes)
 
-All releases below are **fixes, VM internals, and flag-gated prototypes, not new syntax you can ship today**. Nothing here changes
-how you write Luau for Roblox; it is here so nobody mistakes an internal change for a new feature.
+Most releases below are **fixes, VM internals, and flag-gated prototypes**; the notable features now **GA in Roblox** are `coroutine.finally` (since 0.745) and **`if local` / `if const` + `while local` / `while const`** (graduated to GA across all 6 apps by 0.749, 2026-12-06). Everything else is listed so nobody mistakes an internal or Studio-only flag for a shippable feature.
 
 | Release | Change | What it means for your code |
 |---|---|---|
@@ -72,72 +71,52 @@ how you write Luau for Roblox; it is here so nobody mistakes an internal change 
 | **0.744** | Correctness fixes to `bit32.lrotate` and the `integer` library's `lrotate` / `extract` / `replace`; a dead-store-elimination bug, an Arm64 crash on functions with more than 256 constants, a `FORGLOOP` register bug and a compiler `uint8_t`→`int8_t` cast fixed | No edit. In Studio 0.745 `bit32.lrotate(0x80000001, 1)` is `3`, `lrotate(1, 33)` is `2`, `lrotate(0xF0000000, -4)` is `0x0F000000` and `lrotate(0x12345678, 8)` is `0x34567812` *(Studio)*. The `integer` library is still `nil` in Roblox |
 | **0.744** | Type system: width subtyping no longer injects `nil` for a stand-in property; type-pack handling in a call's tail argument fixed in nonstrict | Inference fixes, no edit |
 | **0.744** | Prototype: runtime support for **private class fields** | Part of the classes prototype, still behind `DebugLuauUserDefinedClasses` (off). Not usable |
-| **0.745** | Syntax: **`while local` / `while const`** loops, one binding scoped to the condition and body | **Not usable.** Gate renamed `DebugLuauWhileLocal*` → `LuauExperimentalWhileLocalSyntax` / `LuauExperimentalWhileLocalAnalysis` in 0.746; still absent from Studio's and every client's published flags, and fails to compile in Studio 0.746/0.748 *(Studio)* |
+| **0.745** | Syntax: **`while local` / `while const`** loops, one binding scoped to the condition and body | **GA in 0.749 (2026-12-06).** Was off in 0.746–0.748; `FFlagLuauExperimentalWhileLocalSyntax` and `FFlagLuauExperimentalWhileLocalAnalysis2` are now `True` across Studio and all player clients, and `--!strict` scripts execute it cleanly in Studio `0.749.0.7491426` *(Studio)*. See [`if local` / `while local`](#if-local--if-const-and-while-local--while-const-ga-in-0749) below |
 | **0.745** | `table.create` and `table.clear` are fast calls; native codegen can auto-promote hot functions by call and loop counts | No edit for the fast calls. Auto-promotion was gated by `LuauRuntimeFeedback` (absent in 0.746) and replaced in 0.747 by **`LuauCodegenRuntimeFeedback`** + **`LuauPromoteProto`**, which are now **`True` across Studio and all player clients** (`clientsettingscdn`, 2026-11-23). Keep `--!native` / `@native` explicit where guaranteed native compilation is needed, as the docs still require the pragma |
 | **0.745** | Type checking: negated intersection types normalized; class method context reset in type functions; analysis blow-up on large table-like literals fixed. C API: `lua_EmbedderGc` returns `int` | Inference fixes, no edit. The C API change does not reach game code |
 | **0.746** | Analysis: globals read and never assigned no longer leak a blocked type; globals in type functions no longer affect outer inference; iteration over unions containing non-table tables errors. Runtime: string-table hash salting (`lua_setpointerencodekey`); functions calling `require` skipped from runtime inlining. NCG: tag-guided runtime recompilation. Classes RFC fixes (`DebugLuauUserDefinedClasses*`, off) | Inference and runtime internals, no edit. `while local` remains off |
-| **0.747** | `buffer.readvectorf32x2/x3` and `buffer.writevectorf32x2/x3` (RFC #198); **all in-progress `integer` library/type code clipped** (RFC #269); `luau_loadlazy`; analysis rejects iterating over non-iterable unions (`boolean \| number \| vector \| {}`); NCG direct userdata access, frozen metatable cache, lower promotion thresholds (`LuauCodegenRuntimeFeedback` / `LuauPromoteProto`); Classes `local`/nested classes | `buffer.readvector*f32` / `writevector*f32` are behind `DebugLuauBufferVectorLibrary` / `DebugLuauBufferVectorFastcalls` and still **`nil` in Studio 0.748** *(Studio)*. `integer` remains `nil` and its prototype flags were removed from Luau |
+| **0.747** | `buffer.readvectorf32x2/x3` and `buffer.writevectorf32x2/x3` (RFC #198); **all in-progress `integer` library/type code clipped** (RFC #269); `luau_loadlazy`; analysis rejects iterating over non-iterable unions (`boolean \| number \| vector \| {}`); NCG direct userdata access, frozen metatable cache, lower promotion thresholds (`LuauCodegenRuntimeFeedback` / `LuauPromoteProto`); Classes `local`/nested classes | `buffer.readvector*f32` / `writevector*f32` are behind `DebugLuauBufferVectorLibrary` / `DebugLuauBufferVectorFastcalls` and remain **`nil` in Studio `0.749.0.7491426`** *(Studio)*. `integer` remains `nil` and its prototype flags were removed from Luau |
 | **0.748** | Embedded builtin definitions refactored (`LuauEZAddBuiltins`); `LuauDecomposeIntersectionOfFreeType` reverted; type functions no longer leak expression globals (`X = 42` inside `type function`); inlined captured-call clobber fix; NCG constant-load sinking | Inference, runtime, and NCG fixes; no edit |
+| **0.749** | `@noinline` function attribute; `coroutine.wrap` finalizer fix (`LuauCoroWrapFinalizeClear`); `AssignIndexConstraint` union handling; generic bounds capture `any`; `types` library autocomplete; fp64 vector GC/allocation optimization; self-referential metatable iteration fix | **Do NOT ship `@noinline` in published games yet:** `FFlagLuauNoInline = True` in `PCStudioApp`/`MacStudioApp` ONLY — NOT set on live client apps (`PCDesktopClient`, `MacDesktopClient`, `AndroidApp`, `iOSApp`, checked 2026-12-06). All other items are automatic analysis/VM fixes |
 
-### `if local` / `if const` — a Studio beta, NOT usable in published games
+### `if local` / `if const` and `while local` / `while const` (GA in 0.749)
 
-Since **2026-10-06** this is a **Studio Beta Feature** ("If Local/Const Bindings", announced in
-DevForum topic 4918297 by Roblox staff). It declares a variable inside an `if` / `elseif` condition,
-scoped to that branch, with the type narrowed to non-nil:
+**Graduated to GA (verified 2026-12-06).** `if local` / `if const` (formerly the "If Local/Const Bindings" Studio beta) and `while local` / `while const` are now enabled across **all 6 apps** (`PCStudioApp`, `MacStudioApp`, `PCDesktopClient`, `MacDesktopClient`, `AndroidApp`, `iOSApp`):
 
+- `FFlagLuauIfLocalBetaFeature = False` in Studio (the opt-in beta gate is retired), while `FFlagLuauExperimentalIfLocalSyntax2 = True`, `FFlagLuauExperimentalIfLocalAnalysis3 = True`, `FFlagLuauExperimentalWhileLocalSyntax = True`, and `FFlagLuauExperimentalWhileLocalAnalysis2 = True` across all 6 apps (`clientsettingscdn`, 2026-12-06).
+- Real `--!strict` server `Script` and client `LocalScript` instances compiled and executed `if local`, `if const`, and `while local` cleanly in Studio `0.749.0.7491426` *(Studio)*.
+- Each binding declares a single variable scoped to that `if` / `elseif` branch (or `while` condition + body), with its type automatically narrowed to non-nil:
+
+<!-- skilltest: beta-syntax -->
 ```lua
---@skilltest: beta-syntax
 if local character = player.Character then
 	-- character: Model (non-nil) here
 end
 local name = if const p = Players:GetPlayerFromCharacter(model) then p.Name else "Unknown"
+
+while local item = table.remove(queue) do
+	process(item)
+end
 ```
 
-What makes this *not* shippable yet:
+- **Syntax limits:** one name, one value per binding (`if local ok, err = pcall(f) then` and compound conditions like `if local x = a(); local y = b() then` are not supported).
+- **External tooling note:** `if local` / `if const` is supported by `luau-lsp 1.70.1` (when syntax flags are enabled), while `while local` may still require a newer `luau-lsp` release (and `<!-- skilltest: beta-syntax -->` under `--no-flags-enabled` static checks) until `luau-lsp` ships Luau 0.749 support.
+- **Still Studio-only beta:** **Luau Modularity** (`FFlagLuauModularityBetaFeature = True`, `RolloutPercent = 0`, `RoleSet = 4`, DevForum topic `4988432` — export values and cyclic requires) remains an opt-in Studio beta and must **not** be relied upon in published games yet.
 
-- **Studio betas are not enabled in published experiences** — stated by Roblox staff in the
-  announcement thread (post #41): "you won't be able to use this in a published game until it's
-  fully released". Code using it runs in the opted-in developer's Studio and **fails to compile
-  for players**. Team members without the beta enabled cannot compile it either.
-- Beta limits: one name, one value. `if local ok, err = pcall(f) then` and compound conditions
-  (`if local x = a(); local y = b() then`) are **not** supported. `while local` arrived in Luau 0.745
-  (`LuauExperimentalWhileLocalSyntax` / `Analysis`), is not in the beta, and fails in Studio 0.748.
-- Studio's published flags (re-checked 2026-11-23) still set `FFlagLuauIfLocalBetaFeature = True` with
-  `FIntLuauIfLocalBetaFeatureRolloutPercent = 0` (`RoleSet = 4`) — opt-in Studio beta only, not on by default.
-  A second opt-in Studio beta, **Luau Modularity** (`FFlagLuauModularityBetaFeature = True`, `RolloutPercent = 0`,
-  `RoleSet = 4`, DevForum topic `4988432` — export values and cyclic requires), is likewise Studio-only and must not be
-  relied upon in published games yet.
+### Other experimental features — NOT usable in published Roblox games
 
-**Default: write the plain `local x = ...` / `if x then` form in game code.** Show `if local` only
-when the user explicitly wants to try the beta in Studio, and then say it must be rewritten
-before publishing. What changes this advice is a full release announcement, or the beta flags
-disappearing because the syntax is on for everyone — not a release note that mentions the syntax.
+Checked against the Luau **0.749** source and Studio/client published settings
+(`clientsettingscdn.roblox.com/v2/settings/application/*` for `PCStudioApp`, `MacStudioApp`, `PCDesktopClient`, `MacDesktopClient`, `AndroidApp`, `iOSApp`; re-checked **2026-12-06** on Studio `0.749.0.7491426`). `coroutine.finally` (0.745) and `if local` / `if const` + `while local` / `while const` (0.749) graduated out of this table; none of the items below is shippable to live players:
 
-### Other experimental features — NOT usable in Roblox
-
-Checked against the Luau **0.748** source and Studio/client published settings
-(`clientsettingscdn.roblox.com/v2/settings/application/*` for `PCStudioApp`, `MacStudioApp`, `PCDesktopClient`, `MacDesktopClient`, `AndroidApp`, `iOSApp`; re-checked **2026-11-23** on Studio `0.748.0.7481526`, ~27,800 Studio flags each). None of the flags below is set there, and a Luau `FASTFLAGVARIABLE` defaults to **off**.
-`coroutine.finally` was in this table until its flag was switched on for the 0.745 build (see the
-next section):
-
-| Prototype | Gate in 0.748 | Notes |
+| Prototype | Gate in 0.749 | Notes |
 |---|---|---|
-| **Exact tables by default** — `{ x: number }` rejects extra fields, `{ x: number, ... }` allows them (RFC luau-lang/rfcs#11), 0.740 | `DebugLuauParseExactTables`, `DebugLuauExactTableTypes` | The release note calls it "an experimental feature". Do not write `...` in a table type for Roblox |
+| **`@noinline` attribute**, 0.749 | `FFlagLuauNoInline` | **`True` in `PCStudioApp`/`MacStudioApp` ONLY — NOT set on live client apps** (`clientsettingscdn`, 2026-12-06). Do **not** ship `@noinline` in published games |
+| **Exact tables by default** — `{ x: number }` rejects extra fields, `{ x: number, ... }` allows them (RFC luau-lang/rfcs#11), 0.740 | `DebugLuauParseExactTables`, `DebugLuauExactTableTypes` | Experimental; do not write `...` in a table type for Roblox |
 | **Classes** RFC prototype | `DebugLuauUserDefinedClasses`, `DebugLuauUserDefinedClassesRuntime` (in source since at least 0.737) | 0.744 added private class fields, 0.747 added `local`/nested classes, still behind the same off gate |
-| **`while local` / `while const`** syntax, 0.745 | `LuauExperimentalWhileLocalSyntax`, `LuauExperimentalWhileLocalAnalysis` (renamed from `DebugLuauWhileLocal*` in 0.746) | Not in the `if local` Studio beta; absent from published flags |
-| **`buffer.readvector*f32` / `writevector*f32`**, 0.747 | `DebugLuauBufferVectorLibrary`, `DebugLuauBufferVectorFastcalls` | Documented on `buffer`, but **`nil` in Studio 0.748** *(Studio)* |
-| **`integer`** library (`LuauIntegerLibrary`) | **Clipped in 0.747** (RFC #269); flags removed from open-source Luau | Still `nil` in Studio 0.748 *(Studio)*. Not a Roblox API |
+| **`buffer.readvector*f32` / `writevector*f32`**, 0.747 | `DebugLuauBufferVectorLibrary`, `DebugLuauBufferVectorFastcalls` | Documented on `buffer`, but remains **`nil` in Studio `0.749.0.7491426`** *(Studio)* |
+| **`integer`** library (`LuauIntegerLibrary`) | **Clipped in 0.747** (RFC #269); flags removed from open-source Luau | Remains **`nil` in Studio `0.749.0.7491426`** *(Studio)*. Not a Roblox API |
 
-**Apart from `coroutine.finally`, none of these is enabled in Roblox Studio.** Do not write them
-into game code, and do not tell a user they can — they look like shipped features in a release note
-and error in Studio. `if local` shows one path: a flag lost its `Debug` prefix (0.740), then became
-a Studio beta (2026-10-06), and only a full release makes it publishable. `coroutine.finally` took
-the other: its flag lost the prefix in 0.742 and was switched on, with no beta, in the 0.745 build.
-
-There was **NO new standard-library function usable in Roblox in 0.736–0.743**, and Luau 0.744 adds
-none either. The one new function a game can call is **`coroutine.finally`**, switched on by Roblox in the
-0.745 engine build (below). Everything else in this window is inference, VM internals, flag-gated
-prototypes, and one Studio-only beta syntax.
+**Apart from `coroutine.finally` and `if local` / `while local`, none of these is shippable to live players.** Do not write them into published game code — features that are Studio-only (`@noinline`) or off (`buffer.readvector*f32`, `integer`, Classes, exact tables) will fail for players even if they look shipped in a release note.
 
 ### `coroutine.finally` — cleanup when a coroutine ends
 
@@ -356,8 +335,8 @@ Luau features high-performance native libraries for binary data and SIMD-acceler
 
 > `buffer.readvectorf32x2`, `readvectorf32x3`, `writevectorf32x2` and `writevectorf32x3` are on the
 > `buffer` page (added 2026-11-05, landed in Luau 0.747 behind `DebugLuauBufferVectorLibrary`) and
-> remain **`nil` in Studio `0.748.0.7481526`** from Script, LocalScript, Actor, and `execute_luau`
-> (*tested* 2026-11-23). Do not call them yet: read three floats with `buffer.readf32` instead.
+> remain **`nil` in Studio `0.749.0.7491426`** from Script, LocalScript, Actor, and `execute_luau`
+> (*tested* 2026-12-06). Do not call them yet: read three floats with `buffer.readf32` instead.
 Buffers are fixed-size, mutable byte arrays designed for fast binary serialization, networking packets, and memory storage:
 ```luau
 --!strict

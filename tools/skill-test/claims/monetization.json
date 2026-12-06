@@ -1,0 +1,444 @@
+{
+  "claims": [
+    {
+      "id": "false-plus-replaces-premium",
+      "file": "references/monetization.md",
+      "quote": "replaces old Roblox Premium",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Plus announcement: Premium still grants marketplace access.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-publish-refund-60",
+      "file": "references/monetization.md",
+      "quote": "After 60+ days of maintained engagement",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Refunded 90 days after eligibility (or payment).",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-quote-originally",
+      "file": "references/monetization.md",
+      "quote": "\"never originally designed for",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Actual wording: \"were never designed for\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-subscription-event",
+      "file": "references/monetization.md",
+      "quote": "MarketplaceService.SubscriptionStatusChanged:Connect",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Not a member in the 0.742 API dump; strict type check of the composed fragment failed on it.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-transfer-2sv",
+      "file": "references/monetization.md",
+      "quote": "| Daily limit (with 2SV) | 5,000 Robux/day |",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "No source; staff FAQ gives 500/day, 1,000/month.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "false-transfer-age-both",
+      "file": "references/monetization.md",
+      "quote": "Both users must complete Roblox age check",
+      "kind": "regression",
+      "status": "false",
+      "source": "",
+      "evidence": "Under-18 users need parental approval per transfer.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-003",
+      "file": "references/monetization.md",
+      "quote": "**This handler is not yet idempotent.** `ProcessReceipt` runs again for every unresolved purchase",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs MarketplaceService.yaml",
+      "evidence": "ProcessReceipt is called for unresolved purchases when the user joins.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-004",
+      "file": "references/monetization.md",
+      "quote": "grant: see `worked-examples.md` §6 for the `UpdateAsync` pattern, tested in Studio 0.742. Roblox's",
+      "status": "studio",
+      "kind": "number",
+      "source": "expect/receipt-idempotent",
+      "evidence": "5/5 PASS 2026-10-11.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-005",
+      "file": "references/monetization.md",
+      "quote": "own sample checks only `if success then`, although its warning says a handler must return `true`.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "creator-docs developer-products.md",
+      "evidence": "pcall(handler) then if success then; warning must return true.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-006",
+      "file": "references/monetization.md",
+      "quote": "**Added May 2026** — Official replacement for cross-game donation patterns.",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4618396 (Roblox, 2026-05-04) and its FAQ update",
+      "evidence": "Transfers API introduced 2026-05-04.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-007",
+      "file": "references/monetization.md",
+      "quote": "Call `PromptRobuxTransferAsync` **server-side only**",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs MarketplaceService.yaml",
+      "evidence": "\"This is a server-only method and must be called from a Script with RunContext Server\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-008",
+      "file": "references/monetization.md",
+      "quote": "Never promise direct Robux payouts as rewards",
+      "status": "advice",
+      "kind": "negative",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "monetization-009",
+      "file": "references/monetization.md",
+      "quote": "Only return `Enum.ReceiptDecision.Processed` after successfully logging",
+      "status": "docs",
+      "kind": "negative",
+      "source": "Roblox/creator-docs MarketplaceService.yaml",
+      "evidence": "BindReceiptHandler: Processed means benefits granted; NotProcessedYet redelivers.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-014",
+      "file": "references/monetization.md",
+      "quote": "**Discontinued May 29, 2026**",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4618396 (Roblox, 2026-05-04) and its FAQ update",
+      "evidence": "\"discontinue cross-game sales of developer products and passes on May 29\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-015",
+      "file": "references/monetization.md",
+      "quote": "Roblox monetization (checked 2026-10-11) consists of:",
+      "status": "advice",
+      "kind": "number",
+      "source": "",
+      "evidence": "",
+      "checked": ""
+    },
+    {
+      "id": "monetization-016",
+      "file": "references/monetization.md",
+      "quote": "Daily / monthly limit | 500 Robux per day, 1,000 per month. Asked whether this would scale by age or verification, Roblox said it is \"intentionally starting with this limit\" (staff FAQ, May 2026). No higher tier is documented",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4618396 (Roblox, 2026-05-04) and its FAQ update",
+      "evidence": "FAQ: \"Transfers API limits (500 Robux/day, 1000/month) ... intentionally starting with this limit\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-017",
+      "file": "references/monetization.md",
+      "quote": "(2026-10-11) calls `ProcessReceipt` \"legacy\" and documents",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs MarketplaceService.yaml",
+      "evidence": "BindReceiptHandler: \"alternative to the legacy ProcessReceipt callback\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-018",
+      "file": "references/monetization.md",
+      "quote": "least 0.733 (`Security: None`), and a game Script registered both forms in Studio 0.742 without",
+      "status": "studio",
+      "kind": "number",
+      "source": "local dumps 0.733-0.742; Studio 0.742 playtest Script",
+      "evidence": "BindReceiptHandler present since 0.733; filtered and catch-all registration OK.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-019",
+      "file": "references/monetization.md",
+      "quote": "error; a full purchase through it was not run here. The idempotency rule is the same: record the",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.742 playtest Script",
+      "evidence": "As stated.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-020",
+      "file": "references/monetization.md",
+      "quote": "Rolled out April 30, 2026 (\"Introducing Roblox Plus\", Roblox staff, 2026-04-10). It does not",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4567894 \"Introducing Roblox Plus\" (Roblox Staff, 2026-04-10; update 2026-04-30)",
+      "evidence": "Update 2026-04-30: \"Roblox Plus is rolling out now\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-021",
+      "file": "references/monetization.md",
+      "quote": "Rollout began May 19, 2026 (\"Alternate Publishing Requirements for Roblox Kids and Select\",",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4630944 (Roblox Staff, 2026-05-11)",
+      "evidence": "\"On May 19, our new publishing requirements will begin rolling out.\"",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-022",
+      "file": "references/monetization.md",
+      "quote": "Roblox staff, 2026-05-11).",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4630944 (Roblox Staff, 2026-05-11)",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-023",
+      "file": "references/monetization.md",
+      "quote": "or 90 days after payment if it never does",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4630944 (Roblox Staff, 2026-05-11)",
+      "evidence": "As above.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-024",
+      "file": "references/monetization.md",
+      "quote": "**Forfeited** only if the game is permanently removed for severe Community Standards violations",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4630944 (Roblox Staff, 2026-05-11)",
+      "evidence": "\"The only exception is if your game is permanently removed ... severe Community Standards violations\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-025",
+      "file": "references/monetization.md",
+      "quote": "Announced 2026-06-15 (\"Managed Pricing: One System for Better Pricing and Earnings Growth\",",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4684738 (Roblox Staff, 2026-06-15); creator-docs managed-pricing.md, price-optimization.md",
+      "evidence": "Announcement date and pages.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-026",
+      "file": "references/monetization.md",
+      "quote": "**Why removed**: in Roblox's words, developer products and passes \"were never designed for",
+      "status": "docs",
+      "kind": "negative",
+      "source": "DevForum topic 4618396 (Roblox, 2026-05-04) and its FAQ update",
+      "evidence": "\"these tools were never designed for peer-to-peer Robux transfers\"; \"protect players from fraud and exploitation\".",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-027",
+      "file": "references/monetization.md",
+      "quote": "(staff post, 2026-05-04).",
+      "status": "docs",
+      "kind": "number",
+      "source": "DevForum topic 4618396",
+      "evidence": "Post dated 2026-05-04.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "monetization-029",
+      "file": "references/monetization.md",
+      "quote": "**`GetPassOwnershipAsync` is not a replacement yet.** Engine 0.743 added",
+      "status": "false",
+      "kind": "negative",
+      "source": "playtest Script/LocalScript + execute_luau, Studio 0.743.0.7431133 (place 118652544255235), 2026-10-17",
+      "evidence": "Outdated 2026-11-07: GetPassOwnershipAsync answers {Owned, Active} from a Script in 0.746.0.7461269.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "monetization-030",
+      "file": "references/monetization.md",
+      "quote": "In Studio 0.743.0.7431133, and again in 0.744.0.7441077, a server Script calling it gets",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
+      "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: Server Script 0.744: \"MarketplaceService:GetPassOwnershipAsync() is not enabled\"",
+      "checked": "2026-11-05, engine 0.746.0.7461264"
+    },
+    {
+      "id": "monetization-031",
+      "file": "references/monetization.md",
+      "quote": "`MarketplaceService:GetPassOwnershipAsync() is not enabled`. There is no docs page, so the",
+      "status": "false",
+      "kind": "negative",
+      "source": "playtest Script/LocalScript + execute_luau, Studio 0.743.0.7431133 (place 118652544255235), 2026-10-17; MarketplaceService.yaml",
+      "evidence": "Outdated 2026-11-07: the call no longer refuses.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "monetization-032",
+      "file": "references/monetization.md",
+      "quote": "(2026-10-20), a Plus subscriber gets your paid private servers at no cost, and you earn **up to",
+      "status": "docs",
+      "kind": "number",
+      "source": "Roblox/creator-docs 8ebfd797 / 65621e8c production/monetization/private-servers.md",
+      "evidence": "Alert: Plus subscribers get paid private servers at no cost; \"You still earn up to 100 Robux per subscriber each month based on the time they spend\"; price change cancels active subscriptions",
+      "checked": "2026-10-21, engine 0.743.0.7431133"
+    },
+    {
+      "id": "monetization-034",
+      "file": "references/monetization.md",
+      "quote": "**`GetPassOwnershipAsync` now answers, but it is undocumented.** Engine 0.743 added",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}; an owned pass = {Owned=true, Active=true}; player.UserId: Unable to cast value to Object. http_get on MarketplaceService.md: no match for the name.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "monetization-035",
+      "file": "references/monetization.md",
+      "quote": "0.746.0.7461264; on 2026-11-07 (0.746.0.7461269) a server Script got `{ Owned, Active }`:",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}; an owned pass = {Owned=true, Active=true}; player.UserId: Unable to cast value to Object. http_get on MarketplaceService.md: no match for the name.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "monetization-036",
+      "file": "references/monetization.md",
+      "quote": "`false, false` for a pass the player does not own, and `true, true` for one they do. It takes a",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}; an owned pass = {Owned=true, Active=true}; player.UserId: Unable to cast value to Object. http_get on MarketplaceService.md: no match for the name.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "monetization-037",
+      "file": "references/monetization.md",
+      "quote": "`Player`: a UserId fails with `Unable to cast value to Object`. There is no docs page, so what",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
+      "evidence": "Script and execute_luau Server: GetPassOwnershipAsync(player, 1) = {Owned=false, Active=false}; an owned pass = {Owned=true, Active=true}; player.UserId: Unable to cast value to Object. http_get on MarketplaceService.md: no match for the name.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "monetization-038",
+      "file": "references/monetization.md",
+      "quote": "absent player is correct: the receipt comes back when they join. **Never grant from",
+      "status": "docs",
+      "kind": "negative",
+      "source": "https://create.roblox.com/docs/production/monetization/developer-products (http_get 2026-11-07)",
+      "evidence": "Outside your game: \"you must use ProcessReceipt...\"; warning on PromptProductPurchaseFinished; \"does not mean that a user has successfully purchased an item\".",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "monetization-039",
+      "file": "references/monetization.md",
+      "quote": "`PromptProductPurchaseFinished`:** the same page says its firing \"does not mean that a user has",
+      "status": "docs",
+      "kind": "negative",
+      "source": "https://create.roblox.com/docs/production/monetization/developer-products (http_get 2026-11-07)",
+      "evidence": "Outside your game: \"you must use ProcessReceipt...\"; warning on PromptProductPurchaseFinished; \"does not mean that a user has successfully purchased an item\".",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "monetization-040",
+      "file": "references/monetization.md",
+      "quote": "successfully purchased an item\", and it only concerns a prompt the player saw. Roblox checks each",
+      "status": "docs",
+      "kind": "negative",
+      "source": "https://create.roblox.com/docs/production/monetization/developer-products (http_get 2026-11-07)",
+      "evidence": "Outside your game: \"you must use ProcessReceipt...\"; warning on PromptProductPurchaseFinished; \"does not mean that a user has successfully purchased an item\".",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "monetization-041",
+      "file": "references/monetization.md",
+      "quote": "To audit a place, `skill(\"rbx-process-receipt-misuse\")` reports PASS, FAIL or REVIEW without",
+      "status": "false",
+      "kind": "negative",
+      "source": "skill tool output read 2026-11-07, Studio 0.746.0.7461269",
+      "evidence": "Superseded in Studio 0.748.0.7481526: tool renamed from skill(...) to get_roblox_skill(...).",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "monetization-042",
+      "file": "references/monetization.md",
+      "quote": "the *Developer products* page names only `ProcessReceipt` and does not mention",
+      "status": "docs",
+      "kind": "negative",
+      "source": "https://create.roblox.com/docs/production/monetization/developer-products (http_get 2026-11-07)",
+      "evidence": "http_get with query BindReceiptHandler: no match on the page; rbx-process-receipt-misuse has none either.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "monetization-043",
+      "file": "references/monetization.md",
+      "quote": "`BindReceiptHandler`, and `rbx-process-receipt-misuse` does not either, so whether a bound handler",
+      "status": "docs",
+      "kind": "negative",
+      "source": "https://create.roblox.com/docs/production/monetization/developer-products (http_get 2026-11-07)",
+      "evidence": "http_get with query BindReceiptHandler: no match on the page; rbx-process-receipt-misuse has none either.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "monetization-044",
+      "file": "references/monetization.md",
+      "quote": "satisfies that check is not documented. Keep `ProcessReceipt` as the fallback it can coexist with.",
+      "status": "docs",
+      "kind": "negative",
+      "source": "https://create.roblox.com/docs/production/monetization/developer-products (http_get 2026-11-07)",
+      "evidence": "http_get with query BindReceiptHandler: no match on the page; rbx-process-receipt-misuse has none either.",
+      "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "monetization-045",
+      "file": "references/monetization.md",
+      "quote": "To audit a place, `get_roblox_skill(\"rbx-process-receipt-misuse\")` reports PASS, FAIL or REVIEW without",
+      "status": "source",
+      "kind": "negative",
+      "source": "rbx-process-receipt-misuse + get_roblox_skill",
+      "evidence": "Audited rbx-process-receipt-misuse body: PASS/FAIL/REVIEW verdicts, updated tool name get_roblox_skill.",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "monetization-sub-event",
+      "file": "references/monetization.md",
+      "quote": "`Players.UserSubscriptionStatusChanged` fires only after the server re-checks, which it does when",
+      "kind": "api",
+      "status": "docs",
+      "source": "Roblox/creator-docs reference/engine/classes/Players.yaml (UserSubscriptionStatusChanged)",
+      "evidence": "Official reference: fires after the purchase modal closes; params (user, subscriptionId); only server scripts receive it. API dump 0.742: MarketplaceService has no SubscriptionStatusChanged (the old example used it); MarketplaceService.UserSubscriptionStatusChanged is RobloxScriptSecurity.",
+      "checked": "2026-10-11, engine 0.742.0.7421053"
+    }
+  ]
+}
