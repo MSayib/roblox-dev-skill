@@ -133,6 +133,15 @@ fresh i
 run --agents universal --path "$H/my skills" --no-docs -y
 check "installed into custom path"            "installed '$H/my skills'"
 
+section "custom --path naming the skill directory"
+for trailing in "" "/" "///"; do
+    count=${#trailing}
+    fresh "exact-$count"
+    run --agents universal --path "$H/custom/$SKILL$trailing" --no-docs -y; rc=$?
+    check "exact path ($count trailing slashes) exits 0" "[ $rc -eq 0 ]"
+    check "exact path ($count trailing slashes) is not nested" "installed '$H/custom' && [ ! -e '$H/custom/$SKILL/$SKILL' ]"
+done
+
 section "uninstall removes only what it made"
 fresh j; mkdir -p "$H/.roo/skills" "$WORK/precious2"; echo keep > "$WORK/precious2/keep.txt"
 run --agents universal,claude --no-docs -y
