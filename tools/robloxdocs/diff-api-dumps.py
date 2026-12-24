@@ -60,19 +60,22 @@ def elevated(s):
 
 def developer_visible(entry):
     """Would a game developer notice this? Filters out RobloxScriptSecurity churn."""
-    for key in ('security_before', 'security_after'):
-        v = entry.get(key)
-        if v and any(x in ('None', None) for x in (v if isinstance(v, tuple) else (v,))):
-            return True
+    # A public getter still matters when the setter is private (Player.Presence).
+    # Handle both in-memory pairs and arrays reloaded from the JSON report.
+    for key in ('security', 'security_before', 'security_after'):
+        if key in entry:
+            value = entry[key]
+            sides = value if isinstance(value, (list, tuple)) else (value,)
+            if any(not elevated(side) for side in sides):
+                return True
     if entry.get('kind') in ('class_removed', 'enum_removed', 'enum_item_removed'):
         return True
     if entry.get('class_level'):   # rare, and a whole class or enum changing is never noise
         return True
     if 'Deprecated' in str(entry.get('tags_gained', '')):
         return True
-    if entry.get('security') in (None, 'None') or entry.get('security') == ('None', 'None'):
-        return True
-    return False
+    # Class and enum events have no member security.
+    return not any(k in entry for k in ('security', 'security_before', 'security_after'))
 
 
 def diff(old, new):

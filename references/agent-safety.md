@@ -51,8 +51,8 @@ an asymmetry, and this file closes it.
    `ScriptDebuggerService`, `ChangeHistoryService`, and the rest — that no Script can touch. Its HTTP
    and data store calls also pass the game's MCP Permissions (`mcp-skills-and-open-cloud.md`), but a
    gate is not a sandbox: whatever is granted acts on real data.
-2. **There is no timeout.** An accidental `while true do end` hangs Studio, and the user's
-   recourse is force-quitting the application, unsaved work included.
+2. **Bound the work yourself.** Studio 0.751 exposes an `execute_luau` timeout (300 seconds by
+   default, maximum 900). Yield between small batches. Work on the main thread can freeze Studio.
 3. **There is no dry-run, no diff preview, and no transaction.** `multi_edit` is atomic *within
    one call* — all edits apply or none do. That is the only atomicity you get; nothing spans two
    calls.
@@ -81,7 +81,7 @@ an asymmetry, and this file closes it.
 - **Check `get_studio_state` before any call that takes `datamodel_type`.** Guessing gets you a
   failed call at best and the wrong datamodel at worst.
 - **Call `list_roblox_skills` (and `get_roblox_skill`) before improvising Studio procedures.**
-  Studio `0.749` ships **18** first-party `rbx-*` skills; inspect the live list first, and
+  Studio `0.751` lists **21** first-party `rbx-*` skills; inspect the live list first, and
   cross-check any stale steps (such as phantom `set_active_studio` or `skill`) against
   `mcp-skills-and-open-cloud.md`.
 - **Respect `rbx-ugc-validation` non-destructive rules.** `/validate-ugc` is report-only;
@@ -90,6 +90,8 @@ an asymmetry, and this file closes it.
 - **Use `list_plugin_actions` + `open_plugin` only for built-in Studio toggles.** Pick rows by
   label and pass all four IDs; cloud/local plugins still require `PluginGuiService` via
   `execute_luau` (`mcp-integration.md`).
+- Confirm before closing an open place, changing permissions or uploading a video.
+  A plugin keyboard or mouse target can change Studio itself. Verify the widget first.
 - **Never destroy services.** `Workspace`, `ReplicatedStorage`, `ServerScriptService`, and
   friends. Never `game:ClearAllChildren()`. What Studio does then has not been tested here; do not
   find out on a real place.

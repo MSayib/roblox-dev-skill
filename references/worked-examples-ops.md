@@ -3,7 +3,7 @@
 > Companion to [worked-examples.md](worked-examples.md) (which covers Gameplay, Data, Input &
 > 3D/Physics Playtest examples **#1, #6, #7, #8, and #9**). This file covers operational
 > workflows: MCP debugging, legacy API migration, API dump verification, trust-boundary refusals,
-> and routing to Studio's 18 built-in `rbx-*` skills.
+> and routing to Studio's 21 built-in `rbx-*` skills.
 
 **Two rules that apply to every example below.**
 
@@ -18,7 +18,7 @@
 2. [Migrate a deprecated API](#3-migrate-a-deprecated-api)
 3. [Look up an API you are not certain about](#4-look-up-an-api-you-are-not-certain-about)
 4. [Refuse and redirect a request that breaks the trust boundary](#5-refuse-and-redirect-a-request-that-breaks-the-trust-boundary)
-5. [Auto-Route to Studio's 18 Built-in `rbx-*` Skills and Verify Stale Steps](#10-auto-route-to-studios-18-built-in-rbx--skills-and-verify-stale-steps)
+5. [Auto-Route to Studio's 21 Built-in `rbx-*` Skills and Verify Stale Steps](#10-auto-route-to-studios-21-built-in-rbx--skills-and-verify-stale-steps)
 
 Gameplay, Data, Input & 3D/Physics examples (#1, #6, #7, #8, #9):
 [worked-examples.md](worked-examples.md).
@@ -54,7 +54,7 @@ with `list_plugin_actions` + `open_plugin`.
 3. get_roblox_skill      → load "rbx-debug" if breakpoints / stack inspection are needed
 4. script_read           → read the offending script; line numbers here are real
 5. execute_luau          → inspect live state (datamodel_type: Server or Client)
-6. start_stop_play       → STOP the playtest — multi_edit cannot write during one
+6. start_stop_play       → stop to prepare a clean run, or edit the Edit model and restart to verify
 7. multi_edit            → apply the fix (datamodel_type: Edit only)
 8. start_stop_play       → restart
 9. get_console_output    → confirm the error is gone AND no new warnings appeared
@@ -64,7 +64,7 @@ with `list_plugin_actions` + `open_plugin`.
 
 | What you see | Cause |
 |---|---|
-| `multi_edit` fails during a playtest | Its `datamodel_type` enum is `Edit` only. Step 6 is mandatory |
+| `multi_edit` during Play | Target `Edit` on 0.751. The running session retains its previous source. |
 | `multi_edit` fails with no match | `old_string` must match **exactly**, whitespace included. You skipped `script_read` |
 | The fix lands in the wrong place | A stale `studio_id`. Nothing warns you |
 | `script_grep` line numbers do not match | Known defect. Use it to find *which* script, then `script_read` for *where* |
@@ -194,10 +194,10 @@ why, so the next reader is not misled.
 
 ---
 
-## 10. Auto-Route to Studio's 18 Built-in `rbx-*` Skills and Verify Stale Steps
+## 10. Auto-Route to Studio's 21 Built-in `rbx-*` Skills and Verify Stale Steps
 
-**Trigger:** Any Studio task that overlaps Roblox's **18** built-in `rbx-*` skills in Studio
-`0.749` — device-size UI testing, network latency/loss simulation, MicroProfiler or Luau heap
+**Trigger:** Any Studio task that overlaps Roblox's **21** built-in `rbx-*` skills in Studio
+`0.751` — device-size UI testing, network latency/loss simulation, MicroProfiler or Luau heap
 leaks, `SceneAnalysisService`, streaming conversion, `InputActionSystem`, analytics,
 `ProcessReceipt` auditing, Open Cloud, permissions, unit tests, `ConfigService`, or **UGC
 pre-upload validation & fixing (`rbx-ugc-validation`)**.
@@ -208,14 +208,14 @@ pre-upload validation & fixing (`rbx-ugc-validation`)**.
 - A host whose live tool list still exposes `list_skills` / `skill` (Studio 0.745–0.746) → use
   those names instead when `list_roblox_skills` / `get_roblox_skill` are absent
 
-**Routing:** [mcp-skills-and-open-cloud.md](mcp-skills-and-open-cloud.md#18-built-in-rbx--skills-routing--stale-step-matrix)
-(18-skill matrix) + the paired `roblox-dev-skill` reference for the domain.
+**Routing:** [mcp-skills-and-open-cloud.md](mcp-skills-and-open-cloud.md#21-built-in-rbx--skills-routing--stale-step-matrix)
+(21-skill matrix) + the paired `roblox-dev-skill` reference for the domain.
 
 **Sequence:**
 
 ```text
 1. list_roblox_studios  → pin studio_id once
-2. list_roblox_skills   → inspect the live 18 rbx-* skills before improvising
+2. list_roblox_skills   → inspect the live 21 rbx-* skills before improvising
 3. get_roblox_skill     → load each matching rbx-* skill (e.g., rbx-ugc-validation, rbx-device-simulator-lua,
                           rbx-network-simulator)
 4. Cross-check steps    → patch stale tool/API advice against mcp-skills-and-open-cloud.md before running:

@@ -451,16 +451,6 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "agent-safety-053",
-      "file": "references/agent-safety.md",
-      "quote": "Studio `0.749` ships **18** first-party `rbx-*` skills; inspect the live list first, and",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.749.0.7491426 list_roblox_skills (2026-12-06)",
-      "evidence": "list_roblox_skills returns 18 built-in rbx-* skills in Studio 0.749.0.7491426 (+rbx-ugc-validation).",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "agent-safety-054",
       "file": "references/agent-safety.md",
       "quote": "**Respect `rbx-ugc-validation` non-destructive rules.** `/validate-ugc` is report-only;",
@@ -559,6 +549,26 @@
       "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
       "evidence": "Measured 2026-11-07: Edit reaches them as well.",
       "checked": "2026-11-07, engine 0.746.0.7461269"
+    },
+    {
+      "id": "agent-safety-751-054",
+      "file": "references/agent-safety.md",
+      "quote": "**Bound the work yourself.** Studio 0.751 exposes an `execute_luau` timeout (300 seconds by",
+      "status": "source",
+      "kind": "number",
+      "source": "Studio MCP tool schema 0.751",
+      "evidence": "execute_luau timeout parameter defaults to 300 seconds and is capped at 900. No freeze test performed.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "agent-safety-751-084",
+      "file": "references/agent-safety.md",
+      "quote": "Studio `0.751` lists **21** first-party `rbx-*` skills; inspect the live list first, and",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio MCP 0.751.0.7511598",
+      "evidence": "Enumerated 50 tools and 21 Roblox skills. Retrieved all 21 guides. Studio MCP guide dated Dec 18 has 33 tool rows.",
+      "checked": "2026-12-24"
     }
   ]
 }

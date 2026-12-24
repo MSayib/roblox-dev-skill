@@ -1,0 +1,34 @@
+{
+  "name": "Solar Wake",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Steer": { "$className": "RemoteEvent" },
+      "Drive": {
+        "$className": "InputContext",
+        "$properties": { "Enabled": true, "Priority": 3000, "Sink": true },
+        "Left": {
+          "$className": "InputAction",
+          "Key": { "$className": "InputBinding", "$properties": { "KeyCode": "A" } },
+          "Arrow": { "$className": "InputBinding", "$properties": { "KeyCode": "Left" } },
+          "Pad": { "$className": "InputBinding", "$properties": { "KeyCode": "DPadLeft" } }
+        },
+        "Right": {
+          "$className": "InputAction",
+          "Key": { "$className": "InputBinding", "$properties": { "KeyCode": "D" } },
+          "Arrow": { "$className": "InputBinding", "$properties": { "KeyCode": "Right" } },
+          "Pad": { "$className": "InputBinding", "$properties": { "KeyCode": "DPadRight" } }
+        },
+        "Start": {
+          "$className": "InputAction",
+          "Key": { "$className": "InputBinding", "$properties": { "KeyCode": "Space" } },
+          "Pad": { "$className": "InputBinding", "$properties": { "KeyCode": "ButtonA" } }
+        }
+      }
+    },
+    "ServerScriptService": { "Race": { "$path": "Race.server.luau" } },
+    "StarterPlayer": {
+      "StarterPlayerScripts": { "Pilot": { "$path": "Pilot.client.luau" } }
+    }
+  }
+}

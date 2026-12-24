@@ -9,9 +9,9 @@ The skill integrates with a **local API reference hub** for token-efficient look
 ├── RobloxAPI/
 │   ├── dumps/                         # Full-API-Dump.json per version
 │   │   └── latest.json → (symlink)
-│   ├── classes/                       # one JSON per class (968 on 0.749, ~2 KB median)
-│   ├── enums/                         # one JSON per enum (667 on 0.749)
-│   ├── services/                      # service classes (273 on 0.749)
+│   ├── classes/                       # one JSON per class (983 on 0.751, ~2 KB median)
+│   ├── enums/                         # one JSON per enum (682 on 0.751)
+│   ├── services/                      # names ending in Service (281 on 0.751)
 │   ├── deprecated/                    # 48 deprecated class JSONs
 │   ├── class-index.json               # Lightweight index for quick lookup
 │   ├── enum-index.json
@@ -28,13 +28,9 @@ The skill integrates with a **local API reference hub** for token-efficient look
 └── README.md
 ```
 
-**Why?** Re-measured 2026-12-06 on 0.749.0.7491426: the full dump is **8,915,032 bytes**, while the
-968 split class files are **101 B min / 2,064 B median / 4,913 B mean / 107,211 B max**. A typical
-class lookup therefore reads about **0.02%** of the dump. (An earlier README claimed "845× smaller"
-from a "~10KB" class file; neither number is reproducible — the median class file is ~2 KB.
-`SKILL.md` carries the command that re-measures both. It is a portable `python3` one-liner that
-follows the `latest.json` symlink with `os.path.realpath`; `stat` is avoided because `stat -f`
-means different things on macOS and Linux.)
+Measured 2026-12-24 on 0.751.0.7511598, the full dump was 9,165,949 bytes. The 983 class files
+ranged from 101 to 107,988 bytes with a median of 2,093 bytes (about 0.02% of the full dump).
+See [SKILL.md](../SKILL.md) for the portable measurement command.
 
 ## Setting up and refreshing RobloxDocs
 

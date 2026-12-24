@@ -27,8 +27,8 @@ This script:
     audit decides if that is a defect);
   * prints counts per file and status, and with --report writes a Markdown view (docs/claims.md).
 
-With --strict, exit 1 on any stale claim, any uncovered high-risk line, or any prose API mention
-that does not exist in the dump.
+Strict mode requires a dump and a non-empty register, with no stale or unverified claims,
+uncovered high-risk lines or missing API members.
 """
 import glob, json, os, re, sys
 
@@ -304,7 +304,7 @@ def main(argv):
         with open(os.path.join(ROOT, opt('--report')), 'w', encoding='utf-8') as f:
             f.write('\n'.join(out) + '\n')
 
-    bad = problems or uncovered or api_missing
+    bad = problems or uncovered or api_missing or by_status["unverified"] or not dump or not claims
     return 1 if (bad and '--strict' in argv) else 0
 
 

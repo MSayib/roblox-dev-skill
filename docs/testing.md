@@ -23,8 +23,7 @@ python3 tools/skill-test/extract_blocks.py "$OUT"          # every ```luau / ```
 python3 tools/skill-test/run_static.py "$OUT" --strict     # luau-lsp, exit 1 on any unexplained finding
 ```
 
-`run_static.py` needs [`luau-lsp`](https://github.com/JohnnyMorganz/luau-lsp) **1.70.1 or newer** (1.69
-has no type definition for `coroutine.finally`; CI pins 1.70.1) (it finds a rokit or
+`run_static.py` needs [`luau-lsp`](https://github.com/JohnnyMorganz/luau-lsp) **1.71.0** (CI pin for loop bindings and vector buffers) (it finds a rokit or
 aftman install, or pass `--luau-lsp PATH`) and downloads the current Roblox definitions. It analyses
 **every block in strict mode** (nonstrict mode does not report unknown globals, so a fragment would
 look complete) against what a **game Script** may touch; blocks marked `plugin` are checked against
@@ -73,7 +72,7 @@ it returns `[SKILLTEST] DONE plugin cases=N ok=N expect-pass=E expect-fail=0`.
   `require` (the official ProfileStore from its repository, plus the skill's own `ObjectPool`,
   `ReceiptHandler` and `PlayerDataSchema` blocks).
 - Nothing in the place is removed: services are listed without `$path`, so Rojo leaves their
-  existing children alone. Use a throwaway place: some examples write to DataStores.
+  existing children alone. Use a dedicated published test universe with Studio API access and default chat channels. Some examples write to DataStores. An unpublished file cannot exercise the full suite.
 - Check the console for `Infinite yield` warnings too. A block stuck on `WaitForChild` did not run
   to the end and is not tested.
 
@@ -149,16 +148,30 @@ or **false** (verified wrong and fixed; the old wrong text must not come back). 
 - writes [`claims.md`](claims.md), the per-file status table and the evidence for every verified
   claim.
 
-A claim that cannot be verified must say so in the text, or go.
+Strict mode also rejects an absent dump, empty register or unverified entries. Record the scope of the evidence for each claim.
 
 ## Evals
 
-`evals/evals.json` holds prompts with the expected references and what a correct answer must and
-must not do. Run them against a local install with your agent (for Claude Code:
-`claude -p "<prompt>"` from any directory), and compare the answer with the `notes`.
-`tests/e2e/run_evals.py OUT_DIR ID [ID ...]` does this headless with no MCP server and read-only
-tools, and reports trigger accuracy. It exits non-zero when the ids match nothing, so a run of nothing
-cannot look like a pass. In zsh an unquoted `$IDS` stays one argument: pipe the ids through `xargs`.
+The [prompt bank](https://github.com/MSayib/roblox-dev-skill/blob/master/evals/evals.json) records the expected trigger, useful references and
+answer criteria. Run a sample against the installed skill. Each prompt consumes an agent turn.
+
+```bash
+python3 tests/e2e/run_evals.py "$(mktemp -d)" 25 84 91 112 116 117 118 119 120 --runner codex
+```
+
+- **Codex** (tested with CLI 0.179.0 on macOS) runs each prompt in a temporary home with
+  a link to the installed `~/.agents/skills/roblox-dev-skill`. It keeps the CLI login location,
+  ignores user configuration, requests a dry run and uses a read-only sandbox. This isolates
+  discovery from other user skills. It cannot verify routing in an overloaded global catalog.
+- **Claude Code** (default) uses a fresh working directory, strict MCP configuration and
+  read-only tools. The runner records the explicit Skill call.
+- For Codex, a positive observation requires a successful command that names this skill and
+  returns text unique to the router or a reference. Output containing only a filename, failed
+  reads and shared boilerplate do not count. A truncated skill catalog or missing final answer
+  invalidates the measurement. This proxy can miss other reading methods. Inspect the answer
+  and notes in each result file before drawing conclusions about content.
+- Both runners return nonzero for mismatched triggers or unmeasured cases. Use individual
+  integer IDs. In zsh an unquoted `$IDS` stays one argument.
 
 ## Re-running refusals
 
@@ -168,6 +181,10 @@ three APIs the skill called refused had started working. Run them from a `Script
 and a Script under an `Actor`, and test each method: one method's error had been written up as a whole
 service being disabled. Give a probe that may hang a timed thread, because a call that yields forever
 in `execute_luau` ends in `Request timeout`.
+
+## Regression checks
+
+Run `python3 -m unittest discover -s tests/weekly` to exercise diff visibility, eval selection and failed analyzer handling. Compare each DONE count with the generated suite before accepting the run. Inspect the log for asset failures even when the counters pass. The [latest test record](verification-0.751.md) includes exclusions.
 
 ## Contributing
 

@@ -1,13 +1,21 @@
 {
   "skill_name": "roblox-dev-skill",
-  "version": "2.24.0",
-  "last_updated": "2026-12-06T14:00:00+07:00",
-  "last_updated_by": "antigravity (Engine 0.749.0.7491426 + Luau 0.749 sync, 41 MCP tools +list_plugin_actions/+open_plugin, 18 built-in rbx-* skills +rbx-ugc-validation, video_capture fixed in Play Client, progressive-disclosure modular split 14->20 flat references/*.md, sharded tools/skill-test/claims/ & generated/suite/)",
-  "update_source": "clientsettings client-version (0.749.0.7491426); luau-lang/luau 0.749 release (2026-12-04) + flag diff; clientsettingscdn PCStudioApp/MacStudioApp/PCDesktopClient/MacDesktopClient/AndroidApp/iOSApp flags (2026-12-06); 0.748.0.7481526->0.749.0.7491426 dump diff (8,915,032 B, 968 classes +8, 667 enums +3, 273 *Service files, 354 Service-tagged, 48 deprecated classes, 585 deprecated members); Roblox/creator-docs studio/mcp.md (2026-11-24); 41 live MCP tool schemas + 18 built-in rbx-* skills; live Studio 0.749.0.7491426 probes across Plugin/Server/Client/Actor + list_plugin_actions/open_plugin/video_capture/ValidateUGCAccessoryAsync + Rojo 34871 harness",
-  "engine_version_at_update": "0.749.0.7491426",
-  "luau_version_at_update": "0.749",
+  "version": "2.25.0",
+  "last_updated": "2026-12-24T10:50:00+07:00",
+  "last_updated_by": "OpenAI Codex",
+  "update_source": "MacStudio and WindowsStudio64 clientsettings, Full-API-Dump.json, Luau 0.750 and 0.751 release notes, six app settings, Creator Docs and Studio MCP.",
+  "engine_version_at_update": "0.751.0.7511598",
+  "luau_version_at_update": "0.751",
   "update_interval_days": 7,
   "update_history": [
+    {
+      "date": "2026-12-24T10:50:00+07:00",
+      "version": "2.25.0",
+      "changes": "Correct mixed-security API diff and eval selection. Document binary serialization, vector buffers, readiness, 50 live tools and 21 Studio skills. Add Solar Wake and its playtest GIF.",
+      "engine_version": "0.751.0.7511598",
+      "decision_by": "Maintainer requested weekly refresh",
+      "verified_by": "Studio Edit, server, client and Actor probes, Rojo 7.8.1 harness, strict static analysis, claims and API audit. Scope and results in docs/verification-0.751.md."
+    },
     {
       "date": "2026-12-06T14:00:00+07:00",
       "version": "2.24.0",

@@ -459,6 +459,16 @@
       "source": "0.748 & 0.749.0.7491426 API dumps (2026-12-06)",
       "evidence": "ParticleEmitter2D gained LightInfluence in 0.748 and the 19 AlphaErosion/Detail*/Warp* properties in 0.749 (remains NotBrowsable).",
       "checked": "2026-12-06"
+    },
+    {
+      "id": "ui-systems-751-521",
+      "file": "references/ui-systems.md",
+      "quote": "properties. The 0.751 dump drops `NotBrowsable`. Construction worked in Studio, which alone cannot establish publish eligibility.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "docs/studio-0.751.csv",
+      "evidence": "ParticleEmitter2D constructed in each context. NotBrowsable removed in the dump.",
+      "checked": "2026-12-24"
     }
   ]
 }

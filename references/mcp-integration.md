@@ -1,15 +1,15 @@
 # Roblox Studio MCP Integration
 
-> **Primary source (re-verified 2026-12-06, Studio 0.749.0.7491426):**
+> **Primary source (re-verified 2026-12-24, Studio 0.751.0.7511598):**
 > https://create.roblox.com/docs/studio/mcp — raw markdown at
 > `https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/studio/mcp.md`
-> (updated `2026-11-24`) — and https://create.roblox.com/docs/studio/mcp-open-cloud for Open Cloud
+> (Studio guide dated `2026-12-18`) — and https://create.roblox.com/docs/studio/mcp-open-cloud for Open Cloud
 > and MCP Permissions.
 >
 > Every tool description below is taken from that page or from the live tool schema of the
 > installed server. Where the two disagree, both readings are given.
 
-> **Companion reference:** For the **18 built-in `rbx-*` Studio skills** (routing, ownership,
+> **Companion reference:** For the **21 built-in `rbx-*` Studio skills** (routing, ownership,
 > `rbx-ugc-validation`, and re-verified stale-step caveats) and **Open Cloud (`open_cloud_invoke`)
 > & MCP Permissions**, see [mcp-skills-and-open-cloud.md](mcp-skills-and-open-cloud.md).
 
@@ -68,11 +68,11 @@ the schema with tool-search before calling.
   listed by name or file path.
 - **`datamodel_type` (`Edit` / `Client` / `Server`) — required on the tools that take it.**
   `Edit` is the saved place. `Client` and `Server` exist **only while a playtest is running**.
-  Call `get_studio_state` to see which are currently available. Note the asymmetry:
-  `execute_luau` and `search_game_tree` accept all three, but **`multi_edit` accepts `Edit` only** —
-  you cannot edit scripts through MCP while a playtest is running — and `character_navigation`,
-  `user_keyboard_input`, `user_mouse_input`, and `video_capture` accept `Client` only. During a
-  playtest `Edit` is refused: `Edit datamodel is not available in Play mode` (tested 2026-11-07).
+  Check `get_studio_state` and the individual tool schema. In Studio 0.751 during Play, the
+  state listed Client and Server with an extra note about Edit. An Edit `multi_edit` changed
+  a probe's source in the place while the server still had the previous text. Restart to run it.
+  `execute_luau` can target all three. For game input use Client. To target a plugin window,
+  pass `plugin_gui_id` with Client or Edit. Navigation and video still require Client.
 
 **Two things this file will not claim:**
 
@@ -133,13 +133,19 @@ and re-check the JSON syntax. Any client that supports `stdio` works.
 
 ## Tool Reference
 
-**Counts, stated precisely.** The official docs page (`studio/mcp.md`, updated `2026-11-24`) lists
-**30 documented tools** (still naming `skill` instead of `get_roblox_skill`). **On 2026-12-06
-(Studio 0.749.0.7491426) the live build exposes 41 tools**: the 39 of Studio 0.748.0.7481526
-(`2026-11-23`) plus **`list_plugin_actions`** and **`open_plugin`**. (Earlier snapshots: 39 in
-Studio 0.748, 35 in Studio 0.746, 31 in Studio 0.745, 28 in Studio 0.743–0.744.) Tool sets move,
-and older hosts (0.745–0.746) exposed `list_skills` / `skill`: check the host's live tool list
-before calling.
+On 2026-12-24 the Studio 0.751 host exposed 50 tools. The guide dated 2026-12-18
+had 33 tool rows and still named `skill`. Inspect the live schemas before each workflow.
+
+### Place, permissions and guidance
+
+| Tool | How to use it |
+|---|---|
+| `get_best_practices` | Get the index before planning, then narrow by `query` or `area`. Check recommendations against runtime probes. |
+| `list_place` / `open_place` | On the start page, choose a template, cloud place or local file. Check the returned `studio_id` and re-list after reconnection. |
+| `close_place` | Protect unsaved work and confirm the target before closing. A save prompt can require user input. |
+| `get_permissions` / `request_permission_change` | Inspect scopes, then request a specific change with a reason if authorized. A request needs user approval. |
+| `list_plugin_guis` / `capture_plugin_gui` | Discover widget IDs, then capture the visible target. This is separate from toggling a built-in action. |
+| `generate_animation_from_video` | Edit only. Uploads an approved local MP4 or MOV for processing. Obtain consent first. |
 
 ### Scripts
 
@@ -196,7 +202,7 @@ before calling.
 - In `Edit` it operates on the saved place. In `Client` / `Server` it operates on the live
   playtest DataModel, which only exists while a playtest is running.
 - **It returns values directly** (use `print()` + `get_console_output` for incremental progress).
-- **No automatic timeout.** An infinite loop hangs Studio; split heavy work into ~1000-item
+- **Timeout.** Studio 0.751 accepts seconds (default 300, maximum 900). Split heavy work into ~1000-item
   chunks with `task.wait()` per chunk and parent each chunk before yielding.
 - **A call that yields forever ends in `Request timeout`.** Measured 2026-11-07:
   `HeapProfilerService:ServerRequestDataAsync()` timed out in `Edit` (but returned in 0.4 s in
@@ -252,7 +258,7 @@ A subagent returns one final text summary and cannot be conversed with or nested
 | `generate_material` | Generates a material variant; returns `BaseMaterial` and `Name` (stored in an `AssistantMaterials` folder under `MaterialService`) to set on `BasePart.Material` and `BasePart.MaterialVariant`. |
 | `generate_animation` | Generates R15+ animations from `textPrompt` or upscales an R6 animation (`inputAssetId`) to R15. Optional `duration` (1–30 s per schema; `studio/mcp.md` says up to 10 s) and `instance_path`. Uploads/modifies the rig. |
 | `generate_scene` | **Undocumented.** Generates models/parts from `textPrompt` and/or `images` in an optional `boundingBoxPosition` / `boundingBoxSize` (`useMeshGen` default `true`) and **runs the generated script in the DataModel**. |
-| `generate_avatar` | **Undocumented.** Generates a rigged R15 avatar from `textPrompt` (`pipelineName` `npc` / `modesty`, `dynamicHead`, `r15Plus`), **uploads it as a persistent asset** and inserts it into Workspace. Its description mentions `async`, **but the schema still has no `async` property in Studio 0.749**, so expect the call to block for several minutes. |
+| `generate_avatar` | Generates and uploads a rigged R15 avatar and inserts it into Workspace. Studio 0.751 accepts `async`, `attachedImageUri`, and pipelines `npc`, `modesty` or `platform`. Check quota and permission first. |
 | `auto_setup_avatar` | **Undocumented.** Rigs a static Workspace Model (`instance_path`, or single selected Model) as an R15 avatar (`setup_type` `Platform` default, or `Development`). Schema says do not set Selection with `execute_luau`. Usually 3–5 minutes. |
 | `wait_job_finished` | Waits for a background job (`jobId` from `async: true`) to reach `Completed` / `Failed` / `Cancelled`. Schema `timeout` defaults to 600 s, **capped at 45 seconds for external MCP clients** — loop while `status == "Running"`. |
 | `store_image` | **Local file → URI.** Loads a png/jpg/jpeg from an absolute local path (**max 5 MB**) and returns an `IMAGEID_<id>` URI (e.g. `attachedImageUri` for `generate_procedural_model`). |
@@ -263,14 +269,14 @@ A subagent returns one final text summary and cannot be conversed with or nested
 | Tool | What it does |
 |---|---|
 | `http_get` | Fetches Roblox documentation **from an allowlist only** (`create.roblox.com/docs`, `github.com/Roblox/libmp`; URL must end in `.md` or be `llms.txt` — `llms-full.txt` and `openapi.json` are rejected). Use `query` + `context_lines` for token efficiency. *(Note: `github.com/Roblox/libmp/blob/….md` returns GitHub HTML; fetch `raw.githubusercontent.com/Roblox/libmp/main/…` with host fetch/`curl`, or use `get_roblox_skill("rbx-perf-profiling")`.)* |
-| `list_roblox_skills` | Lists all **18** built-in `rbx-*` skills in Studio `0.749` (and any user skills). Read-only. *(Older 0.745–0.746 hosts exposed `list_skills`.)* |
+| `list_roblox_skills` | Listed **21** built-in `rbx-*` skills in Studio `0.751` (and any user skills). Read-only. *(Older 0.745–0.746 hosts exposed `list_skills`.)* |
 | `get_roblox_skill` | Loads Roblox's first-party guide for a named `rbx-*` or user skill (`skill_name`, `studio_id`). *(Older 0.745–0.746 hosts and `studio/mcp.md` name `skill`.)* |
 | `create_skill` | Creates and publishes a **user** skill (`skill_name`, `skill_description`, `skill_body`; may not start with `rbx-`). Account-scoped persistent state outside the place — ask before calling. |
 | `edit_skill` | Renames or replaces the full body of a user-created skill (no diff; cannot edit `rbx-*` skills; no MCP delete tool — delete in **Assistant Settings → Skills**). Ask before calling and read with `get_roblox_skill` first. |
 | `submit_feedback` | Sends feedback **about Roblox Studio and its MCP tools only** — never about the user's game or user (`feedback` ≤4000 bytes, `studio_id`). One specific issue per call; **never** send source code, PII, or credentials; do not call if the user opted out; report in one short sentence after succeeding. |
 | `open_cloud_invoke` | Calls `https://apis.roblox.com` endpoints using short-lived Studio-scoped tokens (no API key). See [mcp-skills-and-open-cloud.md](mcp-skills-and-open-cloud.md#open-cloud-open_cloud_invoke--mcp-permissions). |
 
-> For the complete **18 built-in `rbx-*` skills routing & stale-step verification matrix**
+> For the complete **21 built-in `rbx-*` skills routing & stale-step verification matrix**
 > (including the new `rbx-ugc-validation` skill) and **Open Cloud / MCP Permissions**, see
 > [mcp-skills-and-open-cloud.md](mcp-skills-and-open-cloud.md).
 
@@ -290,7 +296,7 @@ A subagent returns one final text summary and cannot be conversed with or nested
 
 > Treat undocumented tools as unsupported: they may change or vanish without a release note (for
 > example, `list_plugin_guis` and `capture_plugin_gui` appeared in Studio 0.742 and were removed in
-> 0.743+).
+> 0.743, then returned in 0.751).
 
 ### Known tool defect
 
@@ -338,8 +344,7 @@ references and discard work done outside the agent session.
 6. start_stop_play       →  restart and confirm via get_console_output
 ```
 
-> **Step 4 is mandatory.** `multi_edit` accepts `datamodel_type: "Edit"` only. Inspecting live
-> state with `execute_luau` in `Server` / `Client` during Play is fine.
+> On 0.751 you can also apply the Edit change before stopping Play. Restart to verify it.
 
 ### 4. Legacy Pattern Detection
 
@@ -357,8 +362,8 @@ references and discard work done outside the agent session.
 For debugging, device-form-factor UI testing, MicroProfiler or heap analysis, scene analysis,
 streaming, analytics, Open Cloud, permissions, `ProcessReceipt` audits, or UGC validation, call
 `list_roblox_skills` and then `get_roblox_skill` with the matching `rbx-*` name before hand-rolling
-an approach. Cross-check their steps against the **18-skill matrix** in
-[mcp-skills-and-open-cloud.md](mcp-skills-and-open-cloud.md#18-built-in-rbx--skills-routing--stale-step-matrix)
+an approach. Cross-check their steps against the **21-skill matrix** in
+[mcp-skills-and-open-cloud.md](mcp-skills-and-open-cloud.md#21-built-in-rbx--skills-routing--stale-step-matrix)
 before executing (e.g., pass `studio_id` instead of phantom `set_active_studio`, and
 `get_roblox_skill` instead of `skill`).
 
@@ -388,7 +393,7 @@ before executing (e.g., pass `studio_id` instead of phantom `set_active_studio`,
 4. Visual verification    →  screen_capture (default for static checks) OR video_capture in Play Client
                              (is_start: true → action → is_start: false; returns mp4 + manifest.json + pts.json
                              for motion, stutter, timing, or flicker — verified working in Studio 0.749.0.7491426)
-5. start_stop_play        →  stop playtest before any multi_edit fix
+5. start_stop_play        →  restart the playtest after a fix
 ```
 
 **Observed caveats:**
@@ -419,7 +424,7 @@ before executing (e.g., pass `studio_id` instead of phantom `set_active_studio`,
 
 Summary only — the full threat model is in [agent-safety.md](agent-safety.md).
 
-- **`execute_luau` is the command bar.** Plugin-level privilege, no timeout, no undo guarantee, no
+- **`execute_luau` is the command bar.** Plugin-level privilege, bounded execution, no undo guarantee, no
   dry-run.
 - **Never delete services** (`Workspace`, `ReplicatedStorage`, …) and never `game:ClearAllChildren()`.
 - **Confirm the target place before the first mutation**, especially with several Studio windows open.
@@ -441,14 +446,14 @@ Errors that were in this file (or shifted across Studio builds) and are now fixe
 | Wrong / superseded claim | Reality | Verified |
 |---|---|---|
 | `run_as_job` is a tool | **No such tool.** Async is a per-tool `async: true` argument returning a `jobId`; `wait_job_finished` consumes it. | Docs + live schemas, 2026-09-25 |
-| `multi_edit` edits multiple scripts with `{scriptPath, newSource}` or works during Play | **One script per call** (`file_path` + `edits[{old_string, new_string, replace_all}]`), atomic, **`Edit` datamodel only**. | Live schema + docs |
+| `multi_edit` patches running scripts | One script per call, exact matches in the Edit model. Restart Play to use the change. | Studio 0.751 |
 | "MCP tools do not return Luau values directly" | `execute_luau` **returns the result or the error**. | Live schema + docs |
 | `upload_image` uploads a local image file | Uploads a **batch from HTTP(S) URLs** → assetId map. Local files use `store_image` → `IMAGEID_` URI (≤5 MB). | Live schemas |
 | `http_get` fetches any URL | **Allowlisted** to Roblox docs domains; must end in `.md` or be `llms.txt` (`llms-full.txt` / `openapi.json` rejected). | Live schema |
-| `list_plugin_guis` / `capture_plugin_gui` exist | Appeared in Studio 0.742, **removed in 0.743+**. Replaced in 0.749 by `list_plugin_actions` + `open_plugin` (for toggling built-in Studio plugins). | Live tool list, 2026-10-17 & 2026-12-06 |
+| Plugin GUI tools are gone | Both tools are in the 0.751 schema. Widget enumeration returned a list. | Studio 0.751 |
 | `list_skills` / `skill` as primary names | Renamed to **`list_roblox_skills`** / **`get_roblox_skill`** in Studio 0.748+ (older 0.745–0.746 hosts and `studio/mcp.md` still show old names). | Live schemas, 2026-11-23 |
 | `segment_mesh` works on any `Model` | Studio 0.748 fails on a multi-MeshPart `Model` with `SegmentRequiresSingleMeshPart`; pass a single `MeshPart`. | Studio 0.748.0.7481526 |
 | `wait_job_finished` waits up to 600 s in one call | Schema `timeout` defaults to 600 s, **capped at 45 s per call for external MCP clients**; loop while `status == "Running"`. | Live schema + Studio 0.748 |
 | `video_capture` fails in Play `Client` (`Target is not reachable`) | **Fixed in Studio 0.749.0.7491426:** `is_start: true` → `false` in Play `Client` returned `status: "completed"`, `warnings: []`, and local `mp4` + `manifest.json` + `pts.json` paths (it had failed in 0.748.0.7481526). | Studio 0.749.0.7491426, 2026-12-06 |
-| 39 live tools / 17 `rbx-*` skills (Studio 0.748) | **41 live tools** (`+list_plugin_actions`, `+open_plugin`; **30** in `studio/mcp.md` `2026-11-24`) and **18 `rbx-*` skills** (`+rbx-ugc-validation`) in Studio `0.749.0.7491426`. | Live schemas + Studio 0.749, 2026-12-06 |
+| Fixed tool or skill counts | Discover the host before routing. | 50 tools and 21 Roblox skills on 2026-12-24 |
 | `set_active_studio` is a tool | Does not exist. Targeting is per call via `studio_id`. | Official docs |

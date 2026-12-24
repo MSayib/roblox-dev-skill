@@ -75,7 +75,10 @@ def main(argv):
             os.makedirs(os.path.dirname(path), exist_ok=True)
             urllib.request.urlretrieve(DEFS_URL.replace('None', level), path)
         defs[level] = os.path.abspath(path)
-    manifest = json.load(open(os.path.join(out, 'manifest.json'), encoding='utf-8'))
+    with open(os.path.join(out, 'manifest.json'), encoding='utf-8') as f:
+        manifest = json.load(f)
+    if not manifest:
+        sys.exit('run_static: empty manifest')
     directives = {b['id']: b['directives'] for b in manifest}
     # Analyse every block in strict mode, the skill's standard. A block that does not start with a
     # mode directive gets "--!strict" prepended: nonstrict mode does not report unknown globals, so a
@@ -83,7 +86,8 @@ def main(argv):
     os.makedirs(os.path.join(out, 'strict'), exist_ok=True)
     comp, lines = {}, {}
     for b in manifest:
-        src = open(os.path.join(out, 'blocks', b['id'] + '.luau'), encoding='utf-8').read()
+        with open(os.path.join(out, 'blocks', b['id'] + '.luau'), encoding='utf-8') as f:
+            src = f.read()
         comp[b['id']] = c = compose(src, directives[b['id']])
         directives[b['id']] = c.directives
         lines[b['id']] = src.split('\n')
@@ -102,12 +106,23 @@ def main(argv):
         # Debug-prefixed one, and an unknown name is ignored. luau-lsp 1.69 has neither and reports
         # "Key 'finally' not found"; use 1.70.1 or newer.
         proc = subprocess.run([lsp, 'analyze', '--no-flags-enabled', '--flag:LuauSolverV2=true',
+                               '--flag:LuauExperimentalIfLocalSyntax=true',
+                               '--flag:LuauExperimentalIfLocalAnalysis=true',
+                               '--flag:LuauExperimentalWhileLocalSyntax=true',
+                               '--flag:LuauExperimentalWhileLocalAnalysis=true',
+                               '--flag:LuauBufferVectorLibrary=true',
                                '--flag:LuauCoroutineFinallyAnalysis=true',
                                '--flag:DebugLuauCoroutineFinallyAnalysis=true',
                                '--platform', 'roblox', '--defs', f'@roblox={defs[level]}',
                                *[os.path.join('strict', i + '.luau') for i in ids]],
                               cwd=out, capture_output=True, text=True, encoding='utf-8', errors='replace')
-        output += proc.stdout + proc.stderr
+        diagnostics = proc.stdout + proc.stderr
+        # Type errors exit 1, but a missing definition or a crashed analyzer must
+        # never turn into a clean report just because LINE matched nothing.
+        if proc.returncode and (proc.returncode != 1 or not any(
+                LINE.search(line.replace('\\', '/')) for line in diagnostics.splitlines())):
+            sys.exit(f'luau-lsp failed ({level}, exit {proc.returncode}): {diagnostics[-1500:]}')
+        output += diagnostics
     report = {b['id']: dict(file=b['file'], line=b['line'], fragment=False, missing=[], findings=[],
                             composed=bool({'prelude', 'expect'} & set(directives[b['id']])))
               for b in manifest}
