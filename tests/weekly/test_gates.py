@@ -42,3 +42,35 @@ class GateTests(unittest.TestCase):
             with patch('subprocess.run', return_value=subprocess.CompletedProcess([], 1, '', 'bad defs')):
                 with self.assertRaisesRegex(SystemExit, 'luau-lsp failed'):
                     run_static.main([d, '--strict'])
+
+
+class CodexEvidenceTests(unittest.TestCase):
+    def probe(self, *, status='completed', output='', complete=True, warning=False):
+        common = 'A long boilerplate line shared across multiple guides'
+        with tempfile.TemporaryDirectory() as d:
+            skill = Path(d) / 'roblox-dev-skill'
+            (skill / 'references').mkdir(parents=True)
+            (skill / 'SKILL.md').write_text(common)
+            (skill / 'references/guide.md').write_text(common + '\nA distinct API observation in the reference guide')
+            items = [dict(type='command_execution', command='cat roblox-dev-skill/references/guide.md',
+                          status=status, aggregated_output=output),
+                     dict(type='agent_message', phase='final_answer', text='done')]
+            if warning:
+                items.append(dict(type='error', message='Exceeded skills context budget'))
+            events = [dict(type='item.completed', item=item) for item in items]
+            if complete:
+                events.append(dict(type='turn.completed'))
+            rec = dict(error=None)
+            run_evals.codex_eval.evaluate(events, skill, rec)
+            return rec
+
+    def test_file_names_failed_reads_and_boilerplate_are_not_evidence(self):
+        self.assertFalse(self.probe(output='roblox-dev-skill/SKILL.md')['triggered'])
+        self.assertFalse(self.probe(output='A long boilerplate line shared across multiple guides')['triggered'])
+        line = 'A distinct API observation in the reference guide'
+        self.assertFalse(self.probe(status='failed', output=line)['triggered'])
+        self.assertEqual(self.probe(output=line)['skill_files'], ['guide.md'])
+
+    def test_catalog_overflow_and_partial_turns_are_unmeasured(self):
+        self.assertTrue(self.probe(complete=False)['error'])
+        self.assertTrue(self.probe(warning=True)['error'])

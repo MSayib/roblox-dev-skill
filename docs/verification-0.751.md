@@ -36,3 +36,9 @@ The coin example retained all three coins after malformed requests and 50 out-of
 ## Solar Wake
 
 A separate local Rojo build ran in Studio Play. Invalid inputs before Start created no race attributes. A keyboard-driven run followed the server's route `232212123232212323` to Finish with 18 hits, 3 hull and 3,350 points. Clicking Retry and Right produced lane 3 and reset score to zero while preserving Best. Three misses then produced Wipeout. Studio video capture returned completed with no warnings. The [silent GIF](../examples/solar-wake/play.gif) shows a segment of that run. This test did not publish the game or exercise physical mobile or gamepad devices.
+
+## Codex discovery
+
+Codex CLI 0.179.0 ran [nine selected prompts](testing.md#evals) out of 120 in isolated, read-only sessions. Cases 25, 84, 91, 112, 117, 118 and 119 returned matching text from the installed guides. Neither Unity (116) nor Kotlin (120) did. That gives seven true positives and two true negatives with no observed routing errors in the sample.
+
+This measures guide discovery. It does not certify every answer. For example, case 25 suggested stopping Play first, though this Studio build allowed editing the Edit copy during Play. The normal user catalog exceeded Codex's skill context budget, so the isolated result does not establish automatic discovery there. See the [explicit path workaround](installation.md). ChatGPT upload was not tested.

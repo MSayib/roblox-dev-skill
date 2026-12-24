@@ -152,12 +152,26 @@ Strict mode also rejects an absent dump, empty register or unverified entries. R
 
 ## Evals
 
-`evals/evals.json` holds prompts with the expected references and what a correct answer must and
-must not do. Run them against a local install with your agent (for Claude Code:
-`claude -p "<prompt>"` from any directory), and compare the answer with the `notes`.
-`tests/e2e/run_evals.py OUT_DIR ID [ID ...]` does this headless with no MCP server and read-only
-tools, and reports trigger accuracy. It exits non-zero when the ids match nothing, so a run of nothing
-cannot look like a pass. In zsh an unquoted `$IDS` stays one argument: pipe the ids through `xargs`.
+The [prompt bank](https://github.com/MSayib/roblox-dev-skill/blob/master/evals/evals.json) records the expected trigger, useful references and
+answer criteria. Run a sample against the installed skill. Each prompt consumes an agent turn.
+
+```bash
+python3 tests/e2e/run_evals.py "$(mktemp -d)" 25 84 91 112 116 117 118 119 120 --runner codex
+```
+
+- **Codex** (tested with CLI 0.179.0 on macOS) runs each prompt in a temporary home with
+  a link to the installed `~/.agents/skills/roblox-dev-skill`. It keeps the CLI login location,
+  ignores user configuration, requests a dry run and uses a read-only sandbox. This isolates
+  discovery from other user skills. It cannot verify routing in an overloaded global catalog.
+- **Claude Code** (default) uses a fresh working directory, strict MCP configuration and
+  read-only tools. The runner records the explicit Skill call.
+- For Codex, a positive observation requires a successful command that names this skill and
+  returns text unique to the router or a reference. Output containing only a filename, failed
+  reads and shared boilerplate do not count. A truncated skill catalog or missing final answer
+  invalidates the measurement. This proxy can miss other reading methods. Inspect the answer
+  and notes in each result file before drawing conclusions about content.
+- Both runners return nonzero for mismatched triggers or unmeasured cases. Use individual
+  integer IDs. In zsh an unquoted `$IDS` stays one argument.
 
 ## Re-running refusals
 
