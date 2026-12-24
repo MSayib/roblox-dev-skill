@@ -314,6 +314,18 @@ failure recovery. Data loss is irreversible.
 | Input Action System (IAS) full release | June 11 | `Workspace.PlayerScriptsUseInputActionSystem` — a Studio Properties-window setting. No script (MCP `execute_luau` included) can read or set it: it was `NotScriptable` until 0.742, and since 0.743 it is `RobloxScriptSecurity` ("lacking capability RobloxScript", Studio 0.743). See `references/input-action-system.md` |
 | Roblox Connect calling APIs **SUNSET** | **July 15** | Remove usage before deadline (`SocialService` Call Invite / Phone Book APIs tagged `Deprecated` in 0.749) |
 
+### December 2026 — engine 0.751
+
+Compared 0.749.0.7491426 directly with 0.751.0.7511598 on 2026-12-24.
+The [test record](../docs/verification-0.751.md) distinguishes member lookup from calls.
+
+- **Player readiness.** On the server, check `Player.Presence` against `Enum.PlayerPresence.Connected` before starting gameplay. Recheck on change if still loading. This does not guarantee a character or streamed assets. Studio returned Connected in Play. See [Player](https://create.roblox.com/docs/reference/engine/classes/Player#Presence).
+- **Serialization.** `SerializationService:SerializeValue` and `SerializationService:DeserializeValue` round-tripped a table in Binary. Json failed in both directions and Luau encoding failed as unimplemented. A working Binary codec does not imply support for every format.
+- **Authoring.** Edit returned tables for `GeometryService:NegateAsync` and `GeometryService:SeparateAsync`. Game scripts lacked PluginOrOpenCloud. The same split applied to reading and writing `StarterGui.VirtualCursorMode` and the layered clothing getters and setters on StarterPlayer.
+- **Rendering.** Both audio emitter and listener returned their parent part's transform from `GetWorldCFrame()`. Unparented, each returned nil. Atmosphere start distance read back as set. The camera still read Perspective and size 35 after requesting Orthographic and 43. Verify readback before relying on projection changes.
+- **Navigation.** NavigationService returned nil. The generator, link, modifier and mesh configuration constructors required InternalTest. Use the existing pathfinding workflow until the target supports them.
+- **Migration (dump).** Replace deprecated `BadgeService:CheckUserBadgesAsync` with `BadgeService:GetUserBadgesAsync` after checking its result contract. The latter resolved as a function. No badge request was made. Blob disappeared. The four RunService simulation and animation bind methods now list a priority parameter defaulting to 2000. Parallel registration succeeded only under an Actor.
+
 ### December 2026 — engine 0.749 (`0.749.0.7491426`, ingested 2026-12-06)
 
 Derived by diffing the **0.748.0.7481526 and 0.749.0.7491426 Full API Dumps locally** (`8,915,032` B dump). **968 classes (+8), 667 enums (+3), 273 class files named `*Service` (354 tagged `Service`), 48 deprecated classes (585 deprecated members).** Luau **0.749** (`2026-12-04`) — notably **`if local` / `if const` and `while local` graduated to GA across all 6 apps**, see `luau-fundamentals.md`. Every row marked *(Studio)* was run in Studio `0.749.0.7491426` across `Script` (Server), `LocalScript` (Client), `Actor` (Parallel), and MCP `execute_luau` (Plugin), and all probe scripts were removed afterwards.

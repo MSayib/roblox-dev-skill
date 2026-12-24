@@ -2,6 +2,11 @@
 
 [← README](../README.md)
 
+## OpenAI
+
+- **[Codex](https://developers.openai.com/codex/skills/)** uses `~/.agents/skills/roblox-dev-skill`. Select Codex in the installer. To use this checkout on macOS or Linux, run `bash install.sh --source "$PWD" --agents codex --no-docs --yes` at its root.
+- **[ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)** is available on eligible workspaces. In Plugins → Skills → Add, choose Upload from your computer. Package `SKILL.md`, `references/`, `docs/`, `metadata.json` and `LICENSE` together under `roblox-dev-skill/`. The local installer configures coding agents only. Studio control needs a separate MCP connection.
+
 ## Step 1: Install the skill
 
 One command installs the skill once and links it into every agent you choose. No git clone.

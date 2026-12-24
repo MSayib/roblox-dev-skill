@@ -51,26 +51,6 @@
       "checked": "2026-11-07, engine 0.746.0.7461269"
     },
     {
-      "id": "mcp-integration-140",
-      "file": "references/mcp-skills-and-open-cloud.md",
-      "quote": "unpublished local place cannot use them. Levels: **Safe**, **Balanced** (the default),",
-      "status": "docs",
-      "kind": "negative",
-      "source": "https://create.roblox.com/docs/studio/mcp-open-cloud (creator-docs b032c6b, 2026-11-05)",
-      "evidence": "Access levels table: Safe, Balanced (each game starts here), Full access, Custom. \"Permissions are saved per game, so unpublished local places can't use them.\" \"Your client can't enable them on its own.\"",
-      "checked": "2026-11-07, engine 0.746.0.7461269"
-    },
-    {
-      "id": "mcp-integration-141",
-      "file": "references/mcp-skills-and-open-cloud.md",
-      "quote": "**Full access**, and **Custom**. The client cannot change them.",
-      "status": "docs",
-      "kind": "negative",
-      "source": "https://create.roblox.com/docs/studio/mcp-open-cloud (creator-docs b032c6b, 2026-11-05)",
-      "evidence": "Access levels table: Safe, Balanced (each game starts here), Full access, Custom. \"Permissions are saved per game, so unpublished local places can't use them.\" \"Your client can't enable them on its own.\"",
-      "checked": "2026-11-07, engine 0.746.0.7461269"
-    },
-    {
       "id": "mcp-integration-142",
       "file": "references/mcp-skills-and-open-cloud.md",
       "quote": "**Uploads create permanent assets** owned by the game's owner. Open Cloud cannot archive or delete",
@@ -128,16 +108,6 @@
       "kind": "negative",
       "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
       "evidence": "POST to a nonexistent endpoint with files /private/tmp/nonexistent-probe.png: refused with this text.",
-      "checked": "2026-11-07, engine 0.746.0.7461269"
-    },
-    {
-      "id": "mcp-integration-149",
-      "file": "references/mcp-skills-and-open-cloud.md",
-      "quote": "missing scope fails before anything is sent, so this is safe even for a write scope. Probe one at a",
-      "status": "docs",
-      "kind": "negative",
-      "source": "skill tool output read 2026-11-07, Studio 0.746.0.7461269",
-      "evidence": "rbx-permissions section 2: \"the token request fails before anything is sent, so this is safe even for write scopes\".",
       "checked": "2026-11-07, engine 0.746.0.7461269"
     },
     {
@@ -311,26 +281,6 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "mcp-skills-and-open-cloud-032",
-      "file": "references/mcp-skills-and-open-cloud.md",
-      "quote": "Studio **0.749.0.7491426** exposes **18** first-party skills via `list_roblox_skills` /",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.749.0.7491426 list_roblox_skills (2026-12-06)",
-      "evidence": "list_roblox_skills returned 18 built-in rbx-* skills in Studio 0.749.0.7491426.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "mcp-skills-and-open-cloud-033",
-      "file": "references/mcp-skills-and-open-cloud.md",
-      "quote": "`get_roblox_skill` (up from 17 in Studio 0.748 with the addition of `rbx-ugc-validation`). Use",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.748 vs 0.749 list_roblox_skills (2026-12-06)",
-      "evidence": "Count increased from 17 in 0.748 to 18 in 0.749 with addition of rbx-ugc-validation.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "mcp-skills-and-open-cloud-034",
       "file": "references/mcp-skills-and-open-cloud.md",
       "quote": "**Read them, then check them: first-party does not mean current.** Re-verified in Studio",
@@ -348,16 +298,6 @@
       "kind": "number",
       "source": "Studio 0.749.0.7491426 get_roblox_skill audit (2026-12-06)",
       "evidence": "Multiple large rbx-* skills still reference the old skill tool name in Studio 0.749.0.7491426.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "mcp-skills-and-open-cloud-036",
-      "file": "references/mcp-skills-and-open-cloud.md",
-      "quote": "Built-in `rbx-*` skill | When to load via `get_roblox_skill` | Paired `roblox-dev-skill` ref | Stale steps / caveats re-verified in Studio 0.749",
-      "status": "advice",
-      "kind": "number",
-      "source": "",
-      "evidence": "Routing table header.",
       "checked": "2026-12-06"
     },
     {
@@ -581,16 +521,6 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "mcp-skills-and-open-cloud-059",
-      "file": "references/mcp-skills-and-open-cloud.md",
-      "quote": "a missing scope fails before anything is sent, so this is safe even for a write scope. Probe one at",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Studio 0.746.0.7461269 open_cloud_invoke probe (2026-11-07)",
-      "evidence": "Missing scope returns refusal before sending request to backend.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "mcp-skills-and-open-cloud-060",
       "file": "references/mcp-skills-and-open-cloud.md",
       "quote": "**Your host has its own gate.** In Claude Code on 2026-11-07, the permission classifier refused",
@@ -639,6 +569,36 @@
       "source": "get_roblox_skill(\"rbx-permissions\")",
       "evidence": "rbx-permissions instructs never to bundle sensitive write/cloud-Luau scopes into general requests.",
       "checked": "2026-12-06"
+    },
+    {
+      "id": "mcp-skills-and-open-cloud-751-024",
+      "file": "references/mcp-skills-and-open-cloud.md",
+      "quote": "Studio **0.751.0.7511598** listed **21** first-party skills on 2026-12-24. Use",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio MCP 0.751.0.7511598",
+      "evidence": "Enumerated 50 tools and 21 Roblox skills. Retrieved all 21 guides. Studio MCP guide dated Dec 18 has 33 tool rows.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-skills-and-open-cloud-751-133",
+      "file": "references/mcp-skills-and-open-cloud.md",
+      "quote": "In Studio 0.751 read `get_permissions` for the experience. The current `rbx-permissions` guide",
+      "status": "source",
+      "kind": "number",
+      "source": "Studio rbx-permissions + request_permission_change schema",
+      "evidence": "get_permissions returned per-experience grants. The guide distinguishes grants from endpoint support. No permissions changed.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-skills-and-open-cloud-751-162",
+      "file": "references/mcp-skills-and-open-cloud.md",
+      "quote": "Read `get_permissions` before diagnosing an endpoint failure. A grant alone does not",
+      "status": "source",
+      "kind": "negative",
+      "source": "Studio rbx-permissions + request_permission_change schema",
+      "evidence": "get_permissions returned per-experience grants. The guide distinguishes grants from endpoint support. No permissions changed.",
+      "checked": "2026-12-24"
     }
   ]
 }

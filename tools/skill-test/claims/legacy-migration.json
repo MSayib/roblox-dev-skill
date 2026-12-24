@@ -1059,6 +1059,86 @@
       "source": "API dump 0.742 MarketplaceService.PlayerOwnsAsset",
       "evidence": "Tags Deprecated, PreferredDescriptorName PlayerOwnsAssetAsync.",
       "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "legacy-migration-751-319",
+      "file": "references/legacy-migration.md",
+      "quote": "Compared 0.749.0.7491426 directly with 0.751.0.7511598 on 2026-12-24.",
+      "status": "dump",
+      "kind": "number",
+      "source": "Full-API-Dump.json 0.751.0.7511598",
+      "evidence": "Redownloaded 9,165,949 bytes. Split 983 classes, 682 enums. Compared to 0.749.0.7491426 with diff-api-dumps.py.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "legacy-migration-751-320",
+      "file": "references/legacy-migration.md",
+      "quote": "The [test record](../docs/verification-0.751.md) distinguishes member lookup from calls.",
+      "status": "studio",
+      "kind": "number",
+      "source": "docs/studio-0.751.csv",
+      "evidence": "The record labels lookups separately from calls.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "legacy-migration-751-322",
+      "file": "references/legacy-migration.md",
+      "quote": "**Player readiness.** On the server, check `Player.Presence` against `Enum.PlayerPresence.Connected` before starting gameplay. Recheck on change if still loading. This does not guarantee a character or streamed assets. Studio returned Connected in Play. See [Player](https://create.roblox.com/docs/reference/engine/classes/Player#Presence).",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Player.Presence docs + get_best_practices",
+      "evidence": "Play read Connected on client, server and Actor. The loading and ad flow is documentation only.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "legacy-migration-751-323",
+      "file": "references/legacy-migration.md",
+      "quote": "**Serialization.** `SerializationService:SerializeValue` and `SerializationService:DeserializeValue` round-tripped a table in Binary. Json failed in both directions and Luau encoding failed as unimplemented. A working Binary codec does not imply support for every format.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "docs/studio-0.751.csv",
+      "evidence": "Binary decoded score 37 in four contexts. Json read and write and Luau write reported unimplemented.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "legacy-migration-751-324",
+      "file": "references/legacy-migration.md",
+      "quote": "**Authoring.** Edit returned tables for `GeometryService:NegateAsync` and `GeometryService:SeparateAsync`. Game scripts lacked PluginOrOpenCloud. The same split applied to reading and writing `StarterGui.VirtualCursorMode` and the layered clothing getters and setters on StarterPlayer.",
+      "status": "studio",
+      "kind": "negative",
+      "source": "docs/studio-0.751.csv",
+      "evidence": "Negate and Separate returned tables in Edit. Clothing and virtual cursor reads and writes succeeded there, blocked in game scripts.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "legacy-migration-751-325",
+      "file": "references/legacy-migration.md",
+      "quote": "**Rendering.** Both audio emitter and listener returned their parent part's transform from `GetWorldCFrame()`. Unparented, each returned nil. Atmosphere start distance read back as set. The camera still read Perspective and size 35 after requesting Orthographic and 43. Verify readback before relying on projection changes.",
+      "status": "studio",
+      "kind": "number",
+      "source": "docs/studio-0.751.csv",
+      "evidence": "Parented audio transforms returned (1,2,3). Camera read back Perspective and 35.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "legacy-migration-751-326",
+      "file": "references/legacy-migration.md",
+      "quote": "**Navigation.** NavigationService returned nil. The generator, link, modifier and mesh configuration constructors required InternalTest. Use the existing pathfinding workflow until the target supports them.",
+      "status": "studio",
+      "kind": "number",
+      "source": "docs/studio-0.751.csv",
+      "evidence": "NavigationService nil, constructors denied InternalTest.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "legacy-migration-751-327",
+      "file": "references/legacy-migration.md",
+      "quote": "**Migration (dump).** Replace deprecated `BadgeService:CheckUserBadgesAsync` with `BadgeService:GetUserBadgesAsync` after checking its result contract. The latter resolved as a function. No badge request was made. Blob disappeared. The four RunService simulation and animation bind methods now list a priority parameter defaulting to 2000. Parallel registration succeeded only under an Actor.",
+      "status": "dump",
+      "kind": "negative",
+      "source": "Full-API-Dump.json and docs/studio-0.751.csv",
+      "evidence": "PreferredDescriptorName GetUserBadgesAsync. Blob removed. Four RunService signatures include priority 2000. All four registered in an Actor.",
+      "checked": "2026-12-24"
     }
   ]
 }

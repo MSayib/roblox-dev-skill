@@ -23,8 +23,7 @@ python3 tools/skill-test/extract_blocks.py "$OUT"          # every ```luau / ```
 python3 tools/skill-test/run_static.py "$OUT" --strict     # luau-lsp, exit 1 on any unexplained finding
 ```
 
-`run_static.py` needs [`luau-lsp`](https://github.com/JohnnyMorganz/luau-lsp) **1.70.1 or newer** (1.69
-has no type definition for `coroutine.finally`; CI pins 1.70.1) (it finds a rokit or
+`run_static.py` needs [`luau-lsp`](https://github.com/JohnnyMorganz/luau-lsp) **1.71.0** (CI pin for loop bindings and vector buffers) (it finds a rokit or
 aftman install, or pass `--luau-lsp PATH`) and downloads the current Roblox definitions. It analyses
 **every block in strict mode** (nonstrict mode does not report unknown globals, so a fragment would
 look complete) against what a **game Script** may touch; blocks marked `plugin` are checked against
@@ -73,7 +72,7 @@ it returns `[SKILLTEST] DONE plugin cases=N ok=N expect-pass=E expect-fail=0`.
   `require` (the official ProfileStore from its repository, plus the skill's own `ObjectPool`,
   `ReceiptHandler` and `PlayerDataSchema` blocks).
 - Nothing in the place is removed: services are listed without `$path`, so Rojo leaves their
-  existing children alone. Use a throwaway place: some examples write to DataStores.
+  existing children alone. Use a dedicated published test universe with Studio API access and default chat channels. Some examples write to DataStores. An unpublished file cannot exercise the full suite.
 - Check the console for `Infinite yield` warnings too. A block stuck on `WaitForChild` did not run
   to the end and is not tested.
 
@@ -149,7 +148,7 @@ or **false** (verified wrong and fixed; the old wrong text must not come back). 
 - writes [`claims.md`](claims.md), the per-file status table and the evidence for every verified
   claim.
 
-A claim that cannot be verified must say so in the text, or go.
+Strict mode also rejects an absent dump, empty register or unverified entries. Record the scope of the evidence for each claim.
 
 ## Evals
 
@@ -168,6 +167,10 @@ three APIs the skill called refused had started working. Run them from a `Script
 and a Script under an `Actor`, and test each method: one method's error had been written up as a whole
 service being disabled. Give a probe that may hang a timed thread, because a call that yields forever
 in `execute_luau` ends in `Request timeout`.
+
+## Regression checks
+
+Run `python3 -m unittest discover -s tests/weekly` to exercise diff visibility, eval selection and failed analyzer handling. Compare each DONE count with the generated suite before accepting the run. Inspect the log for asset failures even when the counters pass. The [latest test record](verification-0.751.md) includes exclusions.
 
 ## Contributing
 

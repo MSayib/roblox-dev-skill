@@ -771,16 +771,6 @@
       "checked": "2026-11-05, engine 0.746.0.7461264"
     },
     {
-      "id": "luau-fundamentals-102",
-      "file": "references/luau-fundamentals.md",
-      "quote": "Reference for AI coding skill — verified against official Roblox documentation and Luau language release specs (**v0.749**, released 2026-12-04; engine `0.749.0.7491426`, re-tested 2026-12-06).",
-      "status": "source",
-      "kind": "number",
-      "source": "luau-lang/luau 0.749 (2026-12-04) + Studio 0.749.0.7491426 (2026-12-06)",
-      "evidence": "Verified against Luau v0.749 release and Studio 0.749.0.7491426 on 2026-12-06.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "luau-fundamentals-103",
       "file": "references/luau-fundamentals.md",
       "quote": "(`LuauExperimentalWhileLocalSyntax` / `Analysis`), is not in the beta, and fails in Studio 0.748.",
@@ -941,16 +931,6 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "luau-fundamentals-119",
-      "file": "references/luau-fundamentals.md",
-      "quote": "`buffer` page (added 2026-11-05, landed in Luau 0.747 behind `DebugLuauBufferVectorLibrary`) and",
-      "status": "source",
-      "kind": "number",
-      "source": "Roblox/creator-docs buffer.yaml + Luau 0.747",
-      "evidence": "Documented on buffer page; behind DebugLuauBufferVectorLibrary in Luau 0.747.",
-      "checked": "2026-11-23"
-    },
-    {
       "id": "luau-fundamentals-120",
       "file": "references/luau-fundamentals.md",
       "quote": "`FFlagLuauIfLocalBetaFeature = False` in Studio (the opt-in beta gate is retired), while `FFlagLuauExperimentalIfLocalSyntax2 = True`, `FFlagLuauExperimentalIfLocalAnalysis3 = True`, `FFlagLuauExperimentalWhileLocalSyntax = True`, and `FFlagLuauExperimentalWhileLocalAnalysis2 = True` across all 6 apps (`clientsettingscdn`, 2026-12-06).",
@@ -978,16 +958,6 @@
       "kind": "negative",
       "source": "Luau parser / RFC for if local & while local",
       "evidence": "Syntax supports one binding name and one value expression per statement; multi-return or compound declarations are rejected by the parser.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "luau-fundamentals-123",
-      "file": "references/luau-fundamentals.md",
-      "quote": "**External tooling note:** `if local` / `if const` is supported by `luau-lsp 1.70.1` (when syntax flags are enabled), while `while local` may still require a newer `luau-lsp` release (and `<!-- skilltest: beta-syntax -->` under `--no-flags-enabled` static checks) until `luau-lsp` ships Luau 0.749 support.",
-      "status": "source",
-      "kind": "number",
-      "source": "luau-lsp 1.70.1 test run (2026-12-06)",
-      "evidence": "luau-lsp 1.70.1 predates Luau 0.749 while-local defaults; beta-syntax skip tag applies until luau-lsp ships 0.749 support.",
       "checked": "2026-12-06"
     },
     {
@@ -1051,16 +1021,6 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "luau-fundamentals-130",
-      "file": "references/luau-fundamentals.md",
-      "quote": "**`buffer.readvector*f32` / `writevector*f32`**, 0.747 | `DebugLuauBufferVectorLibrary`, `DebugLuauBufferVectorFastcalls` | Documented on `buffer`, but remains **`nil` in Studio `0.749.0.7491426`** *(Studio)*",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
-      "evidence": "buffer.readvector*f32 / writevector*f32 remain nil in Studio 0.749.0.7491426 across all 4 contexts.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "luau-fundamentals-131",
       "file": "references/luau-fundamentals.md",
       "quote": "**`integer`** library (`LuauIntegerLibrary`) | **Clipped in 0.747** (RFC #269); flags removed from open-source Luau | Remains **`nil` in Studio `0.749.0.7491426`** *(Studio)*. Not a Roblox API",
@@ -1071,34 +1031,74 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "luau-fundamentals-132",
-      "file": "references/luau-fundamentals.md",
-      "quote": "**Apart from `coroutine.finally` and `if local` / `while local`, none of these is shippable to live players.** Do not write them into published game code — features that are Studio-only (`@noinline`) or off (`buffer.readvector*f32`, `integer`, Classes, exact tables) will fail for players even if they look shipped in a release note.",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Studio 0.749.0.7491426 + clientsettingscdn (2026-12-06)",
-      "evidence": "Summary warning: coroutine.finally and if local/while local are GA; @noinline is Studio-only and buffer.readvector*f32/integer/Classes/exact tables are off.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "luau-fundamentals-133",
       "file": "references/luau-fundamentals.md",
       "quote": "remain **`nil` in Studio `0.749.0.7491426`** from Script, LocalScript, Actor, and `execute_luau`",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
-      "evidence": "buffer.readvectorf32x2/x3 and writevectorf32x2/x3 returned nil in Script, LocalScript, Actor, and execute_luau.",
-      "checked": "2026-12-06"
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.751.0.7511598",
+      "evidence": "Buffer helpers returned vectors in all four contexts.",
+      "checked": "2026-12-24"
     },
     {
       "id": "luau-fundamentals-134",
       "file": "references/luau-fundamentals.md",
       "quote": "(*tested* 2026-12-06). Do not call them yet: read three floats with `buffer.readf32` instead.",
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.751.0.7511598",
+      "evidence": "Buffer helpers returned vectors in all four contexts.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "luau-fundamentals-751-003",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Reference for AI coding skill — verified against official Roblox documentation and Luau language release specs (**v0.751**, released 2026-12-18, engine `0.751.0.7511598`, re-tested 2026-12-24).",
+      "status": "source",
+      "kind": "number",
+      "source": "https://github.com/luau-lang/luau/releases/tag/0.751",
+      "evidence": "Luau release Dec 18. Studio version() and MacStudio and WindowsStudio64 returned 0.751.0.7511598.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "luau-fundamentals-751-081",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**[0.750](https://github.com/luau-lang/luau/releases/tag/0.750)** | Vector buffer library moved off the debug flag. Analysis fixes include generic bounds and empty packs from `select`. | Both vector widths round-tripped on Studio 0.751. The library and fastcall flags were true on all six apps checked.",
+      "status": "source",
+      "kind": "number",
+      "source": "https://github.com/luau-lang/luau/releases/tag/0.750",
+      "evidence": "Buffer vector library moved off debug flag. Library and Fastcalls true on PC/Mac Studio and desktop, Android and iOS settings. Verified vector reads and writes in Studio.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "luau-fundamentals-751-082",
+      "file": "references/luau-fundamentals.md",
+      "quote": "**[0.751](https://github.com/luau-lang/luau/releases/tag/0.751)** | Fixes for overflowing shifts, extreme `table.find` offsets, native code generation and debugging inside `xpcall`. | Upstream release notes. Do not infer the exact VM revision from the Studio version.",
+      "status": "source",
+      "kind": "number",
+      "source": "https://github.com/luau-lang/luau/releases/tag/0.751",
+      "evidence": "Luau release Dec 18. Studio version() and MacStudio and WindowsStudio64 returned 0.751.0.7511598.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "luau-fundamentals-751-122",
+      "file": "references/luau-fundamentals.md",
+      "quote": "The 2026-12-24 settings still showed `FFlagLuauNoInline` only in the two Studio apps. Keep it out of published code. The vector buffer helpers are covered below.",
+      "status": "source",
+      "kind": "negative",
+      "source": "clientsettingscdn.roblox.com/v2/settings/application",
+      "evidence": "FFlagLuauNoInline true in PCStudioApp and MacStudioApp, absent in PCDesktopClient, MacDesktopClient, AndroidApp and iOSApp.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "luau-fundamentals-751-339",
+      "file": "references/luau-fundamentals.md",
+      "quote": "Studio 0.751 round-tripped vectors in server, client, Actor and Edit. The two-component read",
       "status": "studio",
       "kind": "number",
-      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
-      "evidence": "Tested 2026-12-06: use buffer.readf32 until buffer vector helpers are enabled.",
-      "checked": "2026-12-06"
+      "source": "docs/studio-0.751.csv",
+      "evidence": "vec3 returned 1,2,3 and vec2 returned 1,2,0. Rojo test also passed at byte offset 12.",
+      "checked": "2026-12-24"
     }
   ]
 }

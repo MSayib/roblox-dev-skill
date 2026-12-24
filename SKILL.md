@@ -4,12 +4,12 @@ description: >
   Verified, current Roblox and Luau knowledge for writing, reviewing, debugging and testing Roblox
   experiences. Use for ANY Roblox, Luau or Roblox Studio task, even a quick snippet: scripts,
   RemoteEvents, DataStores/ProfileStore, ProcessReceipt, UI, Input Action System, Parallel Luau,
-  performance, security, deprecated APIs, Rojo, and Studio's 41 MCP tools & 18 rbx-* skills
-  (list_roblox_skills, get_roblox_skill, rbx-ugc-validation, execute_luau, multi_edit, script_read,
+  performance, security, deprecated APIs, Rojo, and Studio's 50 MCP tools & 21 rbx-* skills
+  (list_roblox_skills, get_roblox_skill, get_best_practices, rbx-ugc-validation, execute_luau, multi_edit, script_read,
   open_cloud_invoke, list_plugin_actions, open_plugin, generate_mesh, generate_procedural_model,
   generate_animation, store_image, start_stop_play, screen_capture, video_capture, save_place).
   Holds facts general knowledge gets wrong (Script capability gates, unenabled features, Studio
-  betas, engine 0.749 / Luau 0.749) and Studio-tested workflows; consult before answering from
+  betas, engine 0.751 / Luau 0.751) and Studio-tested workflows; consult before answering from
   memory. Not for non-Roblox Lua (Redis, OpenResty, WoW, LOVE) or other engines.
 ---
 
@@ -19,15 +19,11 @@ Expert development companion for building Roblox experiences with Luau. Grounded
 official Roblox documentation (https://create.roblox.com/docs), the Luau language spec
 (https://luau.org), and the Roblox Lua Style Guide (https://roblox.github.io/lua-style-guide/).
 
-> **Engine**: Roblox Studio **0.749.0.7491426** with **Luau 0.749** — dump downloaded, re-split,
-> and diffed against 0.748 on **2026-12-06**, with every developer-visible change run in Studio
-> 0.749. 968 classes / 667 enums; locally, 273 class files named `*Service` (354 classes carry the
-> `Service` tag) and 48 deprecated classes (585 deprecated members). Official docs checked through
-> 2026-12-06. Newly usable in 0.749: `if local` / `if const` & `while local` graduated across all
-> 6 apps (Studio + PC/Mac/Android/iOS Clients); `AnimationPlayer` unlocked (14/15 members `None`,
-> `SetParameter` still unavailable); `ParticleEmitter` Detail/Warp/AlphaErosion;
-> `TextChatCommand.MatchMode` / `DeliverMessage`; `HapticEffect:GetWaveformKeys()` on `Custom`;
-> `video_capture` in Play `Client`; `AvatarCreationService:ValidateUGCAccessoryAsync` in Edit.
+> **Verified 2026-12-24** · Studio **0.751.0.7511598** · Luau release **0.751**.
+> Full dump compared with 0.749. The 983 classes and 682 enums include gated APIs.
+> Vector buffer reads and writes and binary value serialization worked in Studio.
+> Check `Player.Presence` before starting a round. See `references/legacy-migration.md`
+> for the measured limits and `references/luau-fundamentals.md` for working examples.
 >
 > Roblox ships roughly weekly, so this line is stale by design — never quote it as today's version.
 > Re-derive it instead:
@@ -62,21 +58,27 @@ you:
    (`rbx-ugc-validation`), IAS migration, `ConfigService`, `ProcessReceipt` audit, or unit tests.
    See **Built-in `rbx-*` Skill Routing** below — and verify known stale `rbx-*` steps against
    `references/mcp-skills-and-open-cloud.md`.
-3. **Safety first**: Before the first mutation of any session, read `references/agent-safety.md`.
+3. **Before planning systems or writing Luau**, call `get_best_practices` if available.
+   Follow the matching Studio skill or consult the linked guide with `http_get`.
+   Verify rollout-sensitive recommendations in the target context.
+4. **Safety first**: Before the first mutation of any session, read `references/agent-safety.md`.
    There is no dry-run and no reliable undo; confirm which place you are targeting first.
 
 ### Official Roblox MCP (`Roblox_Studio` server)
 
-`create.roblox.com/docs/studio/mcp` lists **30 tools**. Studio **0.749.0.7491426** exposes **41**
-(those plus `open_cloud_invoke`, `list_plugin_actions`, `open_plugin`, and undocumented/newer
-generation, skill, save, capture, and feedback tools; full count history in
-`references/mcp-integration.md`). Detect what your host exposes rather than trusting this table.
+The 2026-12-18 MCP guide lists **33** tool rows. Studio 0.751 exposed **50** here.
+Use the connected host's schemas. Check the place again after opening or closing one.
 
 | Tool | Purpose |
 |------|---------|
 | `list_roblox_studios` | Enumerate connected Studio instances (name, `studio_id`, place ID) |
+| `list_place` / `open_place` / `close_place` | Start page and place lifecycle. Protect unsaved work, verify the returned studio ID. |
+| `get_best_practices` | Current recommendations by area or query |
+| `get_permissions` / `request_permission_change` | Inspect grants, request the narrowest change with user approval |
+| `list_plugin_guis` / `capture_plugin_gui` | Discover widgets and capture by plugin GUI ID |
+| `generate_animation_from_video` | Upload a local clip for processing, only with permission |
 | `get_studio_state` | Play state **and which `datamodel_type` values are currently available** |
-| `list_roblox_skills` / `get_roblox_skill` | List & load Roblox's 18 first-party `rbx-*` guides (incl. `rbx-ugc-validation`; older hosts: `list_skills` / `skill`) |
+| `list_roblox_skills` / `get_roblox_skill` | List & load Roblox's 21 first-party `rbx-*` guides (incl. `rbx-ugc-validation`; older hosts: `list_skills` / `skill`) |
 | `create_skill` / `edit_skill` | Publish/edit a user skill (persistent on Roblox account; ask first) |
 | `execute_luau` | Run Luau in Studio at plugin privilege (`Edit`/`Client`/`Server`) — **returns result or error**; HTTP & DataStores go through MCP Permissions |
 | `open_cloud_invoke` | Call Open Cloud without an API key, gated by MCP Permissions; uploads create permanent assets (ask first) |
@@ -92,7 +94,7 @@ generation, skill, save, capture, and feedback tools; full count history in
 | `screen_capture` | Capture viewport (`capture_id` required; `camera_position` + `look_at_position` as `[x,y,z]` arrays together) |
 | `video_capture` | Record playtest video (`Client` only; working in 0.749.0.7491426 — pair with `screen_capture` for targeted frames) |
 | `character_navigation` | Move character to a position or instance path (`Client` only; requires walkable navmesh) |
-| `user_mouse_input` / `user_keyboard_input` | Simulate ordered mouse/keyboard actions (`Client` only) |
+| `user_mouse_input` / `user_keyboard_input` | Game input in `Client`, plugin input via `plugin_gui_id` in `Edit` or `Client` |
 | `search_asset` / `insert_asset` | Search Creator Store + Inventory; insert by asset ID |
 | `store_image` / `upload_image` | `store_image`: local png/jpg ≤5 MB → `IMAGEID_` URI. `upload_image`: HTTP(S) URLs → asset IDs |
 | `generate_mesh` / `generate_procedural_model` | Generate textured 3D mesh or attribute-driven `ProceduralModel` (accepts `attachedImageUri`, default `async: true`) |
@@ -107,7 +109,7 @@ generation, skill, save, capture, and feedback tools; full count history in
 | `submit_feedback` | Send ≤4000-byte feedback on Studio/MCP tools (never include source code, PII, or credentials; respect user opt-out) |
 
 > **Core MCP constraints**: `execute_luau` accepts `Edit`/`Client`/`Server`, whereas `multi_edit`
-> accepts **`Edit` only** (stop playtest first) and `script_read` first so `old_string` matches
+> accepts **`Edit` only**, even during Play on 0.751. Restart to run changes. Read first so `old_string` matches
 > verbatim. Confirm `script_grep` lines with `script_read`. There is **no `run_as_job` tool** —
 > async is a per-tool `async: true` arg returning a `jobId`.
 
@@ -135,10 +137,10 @@ reference BEFORE generating code.
 | Agent→Studio safety, destructive MCP ops, `save_place` / `submit_feedback`, prompt injection *(required before first MCP mutation)* | `references/agent-safety.md` |
 | Memory, rendering, streaming, RunService pipeline, thick casts (`RaycastParams.Margin`), Collections | `references/performance-optimization.md` |
 | Parallel Luau & Actors, MicroProfiler/LibMP, `HeapProfilerService`, `SceneAnalysisService` *(read only for multithreading/profiling)* | `references/parallel-luau-and-profiling.md` |
-| Studio MCP setup, 41 tools (`list_plugin_actions`, `open_plugin`, `video_capture`), generative 3D/animation & playtest workflows, corrections log | `references/mcp-integration.md` |
-| 18 built-in `rbx-*` skills (`rbx-ugc-validation`) routing & stale-step matrix, `open_cloud_invoke`, MCP Permissions *(pair with `agent-safety.md` for uploads)* | `references/mcp-skills-and-open-cloud.md` |
+| Studio MCP setup, 50 tools (`list_plugin_actions`, `open_plugin`, `video_capture`), generative 3D/animation & playtest workflows, corrections log | `references/mcp-integration.md` |
+| 21 built-in `rbx-*` skills (`rbx-ugc-validation`) routing & stale-step matrix, `open_cloud_invoke`, MCP Permissions *(pair with `agent-safety.md` for uploads)* | `references/mcp-skills-and-open-cloud.md` |
 | GUI layout, StyleSheets, UIShadow, `Color3` contrast, `StarterGui.InteractionMode`, `ParticleEmitter` / `ParticleEmitter2D` | `references/ui-systems.md` |
-| Deprecated APIs, modern replacements, & recent Engine `0.747–0.749` changes | `references/legacy-migration.md` |
+| Deprecated APIs, modern replacements, & recent Engine `0.747–0.751` changes | `references/legacy-migration.md` |
 | Archived `0.723–0.746` per-release API dump history *(read only when checking older 0.723–0.746 changes)* | `references/engine-release-history.md` |
 | Game passes, developer products (`ProcessReceipt`/`BindReceiptHandler`), subscriptions, transfers | `references/monetization.md` |
 | `.rbxl`/`.rbxm`, ZSTD/LZ4, MeshContent, importing, UGC validation pointer | `references/file-formats-and-assets.md` |
@@ -146,12 +148,13 @@ reference BEFORE generating code.
 
 ### Built-in `rbx-*` Skill Routing (when Studio MCP is connected)
 
-Studio's 18 `rbx-*` skills (`list_roblox_skills` / `get_roblox_skill`) own **Studio MCP execution
+Studio's 21 `rbx-*` skills (`list_roblox_skills` / `get_roblox_skill`) own **Studio MCP execution
 recipes**; this repo's `references/` own **`--!strict` Luau, security, architecture, and engine
 truth** (and catch stale `rbx-*` steps). Load both when a task spans both:
 
 | Task Domain | Call `get_roblox_skill(...)` | Pair with `roblox-dev-skill` Reference |
 |---|---|---|
+| Predicted gameplay / plugin development / animation | `rbx-server-authority`, `rbx-plugins`, `rbx-generate-animation` | `security-hardening.md`, `studio-plugins-and-limits.md`, `agent-safety.md` |
 | Breakpoints / runtime thread inspection | `rbx-debug` | `mcp-integration.md` + `mcp-skills-and-open-cloud.md` |
 | MicroProfiler, Luau heap, SceneAnalysis | `rbx-perf-profiling`, `rbx-luau-heap-profiling`, `rbx-scene-analysis` | `parallel-luau-and-profiling.md` + `mcp-skills-and-open-cloud.md` |
 | Network lag / Device UI sim / Streaming | `rbx-network-simulator`, `rbx-device-simulator-lua`, `rbx-convert-to-streaming` | `performance-optimization.md` + `mcp-skills-and-open-cloud.md` |
@@ -170,8 +173,8 @@ Where an example and a reference file disagree, the reference file wins.
 ### Priority 1: Local API Reference (`~/RobloxDocs/`)
 
 **Always check local files first** — they are pre-split and require no network. Measured on
-**0.749.0.7491426**: the full dump is **8,915,032 bytes**; the **968** split class files run
-**101 B min, 2,064 B median, 4,913 B mean, 107,211 B max** (~0.02% of the dump per typical class).
+**0.751.0.7511598**: the full dump is **9,165,949 bytes**; the **983** split class files run
+**101 B min, 2,093 B median, 4,976 B mean, 107,988 B max** (~0.02% of the dump per typical class).
 
 ```bash
 # Portable size check (macOS/Linux/Windows; avoid `stat -f %z`, which misreports symlinks/Linux)
@@ -367,7 +370,7 @@ end
 ### Debug Issue
 1. Check `list_roblox_skills` / `get_roblox_skill("rbx-debug")` when breakpoints or thread inspection are needed
 2. Read console output (`get_console_output`) and the offending script (`script_read` — confirm `script_grep` line numbers first)
-3. Inspect live state (`execute_luau` on `Server`/`Client`), then **stop playtest** (`start_stop_play`) before editing
+3. Inspect live state (`execute_luau` on `Server`/`Client`), then target `Edit` for changes and restart to test
 4. Apply minimal exact-match fix (`multi_edit` in `Edit` datamodel) and verify via playtest (`0` errors, `0` new warnings)
 
 ### Concept-Image / 3D Generation & Automated Playtest

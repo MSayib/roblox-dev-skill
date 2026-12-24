@@ -224,11 +224,11 @@
       "id": "worked-examples-ops-023",
       "file": "references/worked-examples-ops.md",
       "quote": "`multi_edit` fails during a playtest | Its `datamodel_type` enum is `Edit` only. Step 6 is mandatory",
-      "status": "docs",
-      "kind": "negative",
-      "source": "Studio 0.749 live multi_edit schema",
-      "evidence": "multi_edit accepts datamodel_type Edit only.",
-      "checked": "2026-12-06"
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.751.0.7511598",
+      "evidence": "Live schemas expose widget tools, avatar async, plugin input and Edit during Play. Edit source mutation confirmed in Studio.",
+      "checked": "2026-12-24"
     },
     {
       "id": "worked-examples-ops-024",
@@ -301,16 +301,6 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "worked-examples-ops-031",
-      "file": "references/worked-examples-ops.md",
-      "quote": "`0.749` — device-size UI testing, network latency/loss simulation, MicroProfiler or Luau heap",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.749.0.7491426 list_roblox_skills (2026-12-06)",
-      "evidence": "Studio 0.749 exposes 18 built-in rbx-* skills covering device UI, network simulation, profiling, and UGC validation.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "worked-examples-ops-032",
       "file": "references/worked-examples-ops.md",
       "quote": "**Verification:** Confirm the target inspection, validation, or test succeeded with 0 errors in",
@@ -329,6 +319,26 @@
       "source": "Studio 0.749 get_roblox_skill(\"rbx-ugc-validation\") (2026-12-06)",
       "evidence": "/fix-ugc modifies only a <Name>_fixed copy and leaves the original instance untouched.",
       "checked": "2026-12-06"
+    },
+    {
+      "id": "worked-examples-ops-751-067",
+      "file": "references/worked-examples-ops.md",
+      "quote": "`multi_edit` during Play | Target `Edit` on 0.751. The running session retains its previous source.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio MCP 0.751 Play",
+      "evidence": "Read separate Edit and Server source after a one-script multi_edit during Play. Only Edit contained the changed comment.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "worked-examples-ops-751-200",
+      "file": "references/worked-examples-ops.md",
+      "quote": "`0.751` — device-size UI testing, network latency/loss simulation, MicroProfiler or Luau heap",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio MCP 0.751.0.7511598",
+      "evidence": "Enumerated 50 tools and 21 Roblox skills. Retrieved all 21 guides. Studio MCP guide dated Dec 18 has 33 tool rows.",
+      "checked": "2026-12-24"
     }
   ]
 }

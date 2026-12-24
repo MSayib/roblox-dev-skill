@@ -74,11 +74,11 @@
       "id": "SKILL-016",
       "file": "SKILL.md",
       "quote": "accepts **`Edit` only** (stop playtest first) and `script_read` first so `old_string` matches",
-      "status": "studio",
-      "kind": "negative",
-      "source": "MCP tools of this session (Studio 0.742, place MieGede NewWorld)",
-      "evidence": "multi_edit schema datamodel_type enum is [Edit] only.",
-      "checked": "2026-11-23"
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.751.0.7511598",
+      "evidence": "Live schemas expose widget tools, avatar async, plugin input and Edit during Play. Edit source mutation confirmed in Studio.",
+      "checked": "2026-12-24"
     },
     {
       "id": "SKILL-020",
@@ -391,16 +391,6 @@
       "checked": "2026-11-05, engine 0.746.0.7461264"
     },
     {
-      "id": "SKILL-064",
-      "file": "SKILL.md",
-      "quote": "performance, security, deprecated APIs, Rojo, and Studio's 41 MCP tools & 18 rbx-* skills",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Studio 0.749.0.7491426 MCP tool & skill list (2026-12-06)",
-      "evidence": "Live Studio 0.749.0.7491426 MCP exposes 41 tools and 18 built-in rbx-* skills.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "SKILL-065",
       "file": "SKILL.md",
       "quote": "The docs page lists **26 tools**. The build observed 2026-10-29 (Studio 0.745) exposed **31**:",
@@ -419,16 +409,6 @@
       "source": "Studio 0.746.0.7461264, test place 118652544255235, 2026-11-05",
       "evidence": "Outdated by the 2026-11-05 ingest (engine 0.746 / docs through 2026-11-04); the text was rewritten. Was: 31 tools: the 28 of 2026-10-22 plus list_skills, create_skill, edit_skill (schemas read; list_skills run; create/edit not run). Other schemas unchanged",
       "checked": "2026-11-05, engine 0.746.0.7461264"
-    },
-    {
-      "id": "SKILL-067",
-      "file": "SKILL.md",
-      "quote": "betas, engine 0.749 / Luau 0.749) and Studio-tested workflows; consult before answering from",
-      "status": "advice",
-      "kind": "number",
-      "source": "",
-      "evidence": "Skill summary explaining progressive disclosure and verification scope.",
-      "checked": "2026-12-06"
     },
     {
       "id": "SKILL-068",
@@ -451,16 +431,6 @@
       "checked": "2026-11-05, engine 0.746.0.7461264"
     },
     {
-      "id": "SKILL-070",
-      "file": "SKILL.md",
-      "quote": "**Engine**: Roblox Studio **0.749.0.7491426** with **Luau 0.749** — dump downloaded, re-split,",
-      "status": "dump",
-      "kind": "number",
-      "source": "0.749.0.7491426 API dump + Luau 0.749 (2026-12-06)",
-      "evidence": "Full API dump downloaded and split for Studio 0.749.0.7491426 with Luau 0.749.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "SKILL-071",
       "file": "SKILL.md",
       "quote": "`create.roblox.com/docs/studio/mcp` lists **30 tools**. Studio **0.748.0.7481526** exposes **39**",
@@ -468,56 +438,6 @@
       "kind": "number",
       "source": "create.roblox.com/docs/studio/mcp + Studio 0.748.0.7481526",
       "evidence": "Superseded in Studio 0.749.0.7491426 (2026-12-06): live Studio MCP exposes 41 tools (+list_plugin_actions, +open_plugin; studio/mcp.md 2026-11-24 still lists 30).",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "SKILL-072",
-      "file": "SKILL.md",
-      "quote": "and diffed against 0.748 on **2026-12-06**, with every developer-visible change run in Studio",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.749.0.7491426 probes (2026-12-06)",
-      "evidence": "0.748->0.749 dump diffed on 2026-12-06 and every developer-visible change probed in Studio 0.749 across Plugin, Server, Client, and Actor.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "SKILL-073",
-      "file": "SKILL.md",
-      "quote": "0.749. 968 classes / 667 enums; locally, 273 class files named `*Service` (354 classes carry the",
-      "status": "dump",
-      "kind": "number",
-      "source": "0.749.0.7491426 API dump (2026-12-06)",
-      "evidence": "Measured on 0.749.0.7491426 dump: 968 classes, 667 enums, 273 class files named *Service, 354 classes with Service tag.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "SKILL-074",
-      "file": "SKILL.md",
-      "quote": "`Service` tag) and 48 deprecated classes (585 deprecated members). Official docs checked through",
-      "status": "dump",
-      "kind": "negative",
-      "source": "0.749.0.7491426 API dump + creator-docs (2026-12-06)",
-      "evidence": "Measured on 0.749.0.7491426 dump: 48 deprecated classes and 585 deprecated members; official docs checked through 2026-12-06.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "SKILL-075",
-      "file": "SKILL.md",
-      "quote": "2026-12-06. Newly usable in 0.749: `if local` / `if const` & `while local` graduated across all",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.749.0.7491426 + clientsettingscdn (2026-12-06)",
-      "evidence": "FFlagLuauExperimentalIfLocalSyntax2 and FFlagLuauExperimentalWhileLocalSyntax are True across all 6 apps (FFlagLuauIfLocalBetaFeature=False); compiled & executed in real Script and LocalScript.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "SKILL-076",
-      "file": "SKILL.md",
-      "quote": "`create.roblox.com/docs/studio/mcp` lists **30 tools**. Studio **0.749.0.7491426** exposes **41**",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.749.0.7491426 live MCP + studio/mcp.md (2026-11-24)",
-      "evidence": "studio/mcp.md lists 30 tools; live Studio 0.749.0.7491426 exposes 41 tools (+list_plugin_actions, +open_plugin).",
       "checked": "2026-12-06"
     },
     {
@@ -564,11 +484,11 @@
       "id": "SKILL-081",
       "file": "SKILL.md",
       "quote": "`user_mouse_input` / `user_keyboard_input` | Simulate ordered mouse/keyboard actions (`Client` only)",
-      "status": "studio",
-      "kind": "negative",
-      "source": "user_mouse_input.json + user_keyboard_input.json",
-      "evidence": "Schemas: Client only; user_keyboard_input verified driving KeyCode.F during Studio 0.748 playtest.",
-      "checked": "2026-11-23"
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.751.0.7511598",
+      "evidence": "Live schemas expose widget tools, avatar async, plugin input and Edit during Play. Edit source mutation confirmed in Studio.",
+      "checked": "2026-12-24"
     },
     {
       "id": "SKILL-082",
@@ -731,16 +651,6 @@
       "checked": "2026-11-23"
     },
     {
-      "id": "SKILL-098",
-      "file": "SKILL.md",
-      "quote": "Deprecated APIs, modern replacements, & recent Engine `0.747–0.749` changes | `references/legacy-migration.md`",
-      "status": "advice",
-      "kind": "negative",
-      "source": "",
-      "evidence": "Reference routing table row for references/legacy-migration.md.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "SKILL-099",
       "file": "SKILL.md",
       "quote": "Archived `0.723–0.746` per-release API dump history *(read only when checking older 0.723–0.746 changes)* | `references/engine-release-history.md`",
@@ -748,16 +658,6 @@
       "kind": "negative",
       "source": "",
       "evidence": "Reference routing table row for references/engine-release-history.md.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "SKILL-100",
-      "file": "SKILL.md",
-      "quote": "**0.749.0.7491426**: the full dump is **8,915,032 bytes**; the **968** split class files run",
-      "status": "dump",
-      "kind": "number",
-      "source": "0.749.0.7491426 API dump (2026-12-06)",
-      "evidence": "Measured on 0.749.0.7491426: full dump is 8,915,032 B; 968 split class files run 101 B min, 2,064 B median, 4,913 B mean, 107,211 B max.",
       "checked": "2026-12-06"
     },
     {
@@ -799,6 +699,96 @@
       "source": "",
       "evidence": "multi_edit on a never-read script succeeded (2026-10-11, Studio 0.742).",
       "checked": "2026-10-11, engine 0.742.0.7421053"
+    },
+    {
+      "id": "SKILL-751-007",
+      "file": "SKILL.md",
+      "quote": "performance, security, deprecated APIs, Rojo, and Studio's 50 MCP tools & 21 rbx-* skills",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio MCP 0.751.0.7511598",
+      "evidence": "Enumerated 50 tools and 21 Roblox skills. Retrieved all 21 guides. Studio MCP guide dated Dec 18 has 33 tool rows.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "SKILL-751-012",
+      "file": "SKILL.md",
+      "quote": "betas, engine 0.751 / Luau 0.751) and Studio-tested workflows; consult before answering from",
+      "status": "source",
+      "kind": "number",
+      "source": "https://github.com/luau-lang/luau/releases/tag/0.751",
+      "evidence": "Luau release Dec 18. Studio version() and MacStudio and WindowsStudio64 returned 0.751.0.7511598.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "SKILL-751-022",
+      "file": "SKILL.md",
+      "quote": "**Verified 2026-12-24** · Studio **0.751.0.7511598** · Luau release **0.751**.",
+      "status": "source",
+      "kind": "number",
+      "source": "https://github.com/luau-lang/luau/releases/tag/0.751",
+      "evidence": "Luau release Dec 18. Studio version() and MacStudio and WindowsStudio64 returned 0.751.0.7511598.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "SKILL-751-023",
+      "file": "SKILL.md",
+      "quote": "Full dump compared with 0.749. The 983 classes and 682 enums include gated APIs.",
+      "status": "dump",
+      "kind": "number",
+      "source": "Full-API-Dump.json 0.751.0.7511598",
+      "evidence": "Redownloaded 9,165,949 bytes. Split 983 classes, 682 enums. Compared to 0.749.0.7491426 with diff-api-dumps.py.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "SKILL-751-069",
+      "file": "SKILL.md",
+      "quote": "The 2026-12-18 MCP guide lists **33** tool rows. Studio 0.751 exposed **50** here.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio MCP 0.751.0.7511598",
+      "evidence": "Enumerated 50 tools and 21 Roblox skills. Retrieved all 21 guides. Studio MCP guide dated Dec 18 has 33 tool rows.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "SKILL-751-079",
+      "file": "SKILL.md",
+      "quote": "`generate_animation_from_video` | Upload a local clip for processing, only with permission",
+      "status": "source",
+      "kind": "negative",
+      "source": "Studio MCP generate_animation_from_video schema",
+      "evidence": "Edit accepts an absolute MP4 or MOV path and uploads it for processing. No file submitted.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "SKILL-751-112",
+      "file": "SKILL.md",
+      "quote": "accepts **`Edit` only**, even during Play on 0.751. Restart to run changes. Read first so `old_string` matches",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio MCP 0.751 Play",
+      "evidence": "Read separate Edit and Server source after a one-script multi_edit during Play. Only Edit contained the changed comment.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "SKILL-751-143",
+      "file": "SKILL.md",
+      "quote": "Deprecated APIs, modern replacements, & recent Engine `0.747–0.751` changes | `references/legacy-migration.md`",
+      "status": "dump",
+      "kind": "negative",
+      "source": "Full-API-Dump.json 0.751.0.7511598",
+      "evidence": "Redownloaded 9,165,949 bytes. Split 983 classes, 682 enums. Compared to 0.749.0.7491426 with diff-api-dumps.py.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "SKILL-751-176",
+      "file": "SKILL.md",
+      "quote": "**0.751.0.7511598**: the full dump is **9,165,949 bytes**; the **983** split class files run",
+      "status": "dump",
+      "kind": "number",
+      "source": "Full-API-Dump.json 0.751.0.7511598",
+      "evidence": "Redownloaded 9,165,949 bytes. Split 983 classes, 682 enums. Compared to 0.749.0.7491426 with diff-api-dumps.py.",
+      "checked": "2026-12-24"
     }
   ]
 }

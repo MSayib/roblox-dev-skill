@@ -34,6 +34,9 @@ jobs:
       - name: Source hygiene (ASCII for Windows, line endings, bash 3.2 name trap, truncation safety)
         run: python3 tests/lint/check_sources.py
 
+      - name: Regression tests
+        run: python3 -m unittest discover -s tests/weekly
+
       - name: ShellCheck
         run: shellcheck --version && shellcheck -s bash -S warning install.sh tools/robloxdocs/*.sh tests/install/*.sh tests/e2e/*.sh
 
@@ -84,7 +87,7 @@ jobs:
     name: Every Luau example under --!strict (luau-lsp)
     runs-on: ubuntu-latest
     env:
-      LUAU_LSP_VERSION: "1.70.1"
+      LUAU_LSP_VERSION: "1.71.0"
     steps:
       - uses: actions/checkout@v4
       - name: Install luau-lsp
@@ -97,6 +100,8 @@ jobs:
           OUT="$RUNNER_TEMP/blocks"
           python3 tools/skill-test/extract_blocks.py "$OUT"
           python3 tools/skill-test/run_static.py "$OUT" --strict --luau-lsp "$RUNNER_TEMP/luau-lsp/luau-lsp"
+
+          "$RUNNER_TEMP/luau-lsp/luau-lsp" analyze --platform roblox --defs="@roblox=$OUT/defs/globalTypes.None.d.luau" examples/solar-wake/*.luau
 
   unix:
     name: install.sh — ${{ matrix.name }}

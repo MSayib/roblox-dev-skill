@@ -587,5 +587,5 @@ the floor.
 | Matching a sample because the words look similar | Read **Not this** first; half these examples route elsewhere on a small detail |
 | Writing a member name from memory | [Example #4](worked-examples-ops.md#4-look-up-an-api-you-are-not-certain-about). The dump is one `jq` away |
 | Reading `Security` and ignoring `Capabilities` and `Tags` | All three gate whether your line runs |
-| `multi_edit` during a playtest, or without `script_read` | `Edit` datamodel only; `old_string` is exact-match |
+| `multi_edit` on Client or Server, or without `script_read` | `Edit` datamodel only; `old_string` is exact-match |
 | Quietly doing the insecure thing because the user asked | [Example #5](worked-examples-ops.md#5-refuse-and-redirect-a-request-that-breaks-the-trust-boundary) — name it, offer the alternative, let them decide |

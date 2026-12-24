@@ -261,16 +261,6 @@
       "checked": ""
     },
     {
-      "id": "worked-examples-045",
-      "file": "references/worked-examples.md",
-      "quote": "`multi_edit` during a playtest, or without `script_read` | `Edit` datamodel only; `old_string` is exact-match",
-      "status": "studio",
-      "kind": "negative",
-      "source": "MCP schema; multi_edit run 2026-10-11",
-      "evidence": "Edit only; exact match.",
-      "checked": "2026-10-11, engine 0.742.0.7421053"
-    },
-    {
       "id": "worked-examples-047",
       "file": "references/worked-examples.md",
       "quote": "`wait_job_finished` at **45 s** per call while generative jobs run ~24–107 s, loop",
@@ -339,6 +329,16 @@
       "source": "Studio 0.748.0.7481526 physics_samples.luau",
       "evidence": "Measured in Studio 0.748 playtest: ThinHits=0, ThickHits=6800, PlayerTriggered=true, 0 console errors.",
       "checked": "2026-11-23"
+    },
+    {
+      "id": "worked-examples-751-590",
+      "file": "references/worked-examples.md",
+      "quote": "`multi_edit` on Client or Server, or without `script_read` | `Edit` datamodel only; `old_string` is exact-match",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio MCP 0.751 Play",
+      "evidence": "Read separate Edit and Server source after a one-script multi_edit during Play. Only Edit contained the changed comment.",
+      "checked": "2026-12-24"
     }
   ]
 }

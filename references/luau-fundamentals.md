@@ -1,6 +1,6 @@
 # Luau Language Fundamentals
 
-> Reference for AI coding skill — verified against official Roblox documentation and Luau language release specs (**v0.749**, released 2026-12-04; engine `0.749.0.7491426`, re-tested 2026-12-06).
+> Reference for AI coding skill — verified against official Roblox documentation and Luau language release specs (**v0.751**, released 2026-12-18, engine `0.751.0.7511598`, re-tested 2026-12-24).
 > Sources: https://create.roblox.com/docs/luau, https://luau.org, https://roblox.github.io/lua-style-guide/
 
 ## Table of Contents
@@ -35,7 +35,7 @@ typed language **derived from Lua 5.1**. Key additions over Lua 5.1:
 - Native code generation (`--!native`) and fast `pcall`/`xpcall` VM execution (`LOP_FASTPCALL`)
 - No `goto` statement
 
-### What landed in 0.736 through 0.749 (source: luau-lang/luau release notes)
+### What landed in 0.736 through 0.751 (source: luau-lang/luau release notes)
 
 Most releases below are **fixes, VM internals, and flag-gated prototypes**; the notable features now **GA in Roblox** are `coroutine.finally` (since 0.745) and **`if local` / `if const` + `while local` / `while const`** (graduated to GA across all 6 apps by 0.749, 2026-12-06). Everything else is listed so nobody mistakes an internal or Studio-only flag for a shippable feature.
 
@@ -78,6 +78,8 @@ Most releases below are **fixes, VM internals, and flag-gated prototypes**; the 
 | **0.747** | `buffer.readvectorf32x2/x3` and `buffer.writevectorf32x2/x3` (RFC #198); **all in-progress `integer` library/type code clipped** (RFC #269); `luau_loadlazy`; analysis rejects iterating over non-iterable unions (`boolean \| number \| vector \| {}`); NCG direct userdata access, frozen metatable cache, lower promotion thresholds (`LuauCodegenRuntimeFeedback` / `LuauPromoteProto`); Classes `local`/nested classes | `buffer.readvector*f32` / `writevector*f32` are behind `DebugLuauBufferVectorLibrary` / `DebugLuauBufferVectorFastcalls` and remain **`nil` in Studio `0.749.0.7491426`** *(Studio)*. `integer` remains `nil` and its prototype flags were removed from Luau |
 | **0.748** | Embedded builtin definitions refactored (`LuauEZAddBuiltins`); `LuauDecomposeIntersectionOfFreeType` reverted; type functions no longer leak expression globals (`X = 42` inside `type function`); inlined captured-call clobber fix; NCG constant-load sinking | Inference, runtime, and NCG fixes; no edit |
 | **0.749** | `@noinline` function attribute; `coroutine.wrap` finalizer fix (`LuauCoroWrapFinalizeClear`); `AssignIndexConstraint` union handling; generic bounds capture `any`; `types` library autocomplete; fp64 vector GC/allocation optimization; self-referential metatable iteration fix | **Do NOT ship `@noinline` in published games yet:** `FFlagLuauNoInline = True` in `PCStudioApp`/`MacStudioApp` ONLY — NOT set on live client apps (`PCDesktopClient`, `MacDesktopClient`, `AndroidApp`, `iOSApp`, checked 2026-12-06). All other items are automatic analysis/VM fixes |
+| **[0.750](https://github.com/luau-lang/luau/releases/tag/0.750)** | Vector buffer library moved off the debug flag. Analysis fixes include generic bounds and empty packs from `select`. | Both vector widths round-tripped on Studio 0.751. The library and fastcall flags were true on all six apps checked. |
+| **[0.751](https://github.com/luau-lang/luau/releases/tag/0.751)** | Fixes for overflowing shifts, extreme `table.find` offsets, native code generation and debugging inside `xpcall`. | Upstream release notes. Do not infer the exact VM revision from the Studio version. |
 
 ### `if local` / `if const` and `while local` / `while const` (GA in 0.749)
 
@@ -87,20 +89,22 @@ Most releases below are **fixes, VM internals, and flag-gated prototypes**; the 
 - Real `--!strict` server `Script` and client `LocalScript` instances compiled and executed `if local`, `if const`, and `while local` cleanly in Studio `0.749.0.7491426` *(Studio)*.
 - Each binding declares a single variable scoped to that `if` / `elseif` branch (or `while` condition + body), with its type automatically narrowed to non-nil:
 
-<!-- skilltest: beta-syntax -->
-```lua
-if local character = player.Character then
-	-- character: Model (non-nil) here
+<!-- skilltest: expect local-bindings -->
+```luau
+--!strict
+local queue = { 2, 3, 5 }
+local total = 0
+if local first = queue[1] then
+    print(first)
 end
-local name = if const p = Players:GetPlayerFromCharacter(model) then p.Name else "Unknown"
-
+local label = if const last = queue[#queue] then tostring(last) else "empty"
 while local item = table.remove(queue) do
-	process(item)
+    total += item
 end
 ```
 
 - **Syntax limits:** one name, one value per binding (`if local ok, err = pcall(f) then` and compound conditions like `if local x = a(); local y = b() then` are not supported).
-- **External tooling note:** `if local` / `if const` is supported by `luau-lsp 1.70.1` (when syntax flags are enabled), while `while local` may still require a newer `luau-lsp` release (and `<!-- skilltest: beta-syntax -->` under `--no-flags-enabled` static checks) until `luau-lsp` ships Luau 0.749 support.
+- The static suite uses `luau-lsp 1.71.0` with the binding syntax and analysis flags enabled.
 - **Still Studio-only beta:** **Luau Modularity** (`FFlagLuauModularityBetaFeature = True`, `RolloutPercent = 0`, `RoleSet = 4`, DevForum topic `4988432` — export values and cyclic requires) remains an opt-in Studio beta and must **not** be relied upon in published games yet.
 
 ### Other experimental features — NOT usable in published Roblox games
@@ -113,10 +117,9 @@ Checked against the Luau **0.749** source and Studio/client published settings
 | **`@noinline` attribute**, 0.749 | `FFlagLuauNoInline` | **`True` in `PCStudioApp`/`MacStudioApp` ONLY — NOT set on live client apps** (`clientsettingscdn`, 2026-12-06). Do **not** ship `@noinline` in published games |
 | **Exact tables by default** — `{ x: number }` rejects extra fields, `{ x: number, ... }` allows them (RFC luau-lang/rfcs#11), 0.740 | `DebugLuauParseExactTables`, `DebugLuauExactTableTypes` | Experimental; do not write `...` in a table type for Roblox |
 | **Classes** RFC prototype | `DebugLuauUserDefinedClasses`, `DebugLuauUserDefinedClassesRuntime` (in source since at least 0.737) | 0.744 added private class fields, 0.747 added `local`/nested classes, still behind the same off gate |
-| **`buffer.readvector*f32` / `writevector*f32`**, 0.747 | `DebugLuauBufferVectorLibrary`, `DebugLuauBufferVectorFastcalls` | Documented on `buffer`, but remains **`nil` in Studio `0.749.0.7491426`** *(Studio)* |
 | **`integer`** library (`LuauIntegerLibrary`) | **Clipped in 0.747** (RFC #269); flags removed from open-source Luau | Remains **`nil` in Studio `0.749.0.7491426`** *(Studio)*. Not a Roblox API |
 
-**Apart from `coroutine.finally` and `if local` / `while local`, none of these is shippable to live players.** Do not write them into published game code — features that are Studio-only (`@noinline`) or off (`buffer.readvector*f32`, `integer`, Classes, exact tables) will fail for players even if they look shipped in a release note.
+The 2026-12-24 settings still showed `FFlagLuauNoInline` only in the two Studio apps. Keep it out of published code. The vector buffer helpers are covered below.
 
 ### `coroutine.finally` — cleanup when a coroutine ends
 
@@ -333,10 +336,20 @@ Luau features high-performance native libraries for binary data and SIMD-acceler
 
 ### Buffer Library (`buffer.*`)
 
-> `buffer.readvectorf32x2`, `readvectorf32x3`, `writevectorf32x2` and `writevectorf32x3` are on the
-> `buffer` page (added 2026-11-05, landed in Luau 0.747 behind `DebugLuauBufferVectorLibrary`) and
-> remain **`nil` in Studio `0.749.0.7491426`** from Script, LocalScript, Actor, and `execute_luau`
-> (*tested* 2026-12-06). Do not call them yet: read three floats with `buffer.readf32` instead.
+Studio 0.751 round-tripped vectors in server, client, Actor and Edit. The two-component read
+sets Z to zero. Offsets are bytes. Use individual float reads on hosts without these helpers.
+
+<!-- skilltest: expect buffer-vectors -->
+```luau
+--!strict
+local packet = buffer.create(20)
+local position = vector.create(1, 2, 3)
+buffer.writevectorf32x3(packet, 0, position)
+buffer.writevectorf32x2(packet, 12, position)
+local xyz = buffer.readvectorf32x3(packet, 0)
+local xy = buffer.readvectorf32x2(packet, 12)
+```
+
 Buffers are fixed-size, mutable byte arrays designed for fast binary serialization, networking packets, and memory storage:
 ```luau
 --!strict

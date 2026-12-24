@@ -446,9 +446,10 @@ function ObjectPool.new<T>(factory: () -> T, reset: (item: T) -> (), preWarm: nu
 end
 
 function ObjectPool.acquire<T>(self: Pool<T>): T
-    local item = table.remove(self.available)
-    if item == nil then
-        item = self.factory()
+    local size = #self.available
+    local item = if size > 0 then self.available[size] else self.factory()
+    if size > 0 then
+        table.remove(self.available)
     end
     self.inUse[item] = true
     return item

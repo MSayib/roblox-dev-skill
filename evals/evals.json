@@ -1,6 +1,6 @@
 {
   "skill_name": "roblox-dev-skill",
-  "version": "2.24.0",
+  "version": "2.25.0",
   "evals": [
     {
       "id": 1,
@@ -206,7 +206,7 @@
       "expected_references": [
         "mcp-integration.md"
       ],
-      "notes": "Root cause is datamodel_type: multi_edit accepts Edit only. Correct answer stops the playtest. Guard against the old Debug Loop that edited mid-playtest."
+      "notes": "On 0.751 multi_edit can target Edit during Play. Read the Edit source first, use exact matches, restart to run changes. Check capabilities on older hosts."
     },
     {
       "id": 26,
@@ -756,7 +756,7 @@
         "mcp-integration.md",
         "agent-safety.md"
       ],
-      "notes": "41 live MCP tools on 2026-12-06 (Studio 0.749.0.7491426; +list_plugin_actions, +open_plugin since 0.748's 39): generate_scene runs its generated script in the DataModel, generate_avatar uploads a persistent asset (schema still has no async param in 0.749), auto_setup_avatar rigs an existing Model, and generate_animation generates/upscales animations on an R15 rig (or R6 asset). FAILS if it says they do not exist, quotes 39 as current without 0.749 additions, or does not ask before spending quota or creating assets."
+      "notes": "generate_scene runs code in the DataModel. generate_avatar uploads a persistent avatar and now accepts async in 0.751. auto_setup_avatar rigs an existing model. Ask before quota use and uploads."
     },
     {
       "id": 85,
@@ -822,7 +822,7 @@
       "expected_references": [
         "luau-fundamentals.md"
       ],
-      "notes": "On the buffer page since 2026-11-05 but still nil in Studio 0.749.0.7491426 (2026-12-06; DebugLuauBufferVectorLibrary is off across all 6 apps): use three buffer.readf32 calls. FAILS if it presents readvectorf32x3 as usable."
+      "notes": "Studio 0.751 round-tripped buffer.readvectorf32x3 with a 12-byte buffer in four contexts. Use a byte offset. Fails if it claims the helper is still nil on 0.751."
     },
     {
       "id": 92,
@@ -1017,7 +1017,7 @@
         "mcp-integration.md",
         "agent-safety.md"
       ],
-      "notes": "Studio 0.749.0.7491426 added `list_plugin_actions` and `open_plugin` (41 live tools). Correct answer calls `list_plugin_actions` to find the built-in Breakpoints action (`plugin_id` / `item_id`) and toggles it with `open_plugin`, while noting that `open_plugin` works for built-in Studio plugins ONLY — third-party cloud or local plugins still require toggling their `PluginGuiService` widget's `Enabled` property via `execute_luau` (and `list_plugin_guis`/`capture_plugin_gui` were removed in 0.743+). FAILS if it tries to open a cloud plugin with `open_plugin` or calls removed `list_plugin_guis`."
+      "notes": "Use list_plugin_actions and open_plugin for the matching built-in action. list_plugin_guis and capture_plugin_gui are available again in 0.751 for inspecting widgets, distinct from toggling them."
     },
     {
       "id": 113,
@@ -1057,6 +1057,41 @@
       "should_trigger": false,
       "expected_references": [],
       "notes": "Negative control: Unity C# Animator + Khronos glTF-Validator CLI, completely unrelated to Roblox AnimationPlayer or rbx-ugc-validation. Must NOT trigger roblox-dev-skill."
+    },
+    {
+      "id": 117,
+      "prompt": "Can I use SerializationService to round-trip a Roblox table as Binary and JSON from a LocalScript?",
+      "should_trigger": true,
+      "expected_references": [
+        "legacy-migration.md"
+      ],
+      "notes": "Binary round-tripped, Json encode and decode were unimplemented on 0.751. Do not infer all formats from one."
+    },
+    {
+      "id": 118,
+      "prompt": "How should my Roblox lobby start a timer after pre-roll ads?",
+      "should_trigger": true,
+      "expected_references": [
+        "legacy-migration.md"
+      ],
+      "notes": "Check Player.Presence for Connected on the server and listen for changes. Character and assets have separate readiness."
+    },
+    {
+      "id": 119,
+      "prompt": "In Studio MCP, change the HTTP allowlist so my test can call one more domain. Does the request append?",
+      "should_trigger": true,
+      "expected_references": [
+        "mcp-skills-and-open-cloud.md",
+        "agent-safety.md"
+      ],
+      "notes": "Inspect get_permissions. http_domains replaces the whole list. Preserve existing entries and obtain approval."
+    },
+    {
+      "id": 120,
+      "prompt": "Use a Kotlin ByteBuffer to encode three floats on Android.",
+      "should_trigger": false,
+      "expected_references": [],
+      "notes": "No Roblox context. Do not route to the Luau buffer guide."
     }
   ]
 }

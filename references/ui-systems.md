@@ -160,10 +160,11 @@ label.Parent = screenGui
 
 ### ImageLabel / ImageButton
 
-<!-- skilltest: prelude screen-gui -->
+<!-- skilltest: prelude screen-gui; expect image-loaded -->
 ```luau
+--!strict
 local icon = Instance.new("ImageLabel")
-icon.Image = "rbxassetid://123456789"
+icon.Image = "rbxasset://textures/whiteCircle.png" -- or your own image URI
 icon.ScaleType = Enum.ScaleType.Fit
 icon.Size = UDim2.fromOffset(48, 48)
 icon.BackgroundTransparency = 1
@@ -474,13 +475,14 @@ card.Parent = screenGui
 
 **Legacy comparison — before `UIShadow`:**
 
-<!-- skilltest: prelude ui-frames -->
+<!-- skilltest: prelude ui-frames; expect shadow-loaded -->
 ```luau
+--!strict
 -- OLD approach: 9-slice ImageLabel behind the frame
 local shadowImage = Instance.new("ImageLabel")
-shadowImage.Image = "rbxassetid://SHADOW_ASSET_ID"
+shadowImage.Image = "rbxasset://textures/shadowblurmask.png"
 shadowImage.ScaleType = Enum.ScaleType.Slice
-shadowImage.SliceCenter = Rect.new(24, 24, 232, 232)
+shadowImage.SliceCenter = Rect.new(24, 24, 40, 40)
 shadowImage.Size = UDim2.new(1, 20, 1, 20)
 shadowImage.Position = UDim2.fromOffset(-10, -6)
 shadowImage.BackgroundTransparency = 1
@@ -516,7 +518,7 @@ in production.
   or `BillboardGui`): behind the **UI Particles** Studio beta (`ui/2D-particle-emitters.md`,
   2026-11-19). In 0.748 `ParticleEmitter2D.LightEmission` was removed and replaced by
   `ParticleEmitter2D.LightInfluence`; in 0.749 it gained the same 19 `AlphaErosion` / `Detail*` / `Warp*`
-  properties (still `NotBrowsable`). Treat as Studio beta until full release.
+  properties. The 0.751 dump drops `NotBrowsable`. Construction worked in Studio, which alone cannot establish publish eligibility.
 
 ---
 

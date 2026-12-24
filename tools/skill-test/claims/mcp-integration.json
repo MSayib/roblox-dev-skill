@@ -151,16 +151,6 @@
       "checked": "2026-10-11, engine 0.742.0.7421053"
     },
     {
-      "id": "mcp-integration-017",
-      "file": "references/mcp-integration.md",
-      "quote": "check the host's live tool list before calling.",
-      "status": "advice",
-      "kind": "negative",
-      "source": "",
-      "evidence": "",
-      "checked": ""
-    },
-    {
       "id": "mcp-integration-018",
       "file": "references/mcp-integration.md",
       "quote": "`script_read` | Reads a script by dot-notation path. Output is `LINE_NUMBER→LINE_CONTENT`. Reads the whole script by default; for large scripts pass `should_read_entire_file: false` with `start_line_one_indexed` + `end_line_one_indexed_inclusive`. Never creates a script.",
@@ -261,54 +251,14 @@
       "checked": "2026-10-11, engine 0.742.0.7421053"
     },
     {
-      "id": "mcp-integration-050",
-      "file": "references/mcp-integration.md",
-      "quote": "**Primary source (re-verified 2026-12-06, Studio 0.749.0.7491426):**",
-      "status": "docs",
-      "kind": "number",
-      "source": "create.roblox.com/docs/studio/mcp (2026-12-06)",
-      "evidence": "Primary MCP docs re-verified on 2026-12-06 for Studio 0.749.0.7491426.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "mcp-integration-051",
-      "file": "references/mcp-integration.md",
-      "quote": "(updated `2026-11-24`) — and https://create.roblox.com/docs/studio/mcp-open-cloud for Open Cloud",
-      "status": "docs",
-      "kind": "number",
-      "source": "Roblox/creator-docs studio/mcp.md (2026-11-24) & mcp-open-cloud",
-      "evidence": "studio/mcp.md last updated 2026-11-24; mcp-open-cloud documents Open Cloud scopes.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "mcp-integration-052",
       "file": "references/mcp-integration.md",
       "quote": "`user_keyboard_input`, `user_mouse_input`, and `video_capture` accept `Client` only. During a",
-      "status": "docs",
-      "kind": "negative",
-      "source": "Studio 0.749.0.7491426 live MCP tool schemas (2026-12-06)",
-      "evidence": "datamodel_type enum on user_keyboard_input, user_mouse_input, and video_capture is Client only.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "mcp-integration-053",
-      "file": "references/mcp-integration.md",
-      "quote": "**Counts, stated precisely.** The official docs page (`studio/mcp.md`, updated `2026-11-24`) lists",
-      "status": "docs",
-      "kind": "number",
-      "source": "Roblox/creator-docs studio/mcp.md (2026-11-24)",
-      "evidence": "studio/mcp.md updated 2026-11-24 lists 30 tools.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "mcp-integration-054",
-      "file": "references/mcp-integration.md",
-      "quote": "**30 documented tools** (still naming `skill` instead of `get_roblox_skill`). **On 2026-12-06",
-      "status": "docs",
-      "kind": "number",
-      "source": "Roblox/creator-docs studio/mcp.md (2026-11-24)",
-      "evidence": "studio/mcp.md lists 30 documented tools and still refers to skill instead of get_roblox_skill.",
-      "checked": "2026-12-06"
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.751.0.7511598",
+      "evidence": "Live schemas expose widget tools, avatar async, plugin input and Edit during Play. Edit source mutation confirmed in Studio.",
+      "checked": "2026-12-24"
     },
     {
       "id": "mcp-integration-055",
@@ -341,26 +291,6 @@
       "checked": "2026-10-17, engine 0.743.0.7431133"
     },
     {
-      "id": "mcp-integration-058",
-      "file": "references/mcp-integration.md",
-      "quote": "(Studio 0.749.0.7491426) the live build exposes 41 tools**: the 39 of Studio 0.748.0.7481526",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.749.0.7491426 live MCP tool list (2026-12-06)",
-      "evidence": "Live Studio 0.749.0.7491426 exposes 41 MCP tools: the 39 from 0.748 plus list_plugin_actions and open_plugin.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "mcp-integration-059",
-      "file": "references/mcp-integration.md",
-      "quote": "(`2026-11-23`) plus **`list_plugin_actions`** and **`open_plugin`**. (Earlier snapshots: 39 in",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.749.0.7491426 live MCP tool list (2026-12-06)",
-      "evidence": "Added +list_plugin_actions and +open_plugin relative to the 39 tools of 2026-11-23.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "mcp-integration-060",
       "file": "references/mcp-integration.md",
       "quote": "**Never delete services** (`Workspace`, `ReplicatedStorage`, …) and never",
@@ -369,16 +299,6 @@
       "source": "",
       "evidence": "",
       "checked": ""
-    },
-    {
-      "id": "mcp-integration-061",
-      "file": "references/mcp-integration.md",
-      "quote": "and older hosts (0.745–0.746) exposed `list_skills` / `skill`: check the host's live tool list",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.745-0.749 live MCP tool lists",
-      "evidence": "0.745-0.746 exposed list_skills/skill; 0.748-0.749 expose list_roblox_skills/get_roblox_skill.",
-      "checked": "2026-12-06"
     },
     {
       "id": "mcp-integration-062",
@@ -451,16 +371,6 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "mcp-integration-069",
-      "file": "references/mcp-integration.md",
-      "quote": "28 in Studio 0.743–0.744",
-      "status": "studio",
-      "kind": "number",
-      "source": "MCP tool list 2026-10-22",
-      "evidence": "Same 28 tools",
-      "checked": "2026-11-23"
-    },
-    {
       "id": "mcp-integration-070",
       "file": "references/mcp-integration.md",
       "quote": "`video_capture` | Records playtest video in `datamodel_type: \"Client\"` (`is_start: true` then `false`), returning `recording_id`, `status` (`\"completed\"` / `\"partial\"`), artifact paths (`mp4` video, `manifest.json`, `pts.json`), and `warnings`. **Fixed in Studio 0.749.0.7491426** (tested `2026-12-06`, Play `Client`: returned `status: \"completed\"`, `warnings: []`, and local `mp4` + `manifest.json` + `pts.json` paths; previously errored `Target is not reachable (DMN_ID_PLAYCLIENT)` in `0.748.0.7481526`). Keep `screen_capture` as default for static checks and use `video_capture` for motion, stutter, timing, or flicker.",
@@ -469,16 +379,6 @@
       "source": "Studio 0.749.0.7491426 live video_capture test (2026-12-06)",
       "evidence": "video_capture in Play Client returned status \"completed\", warnings [], and local mp4 + manifest.json + pts.json paths (fixing the 0.748 Target is not reachable error).",
       "checked": "2026-12-06"
-    },
-    {
-      "id": "mcp-integration-071",
-      "file": "references/mcp-integration.md",
-      "quote": "Tool sets move, and older",
-      "status": "studio",
-      "kind": "negative",
-      "source": "MCP tool list of this session (Studio 0.743.0.7431133, Studio MCP Proxy), 2026-10-17",
-      "evidence": "28 connected tools: the 26 documented plus generate_texture and segment_mesh; list_plugin_guis and capture_plugin_gui absent (tool search for them found nothing).",
-      "checked": "2026-10-17, engine 0.743.0.7431133"
     },
     {
       "id": "mcp-integration-072",
@@ -514,11 +414,11 @@
       "id": "mcp-integration-075",
       "file": "references/mcp-integration.md",
       "quote": "`generate_avatar` | **Undocumented.** Generates a rigged R15 avatar from `textPrompt` (`pipelineName` `npc` / `modesty`, `dynamicHead`, `r15Plus`), **uploads it as a persistent asset** and inserts it into Workspace. Its description mentions `async`, **but the schema still has no `async` property in Studio 0.749**, so expect the call to block for several minutes.",
-      "status": "docs",
-      "kind": "number",
-      "source": "Studio 0.749.0.7491426 live generate_avatar schema (2026-12-06)",
-      "evidence": "Undocumented; live schema still omits an async parameter in Studio 0.749 while uploading and inserting an R15 avatar.",
-      "checked": "2026-12-06"
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.751.0.7511598",
+      "evidence": "Live schemas expose widget tools, avatar async, plugin input and Edit during Play. Edit source mutation confirmed in Studio.",
+      "checked": "2026-12-24"
     },
     {
       "id": "mcp-integration-076",
@@ -558,16 +458,6 @@
       "kind": "negative",
       "source": "Studio 0.743-0.749 live http_get schema & probe",
       "evidence": "Allowlisted to create.roblox.com/docs and github.com/Roblox/libmp (.md or llms.txt only; blob HTML caveat tested 2026-10-21).",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "mcp-integration-080",
-      "file": "references/mcp-integration.md",
-      "quote": "`list_roblox_skills` | Lists all **18** built-in `rbx-*` skills in Studio `0.749` (and any user skills). Read-only. *(Older 0.745–0.746 hosts exposed `list_skills`.)*",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Studio 0.749.0.7491426 list_roblox_skills (2026-12-06)",
-      "evidence": "Returns 18 built-in rbx-* skills in Studio 0.749 (+rbx-ugc-validation).",
       "checked": "2026-12-06"
     },
     {
@@ -691,16 +581,6 @@
       "checked": "2026-11-05, engine 0.746.0.7461264"
     },
     {
-      "id": "mcp-integration-093",
-      "file": "references/mcp-integration.md",
-      "quote": "0.743+).",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.743-0.749 live MCP tool lists",
-      "evidence": "Confirmed absent from 0.743 through 0.749.",
-      "checked": "2026-12-06"
-    },
-    {
       "id": "mcp-integration-094",
       "file": "references/mcp-integration.md",
       "quote": "`skill` and `subagent` absent from this file | Both are real and officially documented. Roblox ships 7 first-party `rbx-*` skills that partly supersede hand-rolled approaches (9 on 2026-10-29). | Official docs + live schemas",
@@ -734,11 +614,11 @@
       "id": "mcp-integration-097",
       "file": "references/mcp-integration.md",
       "quote": "**Step 4 is mandatory.** `multi_edit` accepts `datamodel_type: \"Edit\"` only. Inspecting live",
-      "status": "docs",
-      "kind": "negative",
-      "source": "Studio 0.749 live multi_edit schema",
-      "evidence": "multi_edit datamodel_type enum accepts Edit only.",
-      "checked": "2026-12-06"
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.751.0.7511598",
+      "evidence": "Live schemas expose widget tools, avatar async, plugin input and Edit during Play. Edit source mutation confirmed in Studio.",
+      "checked": "2026-12-24"
     },
     {
       "id": "mcp-integration-098",
@@ -768,16 +648,6 @@
       "kind": "number",
       "source": "Studio 0.741-0.749 live MCP tool lists + docs",
       "evidence": "No run_as_job tool exists; async is a per-tool argument returning jobId for wait_job_finished.",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "mcp-integration-102",
-      "file": "references/mcp-integration.md",
-      "quote": "`multi_edit` edits multiple scripts with `{scriptPath, newSource}` or works during Play | **One script per call** (`file_path` + `edits[{old_string, new_string, replace_all}]`), atomic, **`Edit` datamodel only**. | Live schema + docs",
-      "status": "docs",
-      "kind": "negative",
-      "source": "Studio 0.749 live multi_edit schema",
-      "evidence": "One script per call (file_path + edits[]), atomic, Edit datamodel only.",
       "checked": "2026-12-06"
     },
     {
@@ -814,11 +684,11 @@
       "id": "mcp-integration-106",
       "file": "references/mcp-integration.md",
       "quote": "`list_plugin_guis` / `capture_plugin_gui` exist | Appeared in Studio 0.742, **removed in 0.743+**. Replaced in 0.749 by `list_plugin_actions` + `open_plugin` (for toggling built-in Studio plugins). | Live tool list, 2026-10-17 & 2026-12-06",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Studio 0.742, 0.743, 0.749 live MCP tool lists (2026-12-06)",
-      "evidence": "list_plugin_guis/capture_plugin_gui removed in 0.743+; 0.749 added list_plugin_actions + open_plugin for built-in Studio toggles.",
-      "checked": "2026-12-06"
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.751.0.7511598",
+      "evidence": "Live schemas expose widget tools, avatar async, plugin input and Edit during Play. Edit source mutation confirmed in Studio.",
+      "checked": "2026-12-24"
     },
     {
       "id": "mcp-integration-107",
@@ -871,34 +741,14 @@
       "checked": "2026-12-06"
     },
     {
-      "id": "mcp-integration-112",
-      "file": "references/mcp-integration.md",
-      "quote": "39 live tools / 17 `rbx-*` skills (Studio 0.748) | **41 live tools** (`+list_plugin_actions`, `+open_plugin`; **30** in `studio/mcp.md` `2026-11-24`) and **18 `rbx-*` skills** (`+rbx-ugc-validation`) in Studio `0.749.0.7491426`. | Live schemas + Studio 0.749, 2026-12-06",
-      "status": "studio",
-      "kind": "number",
-      "source": "Studio 0.749.0.7491426 live tool & skill lists + studio/mcp.md (2026-12-06)",
-      "evidence": "41 live tools (+list_plugin_actions, +open_plugin; 30 in studio/mcp.md 2026-11-24) and 18 built-in rbx-* skills (+rbx-ugc-validation).",
-      "checked": "2026-12-06"
-    },
-    {
-      "id": "mcp-integration-113",
-      "file": "references/mcp-integration.md",
-      "quote": "`execute_luau` and `search_game_tree` accept all three, but **`multi_edit` accepts `Edit` only** —",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Live MCP tool list and schemas, Studio 0.746.0.7461269, 2026-11-07",
-      "evidence": "datamodel_type enums read: execute_luau and search_game_tree Edit/Client/Server, multi_edit Edit, character_navigation and user_*_input Client.",
-      "checked": "2026-11-07, engine 0.746.0.7461269"
-    },
-    {
       "id": "mcp-integration-114",
       "file": "references/mcp-integration.md",
       "quote": "you cannot edit scripts through MCP while a playtest is running — and `character_navigation`,",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Live MCP tool list and schemas, Studio 0.746.0.7461269, 2026-11-07",
-      "evidence": "datamodel_type enums read: execute_luau and search_game_tree Edit/Client/Server, multi_edit Edit, character_navigation and user_*_input Client.",
-      "checked": "2026-11-07, engine 0.746.0.7461269"
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.751.0.7511598",
+      "evidence": "Live schemas expose widget tools, avatar async, plugin input and Edit during Play. Edit source mutation confirmed in Studio.",
+      "checked": "2026-12-24"
     },
     {
       "id": "mcp-integration-115",
@@ -914,11 +764,11 @@
       "id": "mcp-integration-116",
       "file": "references/mcp-integration.md",
       "quote": "refused: `Edit datamodel is not available in Play mode` (tested 2026-11-07).",
-      "status": "studio",
-      "kind": "negative",
-      "source": "Studio 0.746.0.7461269, test place 118652544255235, 2026-11-07",
-      "evidence": "search_game_tree with datamodel_type Edit during a playtest returned 'Edit datamodel is not available in Play mode'; get_studio_state listed Client, Server.",
-      "checked": "2026-11-07, engine 0.746.0.7461269"
+      "status": "false",
+      "kind": "regression",
+      "source": "Studio 0.751.0.7511598",
+      "evidence": "Live schemas expose widget tools, avatar async, plugin input and Edit during Play. Edit source mutation confirmed in Studio.",
+      "checked": "2026-12-24"
     },
     {
       "id": "mcp-integration-118",
@@ -979,6 +829,136 @@
       "source": "Studio 0.748.0.7481526",
       "evidence": "Fixed in Studio 0.749.0.7491426 (2026-12-06): video_capture succeeds in Play Client (status \"completed\", warnings [], mp4 + manifest.json + pts.json).",
       "checked": "2026-12-06"
+    },
+    {
+      "id": "mcp-integration-751-003",
+      "file": "references/mcp-integration.md",
+      "quote": "**Primary source (re-verified 2026-12-24, Studio 0.751.0.7511598):**",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio MCP 0.751.0.7511598",
+      "evidence": "Enumerated 50 tools and 21 Roblox skills. Retrieved all 21 guides. Studio MCP guide dated Dec 18 has 33 tool rows.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-integration-751-006",
+      "file": "references/mcp-integration.md",
+      "quote": "(Studio guide dated `2026-12-18`) — and https://create.roblox.com/docs/studio/mcp-open-cloud for Open Cloud",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio MCP 0.751.0.7511598",
+      "evidence": "Enumerated 50 tools and 21 Roblox skills. Retrieved all 21 guides. Studio MCP guide dated Dec 18 has 33 tool rows.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-integration-751-071",
+      "file": "references/mcp-integration.md",
+      "quote": "Check `get_studio_state` and the individual tool schema. In Studio 0.751 during Play, the",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio MCP 0.751 Play",
+      "evidence": "Read separate Edit and Server source after a one-script multi_edit during Play. Only Edit contained the changed comment.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-integration-751-136",
+      "file": "references/mcp-integration.md",
+      "quote": "On 2026-12-24 the Studio 0.751 host exposed 50 tools. The guide dated 2026-12-18",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio MCP 0.751.0.7511598",
+      "evidence": "Enumerated 50 tools and 21 Roblox skills. Retrieved all 21 guides. Studio MCP guide dated Dec 18 has 33 tool rows.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-integration-751-148",
+      "file": "references/mcp-integration.md",
+      "quote": "`generate_animation_from_video` | Edit only. Uploads an approved local MP4 or MOV for processing. Obtain consent first.",
+      "status": "source",
+      "kind": "negative",
+      "source": "Studio MCP generate_animation_from_video schema",
+      "evidence": "Edit accepts an absolute MP4 or MOV path and uploads it for processing. No file submitted.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-integration-751-205",
+      "file": "references/mcp-integration.md",
+      "quote": "**Timeout.** Studio 0.751 accepts seconds (default 300, maximum 900). Split heavy work into ~1000-item",
+      "status": "source",
+      "kind": "number",
+      "source": "Studio MCP tool schema 0.751",
+      "evidence": "execute_luau timeout parameter defaults to 300 seconds and is capped at 900. No freeze test performed.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-integration-751-261",
+      "file": "references/mcp-integration.md",
+      "quote": "`generate_avatar` | Generates and uploads a rigged R15 avatar and inserts it into Workspace. Studio 0.751 accepts `async`, `attachedImageUri`, and pipelines `npc`, `modesty` or `platform`. Check quota and permission first.",
+      "status": "source",
+      "kind": "number",
+      "source": "Studio MCP generate_avatar schema",
+      "evidence": "async and attachedImageUri present. Pipeline enum has npc, modesty and platform. No generation invoked.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-integration-751-272",
+      "file": "references/mcp-integration.md",
+      "quote": "`list_roblox_skills` | Listed **21** built-in `rbx-*` skills in Studio `0.751` (and any user skills). Read-only. *(Older 0.745–0.746 hosts exposed `list_skills`.)*",
+      "status": "studio",
+      "kind": "negative",
+      "source": "Studio MCP 0.751.0.7511598",
+      "evidence": "Enumerated 50 tools and 21 Roblox skills. Retrieved all 21 guides. Studio MCP guide dated Dec 18 has 33 tool rows.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-integration-751-299",
+      "file": "references/mcp-integration.md",
+      "quote": "0.743, then returned in 0.751).",
+      "status": "studio",
+      "kind": "number",
+      "source": "Live MCP 0.751 and 0.743 changelog",
+      "evidence": "Widget tools present again. list_plugin_guis returned a list.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-integration-751-347",
+      "file": "references/mcp-integration.md",
+      "quote": "On 0.751 you can also apply the Edit change before stopping Play. Restart to verify it.",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio MCP 0.751 Play",
+      "evidence": "Read separate Edit and Server source after a one-script multi_edit during Play. Only Edit contained the changed comment.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-integration-751-449",
+      "file": "references/mcp-integration.md",
+      "quote": "`multi_edit` patches running scripts | One script per call, exact matches in the Edit model. Restart Play to use the change. | Studio 0.751",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio MCP 0.751 Play",
+      "evidence": "Read separate Edit and Server source after a one-script multi_edit during Play. Only Edit contained the changed comment.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-integration-751-453",
+      "file": "references/mcp-integration.md",
+      "quote": "Plugin GUI tools are gone | Both tools are in the 0.751 schema. Widget enumeration returned a list. | Studio 0.751",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio MCP 0.751",
+      "evidence": "list_plugin_guis returned widget data. Capture is schema only.",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "mcp-integration-751-458",
+      "file": "references/mcp-integration.md",
+      "quote": "Fixed tool or skill counts | Discover the host before routing. | 50 tools and 21 Roblox skills on 2026-12-24",
+      "status": "studio",
+      "kind": "number",
+      "source": "Studio MCP 0.751.0.7511598",
+      "evidence": "Enumerated 50 tools and 21 Roblox skills. Retrieved all 21 guides. Studio MCP guide dated Dec 18 has 33 tool rows.",
+      "checked": "2026-12-24"
     }
   ]
 }

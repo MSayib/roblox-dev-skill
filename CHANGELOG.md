@@ -2,7 +2,7 @@
 
 All notable changes to `roblox-dev-skill`. Newest first.
 
-The README carries only the **three most recent** versions; this file is the full history.
+The README links to this full history.
 Machine-readable entries, with the verification method used for each, live in
 [`metadata.json`](metadata.json) under `update_history`.
 
@@ -10,6 +10,14 @@ Machine-readable entries, with the verification method used for each, live in
 reference content was verified against at that time.
 
 ---
+
+## 2.25.0 — Dec 24, 2026
+
+- Refreshed the full API dump to Studio 0.751.0.7511598 and checked Luau 0.750 and 0.751. The diff now detects asymmetric security changes and keeps internal-only security transitions out of the public review list.
+- Documented vector buffers, binary serialization, player readiness, Edit during Play, permission inspection and the 50-tool, 21-skill Studio inventory.
+- Added [Solar Wake](examples/solar-wake/) with strict Luau source, a Rojo project and a captured playtest GIF. Clarified OpenAI Codex installation and eligible ChatGPT Skills upload.
+- Upgraded CI to luau-lsp 1.71.0, exercised loop bindings, corrected generic pool inference and replaced two faulty UI asset references. Added checks for texture loading, empty runs, analyzer failures and dropped eval IDs. The prompt bank now has 120 cases.
+- [Verification and limitations](docs/verification-0.751.md) · [Runtime observations](docs/studio-0.751.csv)
 
 ## 2.24.0 — Dec 6, 2026
 

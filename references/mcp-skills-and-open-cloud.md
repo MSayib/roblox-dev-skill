@@ -6,13 +6,13 @@
 > MCP Permissions.
 
 > **Companion reference:** For MCP setup, `studio_id` / `datamodel_type` conventions, the full
-> 41-tool Studio MCP reference, and Workflows #1–#7, see [mcp-integration.md](mcp-integration.md).
+> 50-tool Studio MCP reference, and Workflows #1–#7, see [mcp-integration.md](mcp-integration.md).
 > For the Agent → Studio trust boundary, see [agent-safety.md](agent-safety.md).
 
 ## Table of Contents
 
 1. [Ownership Split: `rbx-*` vs `roblox-dev-skill`](#ownership-split-rbx--vs-roblox-dev-skill)
-2. [18 Built-in `rbx-*` Skills Routing & Stale-Step Matrix](#18-built-in-rbx--skills-routing--stale-step-matrix)
+2. [21 Built-in `rbx-*` Skills Routing & Stale-Step Matrix](#21-built-in-rbx--skills-routing--stale-step-matrix)
 3. [New in Studio 0.749: `rbx-ugc-validation`](#new-in-studio-0749-rbx-ugc-validation)
 4. [Re-verified Stale-Step Caveats (Studio 0.749)](#re-verified-stale-step-caveats-studio-0749)
 5. [Open Cloud (`open_cloud_invoke`) & MCP Permissions](#open-cloud-open_cloud_invoke--mcp-permissions)
@@ -21,8 +21,7 @@
 
 ## Ownership Split: `rbx-*` vs `roblox-dev-skill`
 
-Studio **0.749.0.7491426** exposes **18** first-party skills via `list_roblox_skills` /
-`get_roblox_skill` (up from 17 in Studio 0.748 with the addition of `rbx-ugc-validation`). Use
+Studio **0.751.0.7511598** listed **21** first-party skills on 2026-12-24. Use
 both layers together with a clear ownership split:
 
 - **`rbx-*` owns:** Studio MCP execution procedures — debugger breakpoints, MicroProfiler/LibMP,
@@ -36,7 +35,7 @@ both layers together with a clear ownership split:
 
 ---
 
-## 18 Built-in `rbx-*` Skills Routing & Stale-Step Matrix
+## 21 Built-in `rbx-*` Skills Routing & Stale-Step Matrix
 
 **Read them, then check them: first-party does not mean current.** Re-verified in Studio
 **0.749.0.7491426** (`2026-12-06`): multiple large `rbx-*` skills still name the old `skill` tool
@@ -44,7 +43,7 @@ instead of `get_roblox_skill`, `rbx-device-simulator-lua` and `rbx-network-simul
 phantom `set_active_studio`, `rbx-create-skill` and `rbx-input-action-system` still call phantom
 `ask_questions`, and previously observed behavioral errors remain unfixed:
 
-| Built-in `rbx-*` skill | When to load via `get_roblox_skill` | Paired `roblox-dev-skill` ref | Stale steps / caveats re-verified in Studio 0.749 |
+| Built-in `rbx-*` skill | When to load via `get_roblox_skill` | Paired `roblox-dev-skill` ref | Caveats (historical checks dated below) |
 |---|---|---|---|
 | `rbx-configs-experimentation` | Live values without restart via `ConfigService`, feature flags, A/B tests | `project-structure.md` | Clean (0 stale MCP tool names) |
 | `rbx-convert-to-streaming` | Convert a non-streaming place to `StreamingEnabled` or fix streaming bugs | `project-structure.md`, `performance-optimization.md` | Uses old `skill` (6×); references `Workspace.ModelStreamingBehavior` (`NotScriptable`) and `Model:SetPrimaryPartCFrame` (marked deprecated in its own migration list) |
@@ -52,6 +51,9 @@ phantom `set_active_studio`, `rbx-create-skill` and `rbx-input-action-system` st
 | `rbx-debug` | Breakpoints and thread inspection via `ScriptDebuggerService` | `mcp-integration.md`, `luau-fundamentals.md` | Clean; `ScriptDebuggerService` is `PluginSecurity` (`execute_luau` only) |
 | `rbx-device-simulator-lua` | Test UI across device sizes and orientations | `ui-systems.md` | Still uses phantom `set_active_studio` & old `skill` in 0.749; still falsely claims `execute_luau` cannot access `PlayerGui`, `LocalPlayer`, or `AbsolutePosition`/`AbsoluteSize` during Play — works in `datamodel_type: "Client"` |
 | `rbx-docs-search` | Look up current Engine API, creator guides, or Cloud API via `http_get` | `mcp-integration.md` | Clean; `http_get` requires allowlisted host + `.md` or `llms.txt` |
+| `rbx-generate-animation` | Text animation or R6 conversion | `agent-safety.md` | Confirm uploads and rig changes first |
+| `rbx-plugins` | Develop and debug Studio plugins | `studio-plugins-and-limits.md` | Distinguish drafts from saves and publishing |
+| `rbx-server-authority` | Server simulation, prediction, rollback | `security-hardening.md` | Validate the game's authority settings before migration |
 | `rbx-import-asset` | Import a Blender/Maya/FBX/glTF model via Open Cloud upload | `file-formats-and-assets.md`, `mcp-skills-and-open-cloud.md` | Uses old `skill`; requires user-approved upload directory in MCP Permissions |
 | `rbx-input-action-system` | Any input or controls work (keyboard, mouse, gamepad, touch) via IAS | `input-action-system.md`, `ui-systems.md` | Uses old `skill` & phantom `ask_questions`; notes `StarterGui` is template-only & `Workspace.PlayerScriptsUseInputActionSystem` is `RobloxScriptSecurity` |
 | `rbx-instrument-analytics` | Audit and add `AnalyticsService` economy, funnel, and custom events | `monetization.md`, `security-hardening.md` | Uses old `skill`; uses shorthand `Enum.AnalyticsCustomFieldKeys.CustomField0X.Name` (dump has `CustomField01`–`03`) |
@@ -110,7 +112,7 @@ patches before running tool calls:
      `lacking capability Plugin`). Its values **persist on the machine across Studio restarts**,
      and writes clamp silently (`InboundNetworkLossPercent = 200` → `0.5`,
      `InboundNetworkMinDelayMs = 5000` → `500`), so always record the starting values and restore
-     them (`0`) when finished.
+     the original values when finished.
 5. **`rbx-luau-heap-profiling` `Edit` timeout:**
    - `HeapProfilerService:ServerRequestDataAsync()` hangs until `Request timeout` in `Edit`; run it
      in Play `Server` instead.
@@ -128,14 +130,13 @@ call, limited to what the user enabled. Pass `method`, `endpoint` (a path), and 
 
 ### Permission Model (Official Docs)
 
-- The user sets permissions in **Assistant Settings → MCP Permissions**, or **MCP** in Studio's
-  bottom-right corner. They are **per game and per person**, saved to the Roblox account, so an
-  unpublished local place cannot use them. Levels: **Safe**, **Balanced** (the default),
-  **Full access**, and **Custom**. The client cannot change them.
+- In Studio 0.751 read `get_permissions` for the experience. The current `rbx-permissions` guide
+  points to **Start Page → Background agents → Permissions**. Changes need user approval.
+  `request_permission_change` takes a reason. Its `http_domains` array replaces the entire list.
 - The same settings gate `execute_luau`: `DataStoreService` and `MemoryStoreService` need the
   **Save & load data** scopes (and **Enable Studio Access to API Services** in Game Settings), and
   `HttpService` needs **Connect to the internet** plus each domain on its allow list.
-- **Use `DataStoreService` and `MemoryStoreService` through `execute_luau`, not Open Cloud.**
+- Use `DataStoreService` through `execute_luau`. The current guide allows MemoryStore through either interface with appropriate grants.
 - **Uploads create permanent assets** owned by the game's owner. Open Cloud cannot archive or
   delete them; only the Creator Dashboard can. Files must be in a folder the user approved. To
   bring a model in from Blender or another tool, follow `get_roblox_skill("rbx-import-asset")`:
@@ -158,11 +159,8 @@ Measured 2026-11-07 on a published test place, with read-only calls (no write wa
 | A `files` path outside an approved folder | Refused before any request: `… is not inside a directory approved for uploads. Ask the creator to add the file's directory…` |
 | `GET` on `/cloud/v2/universes/<id>/places/<id>`, `/cloud/v2/universes/<id>/user-restrictions`, `/developer-products/v2/universes/<id>/developer-products/creator`, `/game-passes/v1/universes/<id>/game-passes/creator`, `/cloud/v2/users/<id>`, `/assets/v1/assets/<id>` | `200` with the matching scope, so these accept the MCP token for reads |
 
-**To check a grant,** send a harmless `GET` that names one scope, as above: per `rbx-permissions`,
-a missing scope fails before anything is sent, so this is safe even for a write scope. Probe one at
-a time, because it stops at the first missing one. `200` proves the scope is on, not that an
-endpoint accepts the token: a `403` with the scope on means that endpoint refuses MCP, so use a
-Studio tool or the Creator Dashboard instead of asking the user again.
+Read `get_permissions` before diagnosing an endpoint failure. A grant alone does not
+guarantee a particular endpoint will accept the Studio token. Avoid probing write scopes.
 
 **Your host has its own gate.** In Claude Code on 2026-11-07, the permission classifier refused
 probes naming `asset:write`, `universe-datastores.objects:update`,

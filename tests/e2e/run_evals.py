@@ -15,7 +15,7 @@ was invoked, which reference files were read, the final answer, and the cost, in
 and prints a table. Grading the answer against the eval's `notes` is a judgement call and is left to
 the reader (or another model); trigger accuracy is checked here.
 """
-import concurrent.futures, json, os, subprocess, sys, tempfile
+import argparse, concurrent.futures, json, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EVALS = os.path.join(HERE, '..', '..', 'evals', 'evals.json')
@@ -51,8 +51,10 @@ def run_one(ev, out_dir, timeout):
             elif e.get('type') == 'result':
                 rec['answer'] = e.get('result') or ''
                 rec['cost_usd'] = e.get('total_cost_usd')
-        if proc.returncode != 0 and not rec['answer']:
-            rec['error'] = (proc.stderr or '')[-500:]
+                if e.get('is_error'):
+                    rec['error'] = rec['answer'][:200] or 'agent reported an error'
+        if proc.returncode or not rec['answer'].strip():
+            rec['error'] = rec['error'] or (proc.stderr or '')[-500:] or f'no valid result (exit {proc.returncode})'
         # A usage limit arrives as an ordinary "answer" and exit code. It measured nothing: say so, or it
         # reads as a skill that failed to trigger (2026-11-07: 11 evals that never ran showed as BAD).
         if 'hit your session limit' in rec['answer'] or 'usage limit' in rec['answer'][:200]:
@@ -64,14 +66,19 @@ def run_one(ev, out_dir, timeout):
     return rec
 
 
+def parse_args(argv):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('out_dir')
+    parser.add_argument('ids', nargs='+', type=int)
+    parser.add_argument('--parallel', type=int, default=3)
+    parser.add_argument('--timeout', type=int, default=600)
+    return parser.parse_args(argv)
+
+
 def main(argv):
-    if len(argv) < 2:
-        sys.exit(__doc__)
-    out_dir = argv[0]
-    opt = lambda k, d: int(argv[argv.index(k) + 1]) if k in argv else d
-    parallel, timeout = opt('--parallel', 3), opt('--timeout', 600)
-    skip = {argv[argv.index(k) + 1] for k in ('--parallel', '--timeout') if k in argv}
-    ids = {int(a) for a in argv[1:] if a.isdigit() and a not in skip}
+    args = parse_args(argv)
+    out_dir, ids = args.out_dir, set(args.ids)
+    parallel, timeout = args.parallel, args.timeout
     os.makedirs(out_dir, exist_ok=True)
     evals = [e for e in json.load(open(EVALS, encoding='utf-8'))['evals'] if e['id'] in ids]
     if not evals or len(evals) != len(ids):
