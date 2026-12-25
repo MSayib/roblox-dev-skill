@@ -305,6 +305,8 @@ expand_path() {
     # shellcheck disable=SC2088
     case "$p" in "~")   p="$HOME" ;; "~/"*) p="$HOME/${p#\~/}" ;; esac
     case "$p" in /*|[A-Za-z]:*) ;; *) p="$PWD/$p" ;; esac
+    # normalize trailing separators before detecting an explicit skill folder
+    while [ "$p" != / ] && [[ "$p" = */ ]]; do p="${p%/}"; done
     # a path that already ends in the skill folder means "put it here", not "nest it again"
     case "$p" in */"$SKILL_NAME") p="${p%/$SKILL_NAME}" ;; esac
     echo "${p%/}"
